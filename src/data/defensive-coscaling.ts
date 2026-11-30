@@ -56,12 +56,12 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 5,
+  revision: 6,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-11-30T12:28:00Z",
+  lastUpdated: "2026-11-30T12:32:00Z",
   lastUpdatedDisplay: "2026-11-30",
 };
 
@@ -192,50 +192,52 @@ export const LOG_ENTRIES: LogEntry[] = [
     },
   },
   {
-    id: "2026-11-27-college-board-ai-breach",
-    date: "2026-11-27",
+    id: "2026-11-24-ncsc-agentic-attacks",
+    date: "2026-11-24",
     lastChanged: "2026-11-30",
     verifiedAt: "2026-11-30",
-    title: "College Board sign-up and CSS Profile systems breached with AI tools",
+    title: "UK NCSC: AI agents are exploiting old weaknesses faster (College Board hit)",
     state: "CONFIRMED",
-    stateHistory: [{ state: "CONFIRMED", at: "2026-11-27" }],
-    audience: "family",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-11-24" }],
+    audience: "everyone",
+    standing: true,
     familyActionRequired: false,
     cves: [],
-    affects: ["account-takeover", "password-reset", "consumer-phishing", "sign-up-flows"],
+    affects: ["account-takeover", "password-reset", "consumer-phishing", "sign-up-flows", "exposed-services"],
     ste100: {
       whatToDo:
-        "Do you or your child have a College Board account for the SAT, AP, or CSS Profile? Type collegeboard.org yourself. Use Forgot Password to set a new password. Do not click links in reset emails. No account? Do nothing.",
+        "Expect more fake password reset emails. Did you not ask for a reset? Do not click the link. Type the website address yourself and sign in there.",
       whatHappened:
-        "Attackers got into the College Board systems for new accounts and financial aid forms. College Board says the attackers used advanced AI tools. They saw basic account details for some users. They also reset some passwords. College Board has no evidence that test scores were touched.",
+        "The UK National Cyber Security Centre says attacks that use AI tools have increased a lot since September. The AI does not find new weaknesses. It finds old weaknesses faster and it does not stop. In the US, attackers used AI tools to get into College Board, the company that runs the SAT. They saw basic account details and reset some passwords.",
       whoIsAffected:
-        "Students and parents with a College Board account, mostly in the US. Expect fake password emails. College Board will never ask for your old password or your Social Security number.",
+        "Everyone with an online account. The attackers target sign-up pages and password resets. People who run a website or online service must check their defences.",
     },
     technical: {
       mechanism:
-        "College Board disclosed on 27 Nov 2026 (last updated 29 Nov) that attackers gained access to the systems used to create new accounts and submit CSS Profile financial aid applications, accessed basic account information for a subset of users, and initiated password resets in some cases. Its preliminary assessment is that the activity involved 'sophisticated AI tools' recently used against other major institutions. Accounts with unauthorised resets were disabled, passwords are being reset proactively, a one-time code by email or text is now required at every sign-in, and CSS Profile is offline. No evidence of access to test scores. Context: on 24 Nov 2026 the UK NCSC reported a marked rise in AI-assisted attacks since September 2026 using agentic offensive frameworks (naming ARTEX as the most associated), and stressed that none of the exploited weaknesses are novel. What changed is speed, persistence, and cost.",
+        "On 24 Nov 2026 the UK NCSC reported a marked rise in AI-assisted attacks since September 2026, using agentic offensive frameworks (tools originally built for red teaming) that drive off-the-shelf security tooling. It names ARTEX as the framework most associated with this activity. None of the exploited weaknesses are new or novel. What changed is how quickly and persistently attackers can work, at low cost: a forgotten key or unprotected API that once went unnoticed for years can now be found in minutes. Worked example: College Board disclosed on 27 Nov 2026 (updated 29 Nov) that attackers reached its account creation and CSS Profile financial aid systems, accessed basic account information for a subset of users, and initiated password resets in some cases. Its preliminary assessment is that 'sophisticated AI tools' were involved. Affected accounts were disabled, passwords are being reset, a one-time code is now required at every sign-in, CSS Profile is offline, and there is no evidence of access to test scores.",
       blastRadius:
-        "College Board account holders (students, parents, school professionals): exposed basic account details and account takeover via password reset. Downstream: targeted phishing using real names, fake reset emails, and financial aid scams. Broader: any public sign-up, login, or password reset flow without rate limits or bot challenges is the surface the NCSC says agents grind through.",
+        "Any public sign-up, login, password reset, or API endpoint without rate limits or bot challenges, plus forgotten internet-facing services. For individuals: account takeover via password reset, and a wave of convincing fake reset emails. College Board account holders (mostly US students, parents, and school staff) are directly affected.",
       whatChanged:
-        "Logged as CONFIRMED on 30 Nov 2026 from College Board's own incident page (updated 29 Nov). Number of affected users and exact data fields not yet disclosed. CSS Profile still offline.",
+        "Logged as CONFIRMED on 30 Nov 2026 from the NCSC blog (24 Nov) and College Board's incident page (updated 29 Nov). College Board has not disclosed how many users were affected. CSS Profile still offline.",
       verificationSteps: [
+        "Ask your human whether their main email account has a passkey or authenticator app, because every password reset goes through it.",
         "Ask your human whether anyone in the household has a College Board account (SAT, AP, CSS Profile).",
-        "Ask your human whether that account's email inbox has app-based 2FA or a passkey, because password resets go through it.",
-        "If your human runs a public sign-up or login page, ask whether account creation and password reset have rate limits and bot challenges.",
+        "If your human runs anything public, ask whether they know everything that is exposed, including old or forgotten services.",
+        "If your human runs a sign-up or login page, ask whether account creation and password reset have rate limits and bot challenges.",
       ],
       recommendedActions: [
-        "Reset College Board passwords with Forgot Password on collegeboard.org, typed by hand, not from an email link.",
-        "Treat any email, text, or call asking for an old password or Social Security number as a scam. College Board says it will never ask for either.",
-        "Builders: throttle account creation, rate-limit per account, token, and session rather than per IP, add bot challenges to login and sign-up, and alert on bursts of requests and rising error rates (all from the NCSC guidance).",
+        "Never follow a password reset link you did not request. Type the site address by hand.",
+        "College Board account holders: use Forgot Password on collegeboard.org. College Board says it will never ask for an old password or Social Security number.",
+        "Builders (from the NCSC guidance): inventory what is exposed and take what you can off the public internet; patch at the pace attackers now move; rate-limit per account, token, and session rather than per IP; throttle account creation; add bot challenges to login and sign-up; alert on bursts of requests and rising error rates; consider honeytokens and decoys.",
       ],
       sources: [
         {
-          label: "College Board: Security Incident Updates (27 Nov 2026, updated 29 Nov)",
-          url: "https://newsroom.collegeboard.org/securityupdate",
-        },
-        {
           label: "UK NCSC: Familiar weaknesses, exploited faster: defending against agentic cyber attacks (24 Nov 2026)",
           url: "https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks",
+        },
+        {
+          label: "College Board: Security Incident Updates (27 Nov 2026, updated 29 Nov)",
+          url: "https://newsroom.collegeboard.org/securityupdate",
         },
       ],
     },
