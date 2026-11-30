@@ -9,18 +9,23 @@ interface Props {
   description: string;
   image?: string;
   hideFooter?: boolean;
+  bodyClass?: string;
 }
 
-const { title, description, image, hideFooter = false } = Astro.props;
+const { title, description, image, hideFooter = false, bodyClass } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <BaseHead title={title} description={description} image={image} />
+    <slot name="head" />
   </head>
   <body
-    class="bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 min-h-screen flex flex-col font-sans antialiased"
+    class:list={[
+      "bg-stone-50 text-stone-900 dark:bg-stone-950 dark:text-stone-100 min-h-screen flex flex-col font-sans antialiased",
+      bodyClass,
+    ]}
   >
     <!-- Film grain overlay -->
     <div class="fixed inset-0 pointer-events-none z-50 opacity-[0.03] dark:opacity-[0.04]" id="grain"></div>

@@ -1,0 +1,650 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import {
+  AGENT_DIRECTIVE,
+  DATA_FILE_PATH,
+  EVERGREEN_FAMILY_BASELINE,
+  FIRST_PRINCIPLES_PROMPT,
+  LOG_ENTRIES,
+  LOG_META,
+  PARANOIA_TIERS,
+  REPO_URL,
+  REPUTABLE_TRACKERS,
+  SITE_URL,
+  getCounts,
+  getFamilyStatus,
+  getLogCommitHash,
+  renderMarkdownLog,
+  type EntryAudience,
+  type EntryState,
+} from "../data/defensive-coscaling";
+
+const commitHash = getLogCommitHash();
+const rawMarkdown = renderMarkdownLog(commitHash);
+const counts = getCounts();
+const family = getFamilyStatus();
+
+function safeJson(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+// Rubber-stamp ink: red only where a non-builder may need to act,
+// green for mitigated, plain ink for rumours and builder-only items.
+function stampClass(state: EntryState, audience: EntryAudience): string {
+  if (state === "CONFIRMED") {
+    return audience === "builders" ? "stamp-ink" : "stamp-red";
+  }
+  if (state === "MITIGATED") return "stamp-green";
+  if (state === "DEBUNKED") return "stamp-dashed";
+  return "stamp-ink";
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const audienceLabels: Record<EntryAudience, string> = {
+  everyone: "Everyone",
+  family: "Family",
+  builders: "Builders",
+};
+
+const familyCount = LOG_ENTRIES.filter(
+  (e) => e.audience === "family" || e.audience === "everyone"
+).length;
+const builderCount = LOG_ENTRIES.filter(
+  (e) => e.audience === "builders" || e.audience === "everyone"
+).length;
+---
+
+<BaseLayout
+  title={`${LOG_META.shortTitle} | Rob Maye`}
+  description={LOG_META.description}
+  bodyClass="paper"
+>
+  <Fragment slot="head">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+  </Fragment>
+  <article>
+    <!-- 1. Logbook masthead (double rule, quiet meta) -->
+    <header class="mb-8">
+      <div
+        class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-stone-500 dark:text-stone-400 mb-6 py-2 border-y-[3px] border-double border-(--dc-rule-strong)/50"
+      >
+        <span class="uppercase tracking-wider text-stone-700 dark:text-stone-300 font-medium">
+          Living log &middot; Rev {LOG_META.revision}
+        </span>
+        <span>&middot;</span>
+        <span>
+          Updated <FormattedDate date={new Date(LOG_META.lastUpdatedDisplay)} />
+        </span>
+        <span>&middot;</span>
+        <span>
+          {counts.CONFIRMED} confirmed, {counts.RUMOUR} rumour, {counts.MITIGATED} mitigated
+        </span>
+        {
+          commitHash && (
+            <>
+              <span>&middot;</span>
+              <a
+                href={`${REPO_URL}/commits/master/${DATA_FILE_PATH}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-amber-600 dark:text-amber-400 hover:text-amber-500 underline underline-offset-2"
+              >
+                changelog ({commitHash})
+              </a>
+            </>
+          )
+        }
+      </div>
+
+      <!-- 2. H1 + Rob's Opening Lede -->
+      <h1
+        class="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight leading-[1.05] text-stone-900 dark:text-stone-100 mb-5"
+      >
+        {LOG_META.title}
+      </h1>
+
+      <p class="font-serif-display text-xl italic leading-relaxed text-stone-800 dark:text-stone-200 mb-7">
+        I put it to you that if you are remotely familiar with AI tools, then
+        the responsibility falls on you to look after your loved ones.
+      </p>
+
+      <!-- 3. Auto-Derived Family Status Banner (calm left-border callout, visible on all screens) -->
+      <div
+        class:list={[
+          "rounded-r-lg border-l-4 px-4 py-3 mb-6 bg-(--dc-card)",
+          family.actionNeeded
+            ? "border-red-600 dark:border-red-400"
+            : "border-emerald-600 dark:border-emerald-400",
+        ]}
+      >
+        <div class="text-xs font-mono uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-0.5">
+          {family.label}
+        </div>
+        <p class="text-sm text-stone-900 dark:text-stone-100 leading-snug">
+          {family.line}
+        </p>
+      </div>
+
+      <!-- 4. Evergreen Family Baseline (the sendable standing habits card) -->
+      <section
+        aria-labelledby="family-baseline-heading"
+        class="rounded-lg border border-dashed border-(--dc-rule-strong)/40 bg-(--dc-card)/70 px-5 py-4 mb-8"
+      >
+        <div class="flex items-baseline justify-between gap-2 mb-2.5">
+          <h2
+            id="family-baseline-heading"
+            class="font-serif-display text-lg font-medium text-stone-900 dark:text-stone-100"
+          >
+            Family Baseline (Always On)
+          </h2>
+          <span class="text-xs font-mono text-stone-500 dark:text-stone-400">
+            5 standing habits
+          </span>
+        </div>
+        <ol class="list-decimal pl-5 space-y-1.5 text-sm text-stone-800 dark:text-stone-200 leading-relaxed">
+          {EVERGREEN_FAMILY_BASELINE.map((habit) => <li>{habit}</li>)}
+        </ol>
+      </section>
+    </header>
+
+    <!-- 5. Rest of Rob's Frame -->
+    <section class="prose mb-8">
+      <p>
+        This is a stateful, evolving log of my strategy and patches. I look
+        after my family and I cannot give specific advice to everyone who asks.
+        So get your AI of choice on your case and ask it, epistemically from
+        first principles, to grill you about your exposure and the exposure of
+        the people who rely on you.
+      </p>
+      <p>
+        The truth is most of this is not going to be digestible, but it is the
+        best I can do to help people broadly rather than helping a few very
+        specifically. Every entry starts with a short{" "}
+        <strong>ASD-STE100</strong> summary. ASD-STE100 is the simplified
+        English used in aircraft maintenance manuals so nobody misreads a
+        warning under stress. One word has one meaning. Sentences are short.
+        Each sentence gives one instruction. If you just want to know whether
+        your parents need to do anything today, read the Family Status box and
+        stop.
+      </p>
+      <p>
+        I try to cover root issues rather than language-specific or
+        library-specific noise, and track whether big events stay a{" "}
+        <code>RUMOUR</code>, become <code>CONFIRMED</code>, get{" "}
+        <code>MITIGATED</code>, or turn out <code>DEBUNKED</code> (are those
+        all the states we need?). I do not promise full breadth. DYOR. I do
+        promise to log what affects me and the people I care about.
+      </p>
+    </section>
+
+    <!-- 6. Action Bar -->
+    <div class="mb-12 pb-6 border-b border-(--dc-rule)">
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="copy-for-ai-btn"
+          class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold transition-colors cursor-pointer"
+        >
+          Copy for your AI
+        </button>
+        <button
+          type="button"
+          id="expand-all-btn"
+          class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-md border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
+        >
+          Expand technical details
+        </button>
+        <a
+          href="#non-digestible"
+          class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-md border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+        >
+          Skip to the non-digestible bit &darr;
+        </a>
+        <a
+          href="/defensive-coscaling.md"
+          class="inline-flex items-center gap-1 text-xs font-mono px-2.5 py-1.5 rounded-md border border-(--dc-rule) text-stone-600 dark:text-stone-400 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+        >
+          raw .md
+        </a>
+        <a
+          href="/defensive-coscaling.json"
+          class="inline-flex items-center gap-1 text-xs font-mono px-2.5 py-1.5 rounded-md border border-(--dc-rule) text-stone-600 dark:text-stone-400 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+        >
+          .json
+        </a>
+      </div>
+      <p
+        id="copy-status"
+        role="status"
+        aria-live="polite"
+        class="text-xs font-mono text-stone-500 dark:text-stone-400 mt-2 min-h-[1rem]"
+      ></p>
+    </div>
+
+    <!-- 7. State Log (h2 text-2xl, divide-y native site rhythm, audience filter) -->
+    <section id="log" class="mb-16">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+        <h2
+          class="font-serif-display text-3xl font-medium tracking-tight text-stone-900 dark:text-stone-100"
+        >
+          State Log
+        </h2>
+        <div
+          id="audience-filters"
+          class="flex items-center gap-1.5 text-xs font-mono"
+        >
+          <button
+            type="button"
+            data-filter="all"
+            class="px-2.5 py-1 rounded-full border border-stone-900 dark:border-stone-100 bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-950 cursor-pointer"
+          >
+            All ({LOG_ENTRIES.length})
+          </button>
+          <button
+            type="button"
+            data-filter="family"
+            class="px-2.5 py-1 rounded-full border border-(--dc-rule) text-stone-600 dark:text-stone-400 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer"
+          >
+            Family ({familyCount})
+          </button>
+          <button
+            type="button"
+            data-filter="builders"
+            class="px-2.5 py-1 rounded-full border border-(--dc-rule) text-stone-600 dark:text-stone-400 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer"
+          >
+            Builders ({builderCount})
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="log-list"
+        class="divide-y divide-(--dc-rule) border-t border-b border-(--dc-rule)"
+      >
+        {
+          LOG_ENTRIES.map((entry, i) => (
+            <div
+              id={entry.id}
+              data-audience={entry.audience}
+              class="py-7 scroll-mt-20"
+            >
+              <!-- Single compact entry meta line -->
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-stone-500 dark:text-stone-400 mb-3">
+                <span class="text-stone-400 dark:text-stone-500 tabular-nums">
+                  No. {pad(LOG_ENTRIES.length - i)}
+                </span>
+                <span class:list={["stamp text-[11px] mx-1", stampClass(entry.state, entry.audience)]}>
+                  {entry.state}
+                </span>
+                {entry.stateHistory.length > 1 && (
+                  <span>
+                    ({entry.stateHistory.map((s) => s.state).join(" -> ")})
+                  </span>
+                )}
+                <span>&middot;</span>
+                <span>{audienceLabels[entry.audience]}</span>
+                {entry.standing && (
+                  <>
+                    <span>&middot;</span>
+                    <span>Standing habit</span>
+                  </>
+                )}
+                <span>&middot;</span>
+                <FormattedDate date={new Date(entry.date)} />
+                {entry.lastChanged !== entry.date && (
+                  <span>
+                    (updated <FormattedDate date={new Date(entry.lastChanged)} />)
+                  </span>
+                )}
+                <a
+                  href={`#${entry.id}`}
+                  aria-label={`Permalink to ${entry.title}`}
+                  class="ml-auto text-stone-400 hover:text-amber-600 dark:hover:text-amber-400"
+                >
+                  #
+                </a>
+              </div>
+
+              <h3 class="font-serif-display text-2xl font-medium text-stone-900 dark:text-stone-100 leading-snug mb-3">
+                {entry.title}
+              </h3>
+
+              <!-- Human Layer (ASD-STE100): What to do FIRST -->
+              <div class="space-y-2.5 text-sm leading-relaxed">
+                <p class="text-stone-900 dark:text-stone-100 border-l-2 border-stone-400 dark:border-stone-600 pl-3.5 py-0.5">
+                  <strong class="font-semibold">What to do today:</strong>{" "}
+                  {entry.ste100.whatToDo}
+                </p>
+                <p class="text-stone-700 dark:text-stone-300">
+                  <strong class="font-medium text-stone-900 dark:text-stone-100">
+                    What happened:
+                  </strong>{" "}
+                  {entry.ste100.whatHappened}
+                </p>
+                <p class="text-stone-700 dark:text-stone-300">
+                  <strong class="font-medium text-stone-900 dark:text-stone-100">
+                    Who is affected:
+                  </strong>{" "}
+                  {entry.ste100.whoIsAffected}
+                </p>
+              </div>
+
+              <!-- Collapsible Technical Drawer (sans-serif body text, mono only for labels/IDs) -->
+              <details class="tech-drawer group mt-4">
+                <summary class="text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer select-none inline-flex items-center gap-1.5 list-none">
+                  <span>Technical details</span>
+                  <span class="transition-transform group-open:rotate-180">
+                    &#9662;
+                  </span>
+                </summary>
+                <div class="mt-3 pl-4 border-l border-(--dc-rule) space-y-3 text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+                  {entry.cves.length > 0 && (
+                    <div class="text-xs font-mono text-stone-500 dark:text-stone-400">
+                      CVEs: {entry.cves.join(", ")}
+                    </div>
+                  )}
+                  <div>
+                    <div class="text-xs font-mono uppercase text-stone-500 dark:text-stone-400 mb-0.5">
+                      Mechanism
+                    </div>
+                    <p>{entry.technical.mechanism}</p>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono uppercase text-stone-500 dark:text-stone-400 mb-0.5">
+                      Blast radius
+                    </div>
+                    <p>{entry.technical.blastRadius}</p>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono uppercase text-stone-500 dark:text-stone-400 mb-0.5">
+                      What changed ({entry.lastChanged})
+                    </div>
+                    <p>{entry.technical.whatChanged}</p>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono uppercase text-stone-500 dark:text-stone-400 mb-1">
+                      Check first
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1">
+                      {entry.technical.verificationSteps.map((s) => (
+                        <li>{s}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono uppercase text-stone-500 dark:text-stone-400 mb-1">
+                      Recommended actions
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1">
+                      {entry.technical.recommendedActions.map((a) => (
+                        <li>{a}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono uppercase text-stone-500 dark:text-stone-400 mb-1">
+                      Primary sources
+                    </div>
+                    <ul class="space-y-1">
+                      {entry.technical.sources.map((src) => (
+                        <li>
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-amber-600 dark:text-amber-400 underline underline-offset-2 hover:text-amber-500"
+                          >
+                            {src.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 8. The Non-Digestible Bit (h2 text-xl, matches .md order) -->
+    <section
+      id="non-digestible"
+      class="pt-8 space-y-10 scroll-mt-20"
+    >
+      <div>
+        <h2
+          class="font-serif-display text-3xl font-medium tracking-tight text-stone-900 dark:text-stone-100 mb-2"
+        >
+          The Non-Digestible Bit
+        </h2>
+        <p class="text-sm text-stone-600 dark:text-stone-400">
+          For your AI agent. Pull{" "}
+          <a
+            href="/defensive-coscaling.md"
+            class="font-mono text-amber-600 dark:text-amber-400 underline underline-offset-2"
+          >
+            /defensive-coscaling.md
+          </a>{" "}
+          or poll{" "}
+          <a
+            href="/defensive-coscaling.json"
+            class="font-mono text-amber-600 dark:text-amber-400 underline underline-offset-2"
+          >
+            /defensive-coscaling.json
+          </a>{" "}
+          on a schedule tuned to your paranoia.
+        </p>
+      </div>
+
+      <!-- 1. Agent Directive (HARD RULE first) -->
+      <div>
+        <h3 class="text-base font-medium text-stone-900 dark:text-stone-100 mb-2">
+          1. Agent Directive
+        </h3>
+        <pre
+          class="text-xs font-mono bg-(--dc-slab) text-(--dc-slab-ink) border border-(--dc-slab) rounded-lg p-4 overflow-x-auto whitespace-pre-wrap leading-relaxed"
+        >{AGENT_DIRECTIVE}</pre>
+      </div>
+
+      <!-- 2. First-Principles Grill Prompt -->
+      <div>
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-base font-medium text-stone-900 dark:text-stone-100">
+            2. First-Principles Grill Prompt
+          </h3>
+          <button
+            type="button"
+            id="copy-prompt-btn"
+            class="text-xs font-mono px-2.5 py-1 rounded border border-stone-300 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
+          >
+            Copy prompt
+          </button>
+        </div>
+        <pre
+          class="text-xs font-mono bg-(--dc-slab) text-(--dc-slab-ink) border border-(--dc-slab) rounded-lg p-4 overflow-x-auto whitespace-pre-wrap leading-relaxed"
+        >{FIRST_PRINCIPLES_PROMPT}</pre>
+      </div>
+
+      <!-- 3. Paranoia Tuning -->
+      <div>
+        <h3 class="text-base font-medium text-stone-900 dark:text-stone-100 mb-3">
+          3. Paranoia Tuning
+        </h3>
+        <div class="divide-y divide-(--dc-rule) border-t border-b border-(--dc-rule)">
+          {
+            PARANOIA_TIERS.map((tier) => (
+              <div class="py-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="font-medium text-sm text-stone-900 dark:text-stone-100">
+                    {tier.name}
+                  </span>
+                  <code class="text-xs font-mono text-stone-500 dark:text-stone-400">
+                    {tier.cron} &middot; {tier.cadence}
+                  </code>
+                </div>
+                <div class="text-xs text-stone-500 dark:text-stone-400 mb-1">
+                  For: {tier.forWho}
+                </div>
+                <p class="text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+                  {tier.behaviour}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+        <pre
+          class="mt-4 text-xs font-mono bg-(--dc-slab) text-(--dc-slab-ink) border border-(--dc-slab) rounded-lg p-4 overflow-x-auto leading-relaxed"
+        >{`# Poll JSON with ETag; fetch full .md only when revision increases
+LAST_REV=$(cat .dc_rev 2>/dev/null || echo 0)
+curl -fsS --etag-compare .dc_etag --etag-save .dc_etag -o .dc.json ${SITE_URL}/defensive-coscaling.json
+if jq -e --argjson r "$LAST_REV" '.revision > $r' .dc.json >/dev/null; then
+  jq -r '.revision' .dc.json > .dc_rev
+  curl -fsS ${SITE_URL}/defensive-coscaling.md
+fi`}</pre>
+      </div>
+
+      <!-- 4. Where I actually look -->
+      <div>
+        <h3 class="text-base font-medium text-stone-900 dark:text-stone-100 mb-2">
+          4. Where I actually look
+        </h3>
+        <ul class="space-y-1.5 text-sm">
+          {
+            REPUTABLE_TRACKERS.map((tracker) => (
+              <li class="flex items-center gap-2">
+                <span class="text-stone-400 font-mono text-xs">&rarr;</span>
+                <a
+                  href={tracker.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-amber-600 dark:text-amber-400 hover:text-amber-500 underline underline-offset-2"
+                >
+                  {tracker.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="pt-4 border-t border-(--dc-rule)">
+        <a
+          href="#log"
+          class="text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400"
+        >
+          &uarr; Back to State Log
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <script id="copy-markdown-data" type="application/json" set:html={safeJson(rawMarkdown)} />
+  <script id="copy-prompt-data" type="application/json" set:html={safeJson(FIRST_PRINCIPLES_PROMPT)} />
+</BaseLayout>
+
+<script>
+  const statusEl = document.getElementById("copy-status");
+
+  async function copyFromScript(
+    scriptId: string,
+    button: HTMLButtonElement,
+    doneLabel: string,
+    statusMsg: string
+  ) {
+    const el = document.getElementById(scriptId);
+    if (!el?.textContent) return;
+    const text = JSON.parse(el.textContent);
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = doneLabel;
+      if (statusEl) statusEl.textContent = statusMsg;
+      setTimeout(() => {
+        button.textContent = original;
+      }, 2000);
+    } catch {
+      button.textContent = "Copy failed";
+      if (statusEl) {
+        statusEl.innerHTML =
+          'Clipboard blocked. Open <a href="/defensive-coscaling.md" class="underline text-amber-600 dark:text-amber-400">/defensive-coscaling.md</a> directly.';
+      }
+      setTimeout(() => {
+        button.textContent = original;
+      }, 2200);
+    }
+  }
+
+  const aiBtn = document.getElementById("copy-for-ai-btn") as HTMLButtonElement | null;
+  aiBtn?.addEventListener("click", () =>
+    copyFromScript(
+      "copy-markdown-data",
+      aiBtn,
+      "Copied!",
+      "Copied prompt + live log. Now paste into Claude or ChatGPT."
+    )
+  );
+
+  const promptBtn = document.getElementById("copy-prompt-btn") as HTMLButtonElement | null;
+  promptBtn?.addEventListener("click", () =>
+    copyFromScript(
+      "copy-prompt-data",
+      promptBtn,
+      "Copied!",
+      "Copied grill prompt. Paste into your AI along with the log URL."
+    )
+  );
+
+  // Expand / collapse all technical drawers
+  const expandBtn = document.getElementById("expand-all-btn") as HTMLButtonElement | null;
+  let allExpanded = false;
+  expandBtn?.addEventListener("click", () => {
+    allExpanded = !allExpanded;
+    document.querySelectorAll<HTMLDetailsElement>(".tech-drawer").forEach((d) => {
+      d.open = allExpanded;
+    });
+    expandBtn.textContent = allExpanded
+      ? "Collapse technical details"
+      : "Expand technical details";
+  });
+
+  // Audience filter chips
+  const filterWrap = document.getElementById("audience-filters");
+  const items = document.querySelectorAll<HTMLElement>("#log-list > div[data-audience]");
+  filterWrap?.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-filter]");
+    if (!btn) return;
+    const mode = btn.dataset.filter || "all";
+
+    filterWrap.querySelectorAll<HTMLButtonElement>("button[data-filter]").forEach((b) => {
+      const active = b.dataset.filter === mode;
+      b.classList.toggle("bg-stone-900", active);
+      b.classList.toggle("dark:bg-stone-100", active);
+      b.classList.toggle("text-stone-50", active);
+      b.classList.toggle("dark:text-stone-950", active);
+      b.classList.toggle("border-stone-900", active);
+      b.classList.toggle("dark:border-stone-100", active);
+      b.classList.toggle("text-stone-600", !active);
+      b.classList.toggle("dark:text-stone-400", !active);
+      b.classList.toggle("border-(--dc-rule)", !active);
+    });
+
+    items.forEach((item) => {
+      const aud = item.dataset.audience;
+      const show =
+        mode === "all" ||
+        aud === "everyone" ||
+        aud === mode;
+      item.style.display = show ? "" : "none";
+    });
+  });
+</script>

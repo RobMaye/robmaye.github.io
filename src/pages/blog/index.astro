@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BlogPostCard from "../../components/BlogPostCard.astro";
+import FormattedDate from "../../components/FormattedDate.astro";
+import { LOG_META } from "../../data/defensive-coscaling";
 import { getCollection } from "astro:content";
 
 const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
@@ -19,6 +21,23 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
   <p class="text-stone-500 dark:text-stone-400 mb-6">
     Long-form thoughts on AI, cognition, and systems.
   </p>
+
+  <a
+    href="/defensive-coscaling"
+    class="block py-5 mb-4 border-t border-b border-stone-200 dark:border-stone-800 group"
+  >
+    <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 mb-1">
+      <h2 class="font-medium text-stone-900 dark:text-stone-100 group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+        {LOG_META.title}
+      </h2>
+      <span class="text-xs font-mono text-stone-500 dark:text-stone-400 shrink-0">
+        Living log &middot; <FormattedDate date={new Date(LOG_META.lastUpdatedDisplay)} />
+      </span>
+    </div>
+    <p class="text-sm text-stone-500 dark:text-stone-400">
+      {LOG_META.description}
+    </p>
+  </a>
 
   {allTags.length > 0 && (
     <div class="flex flex-wrap gap-2 mb-8" id="tag-filters">
