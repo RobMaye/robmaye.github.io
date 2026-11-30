@@ -56,12 +56,12 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 6,
+  revision: 7,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-11-30T12:32:00Z",
+  lastUpdated: "2026-11-30T17:18:00Z",
   lastUpdatedDisplay: "2026-11-30",
 };
 
@@ -139,50 +139,56 @@ export const LOG_ENTRIES: LogEntry[] = [
     date: "2026-11-29",
     lastChanged: "2026-11-30",
     verifiedAt: "2026-11-30",
-    title: "AI cryptanalysis rumours, MIT Lattice Workshop, and CIRG (no live RSA-2048 break)",
+    title: "AI cryptanalysis rumour: leaked paper title points to post-quantum lattices, not RSA",
     state: "RUMOUR",
     stateHistory: [{ state: "RUMOUR", at: "2026-11-29" }],
     audience: "everyone",
     familyActionRequired: false,
     cves: [],
-    affects: ["rsa", "lattice", "ssh", "dkim", "tls", "jwt"],
+    affects: ["lattice", "ml-kem", "ml-dsa", "falcon", "post-quantum", "rsa"],
     ste100: {
       whatToDo:
         "Do nothing today. Keep automatic updates on. Do not click urgent links that ask you to reset accounts.",
       whatHappened:
-        "Top security researchers met at MIT to review new AI maths results and launched a new review group with a forthcoming statement. Social media posts claim everyday encryption is broken, but there is no proof of any live break. Researchers involved called those claims exaggerated or wrong.",
+        "Researchers say a new paper will soon show a faster way to attack some new types of encryption. The paper is not public yet. The attack needs a very large quantum computer. Nobody has one today. The paper is not about RSA, the older encryption that social media posts said was broken.",
       whoIsAffected:
-        "Nobody needs to act today. Banking, Signal, WhatsApp, and encrypted drives are not broken.",
+        "Nobody needs to act today. Banking, Signal, WhatsApp, and encrypted drives are not broken. This matters to the engineers who are moving the internet to new encryption.",
     },
     technical: {
       mechanism:
-        "Two separate threads converged on 29 Nov 2026. (1) Unverified X rumours claiming a frontier AI lab broke RSA-2048 (originally sparked by a Scott Aaronson blog comment that named no lab; public RSA factoring record is 896 bits by Steve Weis on 19 Sep 2026, still 1,152 bits short). (2) Verified primary receipts: a closed-door MIT CSAIL Lattice Frontier Workshop (16-17 Nov 2026) had a Day 2 panel titled 'Understanding the Anthropic results' that was renamed to 'Discussion' in GitHub commit fc671dd (29 Nov, 15:33 UTC). Alongside it, 21 prominent cryptographers (Dan Boneh, Matthew Green, Nadia Heninger, Vinod Vaikuntanathan, Yael Kalai, Vadim Lyubashevsky, and others) launched the independent Cryptography Incident Review Group (cirg.org) with a 'Forthcoming statement' placeholder at /statements/1/. Vaikuntanathan stated online speculation is 'blown up, others flat out wrong'; Steve Weis clarified CIRG is independent. Likely a theoretical cryptanalysis advance (possibly lattice-related) rather than a practical break of deployed systems.",
+        "Three threads. (1) RSA-2048 break rumours on X, originally sparked by a Scott Aaronson blog comment that named no lab. The public RSA factoring record is 896 bits (Steve Weis, 19 Sep 2026). On 30 Nov Nadim Kobeissi, who says he has a copy of the forthcoming result, posted: 'The result does not concern RSA.' (2) The closed-door MIT CSAIL Lattice Frontier Workshop (16-17 Nov 2026) renamed its Day 2 panel from 'Understanding the Anthropic results' to 'Discussion' (commit fc671dd, 29 Nov), and 21 cryptographers launched the independent Cryptography Incident Review Group (cirg.org) with a forthcoming statement. Vinod Vaikuntanathan called the online speculation 'blown up, others flat out wrong'. (3) The paper title surfaced through hash commitments: Kobeissi published a SHA3-256 hash and Charles Hoskinson a SHA-256 hash before the title circulated. Both match 'Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings' (checked locally on 30 Nov; hash values taken from press reports). A matching hash proves the title was fixed in advance, not what the paper shows. Module lattices of small rank over power-of-two cyclotomic rings are the structure underneath ML-KEM (FIPS 203) and ML-DSA (FIPS 204), and Falcon uses NTRU lattices over the same rings. A quasi-polynomial quantum algorithm for a lattice problem is not automatically a key-recovery attack at deployed parameters. Precedent: Yilei Chen's April 2024 quantum algorithm for LWE was withdrawn within about ten days after a bug was found. Anthropic has not commented.",
       blastRadius:
-        "No deployed cryptosystem is confirmed broken. If a practical classical RSA break ever landed: legacy RSA SSH keys, RSA-signed JWTs, RSA WebPKI certs, S/MIME/PGP RSA keys, and RSA DKIM keys. Not affected by an RSA break: AES-256, ChaCha20, SHA-256, Ed25519, secp256k1, Signal PQXDH, and TLS 1.3 ECDHE. Watch CIRG's forthcoming statement in case lattice/PQ assumptions are affected instead.",
+        "No deployed cryptosystem is confirmed broken, and nothing in this result runs without a large fault-tolerant quantum computer, which does not exist. If the result holds and reaches real parameters, the post-quantum hedge in ML-KEM, ML-DSA, and Falcon weakens. That matters most for harvest-now-decrypt-later data that must stay secret for years. Hybrid key exchange (X25519 plus ML-KEM, as deployed in Chrome, Signal PQXDH, and iMessage PQ3) keeps its classical security from X25519. Not affected: RSA (per Kobeissi), AES, SHA-2 and SHA-3, hash-based signatures (SLH-DSA), and code-based schemes (HQC, Classic McEliece).",
       whatChanged:
-        "Updated 29 Nov 2026 (22:29 UTC) with verified primary receipts: MIT Lattice Frontier Workshop commit fc671dd, cirg.org launch (21 cryptographers), and public clarifications from Vinod Vaikuntanathan and Steve Weis. State remains RUMOUR pending cirg.org/statements/1/. Updated 30 Nov 2026: RSA-896 source swapped to Steve Weis's own write-up.",
+        "Updated 30 Nov 2026 (17:18 UTC): the paper title surfaced via matching hash commitments from Nadim Kobeissi (SHA3-256) and Charles Hoskinson (SHA-256), both checked locally against the title. Kobeissi says the result does not concern RSA. Focus moves from RSA to post-quantum lattices. State remains RUMOUR until the paper and cirg.org/statements/1/ are public.",
       verificationSteps: [
-        "Watch https://cirg.org/statements/1/ for the formal Cryptography Incident Review Group statement before taking any emergency action.",
-        "Ask your human whether to inventory legacy RSA usage (SSH keys, DKIM DNS records, TLS chains, JWT algorithms) as calm background hygiene.",
-        "Note: hybrid X25519+ML-KEM is a quantum hedge, not a classical RSA fix; keep classical, quantum, and lattice threats distinct.",
+        "Watch https://cirg.org/statements/1/ and wait for the paper itself before acting.",
+        "When the paper is out, check whether it gives a concrete cost at ML-KEM-768 and ML-DSA-65 parameters, or only an asymptotic bound.",
+        "Ask your human whether they hold data that must stay secret for 10+ years and is protected only by post-quantum key exchange with no classical hybrid.",
+        "Keep classical, quantum, and lattice threats distinct: this is a quantum result about lattices, not a classical break of RSA.",
       ],
       recommendedActions: [
-        "Do not emergency-rotate consumer accounts over social-media speculation.",
-        "Calm hygiene worth doing anyway: use passphrase-protected Ed25519 for SSH, and dual-sign DKIM with RSA-2048 plus Ed25519 (do not swap to Ed25519 alone because verifier support is patchy).",
-        "Wait for cirg.org/statements/1/ to see what mathematical result is actually disclosed and whether any deployed primitive is affected.",
+        "Do not emergency-rotate anything over this. No deployed system is broken today.",
+        "Keep hybrid key exchange (X25519 plus ML-KEM) rather than switching to post-quantum only.",
+        "Builders planning a post-quantum migration: keep crypto-agility, and track hash-based (SLH-DSA) and code-based (HQC) options as fallbacks.",
+        "Calm hygiene worth doing anyway: passphrase-protected Ed25519 keys for SSH.",
       ],
       sources: [
         {
-          label: "Cryptography Incident Review Group (cirg.org)",
-          url: "https://cirg.org/",
+          label: "Cryptography Incident Review Group (cirg.org), statement 1 (forthcoming)",
+          url: "https://cirg.org/statements/1/",
         },
         {
-          label: "MIT CSAIL Lattice Frontier Workshop (latticefrontier.org)",
-          url: "https://latticefrontier.org/",
-        },
-        {
-          label: "GitHub commit fc671dd: panel renamed from 'Understanding the Anthropic results' to 'Discussion'",
+          label: "GitHub commit fc671dd: workshop panel renamed from 'Understanding the Anthropic results' to 'Discussion'",
           url: "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3",
+        },
+        {
+          label: "Officechai: hashes from Nadim Kobeissi and Charles Hoskinson point to a lattice result (30 Nov 2026)",
+          url: "https://officechai.com/ai/anthropics-upcoming-cryptanalysis-paper-targets-lattices-not-rsa-hashes-from-nadim-kobeissi-and-charles-hoskinson-point-to-quantum-algorithm-result/",
+        },
+        {
+          label: "NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
+          url: "https://csrc.nist.gov/pubs/fips/203/final",
         },
         {
           label: "Steve Weis: RSA-896 (factored 19 Sep 2026; no impact on deployed RSA-2048)",
