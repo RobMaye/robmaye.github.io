@@ -56,13 +56,13 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 7,
+  revision: 8,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-11-30T17:18:00Z",
-  lastUpdatedDisplay: "2026-11-30",
+  lastUpdated: "2026-12-01T07:40:00Z",
+  lastUpdatedDisplay: "2026-12-01",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -135,49 +135,97 @@ export const REPUTABLE_TRACKERS: SourceLink[] = [
 
 export const LOG_ENTRIES: LogEntry[] = [
   {
-    id: "2026-11-29-rsa-2048-rumour",
-    date: "2026-11-29",
-    lastChanged: "2026-11-30",
-    verifiedAt: "2026-11-30",
-    title: "AI cryptanalysis rumour: leaked paper title points to post-quantum lattices, not RSA",
-    state: "RUMOUR",
-    stateHistory: [{ state: "RUMOUR", at: "2026-11-29" }],
-    audience: "everyone",
+    id: "2026-11-30-anthropic-lattice-papers",
+    date: "2026-11-30",
+    lastChanged: "2026-12-01",
+    verifiedAt: "2026-12-01",
+    title: "Anthropic lattice papers: a real quantum attack on the maths behind ML-KEM, far too slow to matter (CIRG)",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-11-30" }],
+    audience: "builders",
     familyActionRequired: false,
     cves: [],
-    affects: ["lattice", "ml-kem", "ml-dsa", "falcon", "post-quantum", "rsa"],
+    affects: ["lattice", "ml-kem", "ml-dsa", "post-quantum", "crypto-agility"],
     ste100: {
       whatToDo:
-        "Do nothing today. Keep automatic updates on. Do not click urgent links that ask you to reset accounts.",
+        "Do nothing. Your phone, bank, and messages are safe. Engineers: see the technical details below.",
       whatHappened:
-        "Researchers say a new paper will soon show a faster way to attack some new types of encryption. The paper is not public yet. The attack needs a very large quantum computer. Nobody has one today. The paper is not about RSA, the older encryption that social media posts said was broken.",
+        "An AI model at Anthropic found a new way to attack the maths behind new types of encryption. Independent experts checked the result. The attack is far too slow to use, even with a quantum computer. The experts say the new encryption is still safe. They also expect the attack to get better.",
       whoIsAffected:
-        "Nobody needs to act today. Banking, Signal, WhatsApp, and encrypted drives are not broken. This matters to the engineers who are moving the internet to new encryption.",
+        "Nobody needs to act. This matters to engineers who build encryption and choose which standards to use.",
     },
     technical: {
       mechanism:
-        "Three threads. (1) RSA-2048 break rumours on X, originally sparked by a Scott Aaronson blog comment that named no lab. The public RSA factoring record is 896 bits (Steve Weis, 19 Sep 2026). On 30 Nov Nadim Kobeissi, who says he has a copy of the forthcoming result, posted: 'The result does not concern RSA.' (2) The closed-door MIT CSAIL Lattice Frontier Workshop (16-17 Nov 2026) renamed its Day 2 panel from 'Understanding the Anthropic results' to 'Discussion' (commit fc671dd, 29 Nov), and 21 cryptographers launched the independent Cryptography Incident Review Group (cirg.org) with a forthcoming statement. Vinod Vaikuntanathan called the online speculation 'blown up, others flat out wrong'. (3) The paper title surfaced through hash commitments: Kobeissi published a SHA3-256 hash and Charles Hoskinson a SHA-256 hash before the title circulated. Both match 'Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings' (checked locally on 30 Nov; hash values taken from press reports). A matching hash proves the title was fixed in advance, not what the paper shows. Module lattices of small rank over power-of-two cyclotomic rings are the structure underneath ML-KEM (FIPS 203) and ML-DSA (FIPS 204), and Falcon uses NTRU lattices over the same rings. A quasi-polynomial quantum algorithm for a lattice problem is not automatically a key-recovery attack at deployed parameters. Precedent: Yilei Chen's April 2024 quantum algorithm for LWE was withdrawn within about ten days after a bug was found. Anthropic has not commented.",
+        "On 30 Nov 2026 Anthropic published four papers with Lean 4 formalisations in anthropics/formal-math. Per the README, the results 'were discovered by an internal research Claude model' and the formalisation was written by AI models. The main result, 'Galactic quasi-polynomial quantum algorithms for integral and module lattices', is a quantum algorithm for module-lattice problems, including some versions of Ring- and Module-LWE, over power-of-two cyclotomic rings: the algebraic structure of ML-KEM and ML-DSA. The other three papers are reductions between lattice problems (search SVP, SIS, SIVP, LWE, GapSVP) and a classical public-key encryption construction. Anthropic's README: 'The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.' The title committed to by hash before release was an earlier version of the main paper's title.",
       blastRadius:
-        "No deployed cryptosystem is confirmed broken, and nothing in this result runs without a large fault-tolerant quantum computer, which does not exist. If the result holds and reaches real parameters, the post-quantum hedge in ML-KEM, ML-DSA, and Falcon weakens. That matters most for harvest-now-decrypt-later data that must stay secret for years. Hybrid key exchange (X25519 plus ML-KEM, as deployed in Chrome, Signal PQXDH, and iMessage PQ3) keeps its classical security from X25519. Not affected: RSA (per Kobeissi), AES, SHA-2 and SHA-3, hash-based signatures (SLH-DSA), and code-based schemes (HQC, Classic McEliece).",
+        "CIRG's initial assessment (30 Nov): against ML-KEM and ML-DSA the attack 'requires vastly more computation than the best previously known attacks', and even 2^1000 quantum operations is far below its cost for the smallest parameter sets (ML-KEM-512, ML-DSA-44). No improvement in classical attacks on any mainstream lattice cryptosystem, and no quantum gain against unstructured lattices. The real effect is long-term: less confidence in structured lattices, and CIRG expects the attack to be improved.",
       whatChanged:
-        "Updated 30 Nov 2026 (17:18 UTC): the paper title surfaced via matching hash commitments from Nadim Kobeissi (SHA3-256) and Charles Hoskinson (SHA-256), both checked locally against the title. Kobeissi says the result does not concern RSA. Focus moves from RSA to post-quantum lattices. State remains RUMOUR until the paper and cirg.org/statements/1/ are public.",
+        "Logged as CONFIRMED on 1 Dec 2026 from Anthropic's published papers and CIRG's initial assessment. CONFIRMED here means the result is real, not that anything deployed is at risk. This resolves the earlier RSA-2048 rumour entry, now DEBUNKED.",
       verificationSteps: [
-        "Watch https://cirg.org/statements/1/ and wait for the paper itself before acting.",
-        "When the paper is out, check whether it gives a concrete cost at ML-KEM-768 and ML-DSA-65 parameters, or only an asymptotic bound.",
-        "Ask your human whether they hold data that must stay secret for 10+ years and is protected only by post-quantum key exchange with no classical hybrid.",
-        "Keep classical, quantum, and lattice threats distinct: this is a quantum result about lattices, not a classical break of RSA.",
+        "Ask your human whether anything they build relies only on a structured-lattice scheme, with no hybrid and no fallback.",
+        "Watch CIRG for a fuller assessment, and NIST for any change to ML-KEM or ML-DSA guidance.",
+        "Treat any claimed improvement as asymptotic until someone gives a concrete cost at ML-KEM-768 and ML-DSA-65 parameters.",
       ],
       recommendedActions: [
-        "Do not emergency-rotate anything over this. No deployed system is broken today.",
-        "Keep hybrid key exchange (X25519 plus ML-KEM) rather than switching to post-quantum only.",
-        "Builders planning a post-quantum migration: keep crypto-agility, and track hash-based (SLH-DSA) and code-based (HQC) options as fallbacks.",
-        "Calm hygiene worth doing anyway: passphrase-protected Ed25519 keys for SSH.",
+        "Keep migrating to post-quantum cryptography. Do not pause the move to ML-KEM.",
+        "Use the highest security level each application can support (for example ML-KEM-768 or ML-KEM-1024 rather than ML-KEM-512).",
+        "Keep hybrid key exchange (X25519 plus ML-KEM) and design for crypto-agility.",
+        "Track non-lattice options (hash-based SLH-DSA, code-based HQC) as fallbacks. CIRG urges standards bodies to standardise more diverse schemes.",
       ],
       sources: [
         {
-          label: "Cryptography Incident Review Group (cirg.org), statement 1 (forthcoming)",
+          label: "Anthropic: Four papers on lattices, Lean 4 formalisation (anthropics/formal-math, 30 Nov 2026)",
+          url: "https://github.com/anthropics/formal-math/tree/main/lattices",
+        },
+        {
+          label: "CIRG: Initial Assessment of Anthropic's Findings on Lattice Cryptography (30 Nov 2026)",
           url: "https://cirg.org/statements/1/",
         },
+        {
+          label: "NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
+          url: "https://csrc.nist.gov/pubs/fips/203/final",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-11-29-rsa-2048-rumour",
+    date: "2026-11-29",
+    lastChanged: "2026-12-01",
+    verifiedAt: "2026-12-01",
+    title: "'Everyday encryption is broken' rumour: debunked (no RSA-2048 break)",
+    state: "DEBUNKED",
+    stateHistory: [
+      { state: "RUMOUR", at: "2026-11-29" },
+      { state: "DEBUNKED", at: "2026-11-30" },
+    ],
+    audience: "everyone",
+    familyActionRequired: false,
+    cves: [],
+    affects: ["rsa", "ssh", "dkim", "tls", "jwt"],
+    ste100: {
+      whatToDo:
+        "Do nothing. Ignore posts that say all encryption is broken. Do not click urgent links that ask you to reset accounts.",
+      whatHappened:
+        "Social media posts said AI had broken the encryption that protects banks and messages. This was false. The real result was about new types of encryption, and experts say it is not a practical risk. See the newer entry above.",
+      whoIsAffected:
+        "Nobody. Banking, Signal, WhatsApp, and encrypted drives were never broken.",
+    },
+    technical: {
+      mechanism:
+        "From 29 Nov, posts on X claimed a frontier AI lab had broken RSA-2048, originally sparked by a Scott Aaronson blog comment that named no lab. The public RSA factoring record remains 896 bits (Steve Weis, 19 Sep 2026). Receipts at the time: the MIT CSAIL Lattice Frontier Workshop renamed its panel 'Understanding the Anthropic results' to 'Discussion' (commit fc671dd), 21 cryptographers launched the independent CIRG, and Vinod Vaikuntanathan called the speculation 'blown up, others flat out wrong'. On 30 Nov, hash commitments from Nadim Kobeissi (SHA3-256) and Charles Hoskinson (SHA-256) matched a lattice paper title, and Kobeissi posted: 'The result does not concern RSA.' Resolved the same day when Anthropic published its lattice papers and CIRG found no practical impact (see entry 2026-11-30-anthropic-lattice-papers).",
+      blastRadius:
+        "None. No deployed cryptosystem was broken. RSA, elliptic curves, AES, and SHA were never in scope of the real result.",
+      whatChanged:
+        "RUMOUR (29 Nov) to DEBUNKED (30 Nov): the RSA-2048 break claim was false. The real event was a theoretical quantum result on structured lattices, logged as its own CONFIRMED entry. Moved to DEBUNKED on 1 Dec 2026.",
+      verificationSteps: [
+        "Nothing to check for the RSA claim. Follow entry 2026-11-30-anthropic-lattice-papers for the real result.",
+      ],
+      recommendedActions: [
+        "Do not rotate RSA keys over this rumour.",
+        "Calm hygiene worth doing anyway: passphrase-protected Ed25519 keys for SSH.",
+      ],
+      sources: [
         {
           label: "GitHub commit fc671dd: workshop panel renamed from 'Understanding the Anthropic results' to 'Discussion'",
           url: "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3",
@@ -187,12 +235,12 @@ export const LOG_ENTRIES: LogEntry[] = [
           url: "https://officechai.com/ai/anthropics-upcoming-cryptanalysis-paper-targets-lattices-not-rsa-hashes-from-nadim-kobeissi-and-charles-hoskinson-point-to-quantum-algorithm-result/",
         },
         {
-          label: "NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
-          url: "https://csrc.nist.gov/pubs/fips/203/final",
-        },
-        {
           label: "Steve Weis: RSA-896 (factored 19 Sep 2026; no impact on deployed RSA-2048)",
           url: "https://saweis.net/posts/rsa-896.html",
+        },
+        {
+          label: "CIRG: Initial Assessment of Anthropic's Findings on Lattice Cryptography (30 Nov 2026)",
+          url: "https://cirg.org/statements/1/",
         },
       ],
     },
