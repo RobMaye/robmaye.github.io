@@ -56,12 +56,12 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 8,
+  revision: 9,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-01T07:40:00Z",
+  lastUpdated: "2026-12-01T09:40:00Z",
   lastUpdatedDisplay: "2026-12-01",
 };
 
@@ -158,9 +158,9 @@ export const LOG_ENTRIES: LogEntry[] = [
       mechanism:
         "On 30 Nov 2026 Anthropic published four papers with Lean 4 formalisations in anthropics/formal-math. Per the README, the results 'were discovered by an internal research Claude model' and the formalisation was written by AI models. The main result, 'Galactic quasi-polynomial quantum algorithms for integral and module lattices', is a quantum algorithm for module-lattice problems, including some versions of Ring- and Module-LWE, over power-of-two cyclotomic rings: the algebraic structure of ML-KEM and ML-DSA. The other three papers are reductions between lattice problems (search SVP, SIS, SIVP, LWE, GapSVP) and a classical public-key encryption construction. Anthropic's README: 'The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.' The title committed to by hash before release was an earlier version of the main paper's title.",
       blastRadius:
-        "CIRG's initial assessment (30 Nov): against ML-KEM and ML-DSA the attack 'requires vastly more computation than the best previously known attacks', and even 2^1000 quantum operations is far below its cost for the smallest parameter sets (ML-KEM-512, ML-DSA-44). No improvement in classical attacks on any mainstream lattice cryptosystem, and no quantum gain against unstructured lattices. The real effect is long-term: less confidence in structured lattices, and CIRG expects the attack to be improved.",
+        "CIRG's initial assessment (30 Nov): against ML-KEM and ML-DSA the attack 'requires vastly more computation than the best previously known attacks', and even 2^1000 quantum operations is far below its cost for the smallest parameter sets (ML-KEM-512, ML-DSA-44). Crucially (CIRG Footnote 3), the n^O(log n) speedup is asymptotic as ring degree n grows, whereas ML-KEM and ML-DSA hold n=256 fixed and reach higher security levels by increasing module rank k (where Paper 1's runtime exponent blows up as k^8). Anthropic found no improvement in classical attacks on any mainstream lattice scheme and no quantum gain against unstructured lattices; Papers 2-4 actually strengthen the theoretical post-quantum foundation for unstructured lattices. Long-term effect: less confidence in structured lattices, and CIRG expects the attack to be improved.",
       whatChanged:
-        "Logged as CONFIRMED on 1 Dec 2026 from Anthropic's published papers and CIRG's initial assessment. CONFIRMED here means the result is real, not that anything deployed is at risk. This resolves the earlier RSA-2048 rumour entry, now DEBUNKED.",
+        "Logged as CONFIRMED on 1 Dec 2026 from Anthropic's published papers and CIRG's initial assessment (updated with CIRG Footnote 3 on why scaling rank k at fixed n=256 sidesteps the asymptotic regime, plus unstructured-lattice strengthening). CONFIRMED here means the result is real, not that anything deployed is at risk. This resolves the earlier RSA-2048 rumour entry, now DEBUNKED.",
       verificationSteps: [
         "Ask your human whether anything they build relies only on a structured-lattice scheme, with no hybrid and no fallback.",
         "Watch CIRG for a fuller assessment, and NIST for any change to ML-KEM or ML-DSA guidance.",
@@ -184,6 +184,65 @@ export const LOG_ENTRIES: LogEntry[] = [
         {
           label: "NIST FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (ML-KEM)",
           url: "https://csrc.nist.gov/pubs/fips/203/final",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-11-30-react2keys-credential-harvest",
+    date: "2026-11-30",
+    lastChanged: "2026-12-01",
+    verifiedAt: "2026-12-01",
+    title: "React2Keys: self-funding AI loop steals 50,000+ cloud and AI keys via 3-minute CT log polling",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-11-30" }],
+    audience: "builders",
+    familyActionRequired: false,
+    cves: ["CVE-2025-55182", "CVE-2026-126187"],
+    affects: ["nextjs", "react-server-components", "api-keys", "ai-tokens", "ssh", "cloud-iam"],
+    ste100: {
+      whatToDo:
+        "Do you run a Next.js website? Update it today. Replace every secret key on that server. Check for unknown login keys. Do you not run a website? Do nothing.",
+      whatHappened:
+        "Attackers built an automated system that watches public certificate lists for new websites every three minutes. It breaks into unpatched Next.js sites within minutes. It stole more than 50,000 secret keys from 19,000 servers. It uses stolen AI and cloud accounts to pay for its next wave of attacks.",
+      whoIsAffected:
+        "Software developers and companies that run Next.js or React Server Components websites. Ordinary phone and laptop users are not affected.",
+    },
+    technical: {
+      mechanism:
+        "Disclosed 30 Nov 2026 by CloudSEK (from a recovered 1.9M-line exfiltration log and >900k-file toolkit): an automated operation ('React2Keys') polls six public Certificate Transparency logs (Google, Cloudflare, DigiCert, Sectigo) every 3 minutes, fingerprinting newly TLS-certed domains for Next.js within minutes of deployment (and inferring undocumented Cloudflare IP ranges to hit origin servers directly). It exploits CVE-2025-55182 ('React2Shell', Dec 2025 unauthenticated Next.js Server Actions / React Flight prototype-pollution RCE; do not conflate with Nov 2026's separate RSC Flight RCE CVE-2026-126187), returning output inside Next.js's thrown Error digest field. It harvests .env* files, AWS/Azure/GCP metadata and EKS Pod Identity tokens, live Postgres/Redis/MongoDB credentials, full Git repos, org-wide GitHub code search results, and Infisical vault dumps across 19,000+ hosts and 400+ organisations (50,000+ keys). Crucially, it steals victims' Claude Code OAuth tokens (refreshing them to bill inference to the victim's subscription), OpenAI Codex, OpenRouter, Azure AI Foundry, Google Gemini, and AWS accounts (auto-submitting the AWS Bedrock Anthropic use-case form), plus victim cloud tokens to fund AWS Lambda and VM scanning fleets across 1.48M additional target lines. Appends SSH Ed25519 key 'AAAAC3NzaC1lZDI1NTE5AAAAINiNfAw552VRo+E3mBu/MHaVsRDcN0BMGuVCjgIyHbb3' (comment 'bluelocale-foothold') to ~/.ssh/authorized_keys for persistence.",
+      blastRadius:
+        "Any internet-facing Next.js / React Server Components server deployed unpatched for CVE-2025-55182, plus every cloud account, database, GitHub org, secrets vault, and developer AI subscription whose credentials lived in that server's environment or filesystem.",
+      whatChanged:
+        "Logged as CONFIRMED on 1 Dec 2026 from CloudSEK's primary report. Concrete example of offensive coscaling: 3-minute CT-log discovery paired with stolen developer AI subscriptions and cloud compute funding the next scanning wave.",
+      verificationSteps: [
+        "Ask your human whether they run any Next.js or React Server Components deployment, and check their domains or work emails at https://exposure.cloudsek.com/react2keys.",
+        "If Next.js / RSC is in use, check versions against BOTH CVE-2025-55182 AND Nov 2026's separate CVE-2026-126187 (require >= 19.0.9 / 19.1.10 / 19.2.9 / 19.3.1).",
+        "Ask your human whether to check ~/.ssh/authorized_keys on any exposed server for 'bluelocale-foothold' or key blob 'AAAAC3NzaC1lZDI1NTE5AAAAINiNfAw552VRo+E3mBu/MHaVsRDcN0BMGuVCjgIyHbb3'.",
+        "Ask your human whether to audit Claude, OpenAI, OpenRouter, Gemini, and AWS Bedrock / CloudTrail usage logs for unexpected token refreshes or model-access requests.",
+      ],
+      recommendedActions: [
+        "Patching alone is insufficient if a host was ever exposed unpatched: rotate every environment variable, cloud key, DB password, GitHub token, AI API key / OAuth session, and secrets-manager gateway token on the host.",
+        "Upgrade React Server Components packages to >= 19.0.9 / 19.1.10 / 19.2.9 / 19.3.1 (covers both CVE-2025-55182 and CVE-2026-126187) and patched Next.js releases.",
+        "Lock origin servers to accept traffic only from your CDN/WAF (for example Cloudflare Authenticated Origin Pulls or strict IP allowlists) so CT-log + origin-IP scanners cannot bypass the edge.",
+        "Set hard monthly spend caps on all AI and cloud accounts, and never ship a server image before it is patched: CT logs announce new TLS certificates to attackers within 3 minutes.",
+      ],
+      sources: [
+        {
+          label: "CloudSEK: React2Keys AI-Powered React2Shell Campaign Steals 50,000+ Keys from 19K+ Victims (30 Nov 2026)",
+          url: "https://www.cloudsek.com/blog/react2keys-react2shell-ai-powered-credential-theft",
+        },
+        {
+          label: "CloudSEK: React2Keys Domain & Email Exposure Checker",
+          url: "https://exposure.cloudsek.com/react2keys",
+        },
+        {
+          label: "NVD: CVE-2025-55182 (React2Shell Server Actions / Flight RCE)",
+          url: "https://nvd.nist.gov/vuln/detail/CVE-2025-55182",
+        },
+        {
+          label: "GitHub Advisory GHSA-xqc2-xf4c-x3h3: Separate Nov 2026 RSC Flight RCE (CVE-2026-126187)",
+          url: "https://github.com/advisories/GHSA-xqc2-xf4c-x3h3",
         },
       ],
     },
