@@ -56,13 +56,13 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 9,
+  revision: 10,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-01T09:40:00Z",
-  lastUpdatedDisplay: "2026-12-01",
+  lastUpdated: "2026-12-02T07:32:00Z",
+  lastUpdatedDisplay: "2026-12-02",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -134,6 +134,105 @@ export const REPUTABLE_TRACKERS: SourceLink[] = [
 ];
 
 export const LOG_ENTRIES: LogEntry[] = [
+  {
+    id: "2026-12-01-whatsapp-ios-driveby-malware",
+    date: "2026-12-01",
+    lastChanged: "2026-12-02",
+    verifiedAt: "2026-12-02",
+    title: "WhatsApp forcing iPhone updates over active web-page malware on older iOS",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-01" }],
+    audience: "family",
+    familyActionRequired: true,
+    cves: [],
+    affects: ["ios", "iphone", "whatsapp", "consumer-device"],
+    ste100: {
+      whatToDo:
+        "Open Settings, General, Software Update on your iPhone today. Install the latest iOS update. Turn on Automatic Updates.",
+      whatHappened:
+        "Active malware is targeting older iPhones through normal websites. Loading a bad web page can infect an outdated iPhone with no clicks or downloads. This is an Apple iOS problem, not a WhatsApp bug. WhatsApp is now forcing users on older iOS versions to update.",
+      whoIsAffected:
+        "Anyone using an iPhone with an outdated version of iOS, especially parents and relatives who dismiss update prompts.",
+    },
+    technical: {
+      mechanism:
+        "Security teams observed drive-by web exploit chains targeting older, unpatched iOS versions (requiring no app download or user click beyond loading a compromised webpage). Because exploitation compromises the underlying OS rather than WhatsApp alone, local apps, photos, and financial data are exposed. In response, WhatsApp began issuing in-app warnings, forcing logouts on suspected compromised devices until iOS is updated, blocking new registrations on vulnerable iOS builds, and raising minimum supported iOS baselines.",
+      blastRadius:
+        "Unpatched iOS devices running older releases (prior to Apple's Nov 2026 security updates: iOS 27.2.1 / 26.7.3 / 18.7.12). Fully updated iPhones are not targeted by this enforcement.",
+      whatChanged:
+        "Logged as CONFIRMED with familyActionRequired: true on 2 Dec 2026. Concrete, immediate check for family iPhones.",
+      verificationSteps: [
+        "Ask your human to check every family iPhone under Settings > General > Software Update and confirm it is on the latest iOS release (27.2.1 / 26.7.3 / 18.7.12 or newer).",
+        "Confirm Automatic Updates (including Security Responses & System Files) are turned on.",
+      ],
+      recommendedActions: [
+        "Update all family iPhones and iPads today via Settings > General > Software Update.",
+        "If WhatsApp logs a family member out with an OS security prompt, update iOS first before signing back in.",
+      ],
+      sources: [
+        {
+          label: "WhatsApp Help Center: How to protect your account from malware (iPhone)",
+          url: "https://faq.whatsapp.com/239772381906374/?cms_platform=iphone&helpref=platform_switcher",
+        },
+        {
+          label: "Apple Security Releases (latest iOS / macOS versions)",
+          url: "https://support.apple.com/en-us/100100",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-01-ncsc-aisi-gpt-astra-cyberstrike",
+    date: "2026-12-01",
+    lastChanged: "2026-12-02",
+    verifiedAt: "2026-12-02",
+    title: "UK NCSC & AISI: frontier AI cracked a hardened corporate network with no planted flaws (GPT Astra, $168) + 13-min CyberStrikeAI intrusion",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-01" }],
+    audience: "builders",
+    familyActionRequired: false,
+    cves: [],
+    affects: ["exposed-services", "internal-networks", "iam", "lateral-movement", "php"],
+    ste100: {
+      whatToDo:
+        "Do you run servers? Give each app its own limited keys. Block servers from talking to systems they do not need. Ordinary phones and laptops need no action.",
+      whatHappened:
+        "UK cyber agencies tested a new AI model on a realistic company network with no planted weaknesses. The AI broke in every time for about $168 in computing cost. Separately, Microsoft reported real attackers using an AI tool to spread across three servers in 13 minutes.",
+      whoIsAffected:
+        "Companies, website owners, and people who run servers. Ordinary phones and laptops are not directly affected.",
+    },
+    technical: {
+      mechanism:
+        "Two primary disclosures on 1 Dec 2026 mark a step-change beyond 'old bugs exploited faster'. (1) UK NCSC and the AI Security Institute (AISI) published results from their hardened corporate cyber range ('Zero Energy'): unlike prior tests, there was no planted route to compromise. OpenAI's GPT-6.2 Astra completed the objective in 12/12 runs (median token cost $168; fastest 5h 18m), conducting original recon, forming and testing hypotheses, and building or adapting its own tools. Important caveats: evaluated offline with deployment safeguards disabled, and a network misconfiguration provided initial reach to internal services. (2) Microsoft Threat Intelligence published the first full operational breakdown of CyberStrikeAI (one of the Agentic Offensive Frameworks cited by CISA on 30 Nov): attackers targeted a custom PHP app on Linux at an ISP, queried subscriber databases within 7 minutes, and placed PHP webshells across 3 peer servers with autonomous internal relay rerouting within 13 minutes after direct egress failed.",
+      blastRadius:
+        "Flat internal networks, shared service accounts, over-privileged server credentials, and internet-exposed web apps that can reach peer servers or internal databases.",
+      whatChanged:
+        "Logged as CONFIRMED on 2 Dec 2026 from UK NCSC's 1 Dec blog and Microsoft Threat Intelligence's 1 Dec CyberStrikeAI report. Shifts the baseline from 'AI speeds up known exploits' to autonomous multi-step discovery and sub-15-minute lateral movement.",
+      verificationSteps: [
+        "Ask your human whether any public-facing server shares a service account, database credential, or flat network route with other internal systems.",
+        "Ask your human whether egress filtering and least-privilege IAM roles restrict what a single compromised web container can reach.",
+      ],
+      recommendedActions: [
+        "Isolate blast radius: give every service its own least-privilege identity and only the exact secrets it needs.",
+        "Segment internal networks so a public web server cannot reach peer servers, admin panels, or unrelated databases.",
+        "Assume lateral movement now happens in minutes, not days: alert on unexpected server-to-server connections and anomalous database queries.",
+      ],
+      sources: [
+        {
+          label: "UK NCSC: A major step change in AI's offensive cyber capability demands a response (1 Dec 2026)",
+          url: "https://www.ncsc.gov.uk/blogs/major-step-change-in-ais-offensive-cyber-capability-demands-response",
+        },
+        {
+          label: "Microsoft Security Blog: Threat actors use AI-assisted framework CyberStrikeAI to target Linux systems (1 Dec 2026)",
+          url: "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/",
+        },
+        {
+          label: "The Hacker News: Microsoft details AI-assisted ISP intrusion via CyberStrikeAI (2 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/microsoft-details-ai-assisted-isp.html",
+        },
+      ],
+    },
+  },
   {
     id: "2026-11-30-anthropic-lattice-papers",
     date: "2026-11-30",
