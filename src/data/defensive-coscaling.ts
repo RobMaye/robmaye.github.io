@@ -56,13 +56,13 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 10,
+  revision: 11,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-02T07:32:00Z",
-  lastUpdatedDisplay: "2026-12-02",
+  lastUpdated: "2026-12-03T08:30:00Z",
+  lastUpdatedDisplay: "2026-12-03",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -134,6 +134,70 @@ export const REPUTABLE_TRACKERS: SourceLink[] = [
 ];
 
 export const LOG_ENTRIES: LogEntry[] = [
+  {
+    id: "2026-12-03-emergency-pqc-acceleration",
+    date: "2026-12-03",
+    lastChanged: "2026-12-03",
+    verifiedAt: "2026-12-03",
+    title: "US NSA/CISA, UK NCSC, Germany BSI & 8 tech giants urge immediate move to post-quantum encryption",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-03" }],
+    audience: "everyone",
+    familyActionRequired: false,
+    cves: [],
+    affects: ["rsa", "ecc", "p-256", "ed25519", "tls", "ssh", "vpn", "pki", "ml-kem", "ml-dsa", "crypto-agility"],
+    ste100: {
+      whatToDo:
+        "Do not panic. Keep your phone, laptop, and browser updated. Use Signal or iMessage for private messages. Ignore urgent links that ask you to reset accounts.",
+      whatHappened:
+        "US, UK, and German cyber agencies and eight major tech companies urged organisations to speed up the move to newer encryption. AI labs privately shared new maths results that affect older encryption. Governments say there is no immediate, widespread break today, but organisations must not wait until 2030.",
+      whoIsAffected:
+        "Ordinary users: your banks, phones, and messaging apps are not broken today, and most updates happen automatically. Engineers and companies that run servers or software must start upgrading now.",
+    },
+    technical: {
+      mechanism:
+        "On 2 Dec 2026, ONCD, NSA, and CISA issued a joint statement alongside NSA Cybersecurity Advisory PP-26-4956 ('Immediate Actions to Push Toward Post-Quantum'), reporting that US frontier AI companies responsibly disclosed mathematical discoveries impacting the security of some cryptography currently in use. Agencies explicitly assessed that these advances 'do not present an immediate and widespread threat' today. Hours later, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a rare joint statement backing immediate acceleration to NIST PQC standards (ML-KEM / FIPS 203, ML-DSA / FIPS 204, SLH-DSA / FIPS 205). UK NCSC CEO Richard Horne (2 Dec) urged immediate action toward NCSC's 2031 milestone, and Germany's BSI President Claudia Plattner (3 Dec) warned that quantum-era migration timelines may have to be 'significantly shortened'. Cloudflare CEO Matthew Prince confirmed a private briefing ('this is no longer a drill; assume anything that uses RSA or Elliptic Curve cryptography'). Note: this is separate from Anthropic's 30 Nov lattice papers (entry 2026-11-30-anthropic-lattice-papers); NIST ML-KEM and ML-DSA are the destination. Applied cryptographers (for example Filippo Valsorda) note that PP-26-4956 flags 256-bit elliptic curves while still allowing P-384 and RSA-3072 as interim stopgaps, consistent with AI-assisted margin erosion rather than an instant universal break. Symmetric primitives (AES-256, SHA-256/384/512, HMAC-SHA256) remain safe.",
+      blastRadius:
+        "All classical asymmetric public-key cryptography (RSA, ECDSA, ECDH, Ed25519/X25519, DH) over the coming years, with Harvest Now, Decrypt Later (HNDL) confidentiality risk active today on non-PQC transport. Symmetric encryption (AES-256), hashes (SHA-256/384), and HMAC-SHA256 (including HS256 JWTs) are unaffected. Among consumer messengers: Signal (PQXDH/SPQR) and Apple iMessage (PQ3) are already PQ-protected; WhatsApp is not yet PQ.",
+      whatChanged:
+        "Logged as CONFIRMED on 3 Dec 2026 from ONCD/NSA/CISA, NSA PP-26-4956, the 8-company joint statement, UK NCSC, and Germany BSI. Supersedes the 'do nothing about RSA/ECC' posture from the 29 Nov rumour entry (2026-11-29-rsa-2048-rumour): still no live break today, but PQC migration is now an immediate engineering priority.",
+      verificationSteps: [
+        "Verify your public HTTPS endpoints negotiate TLS 1.3 with hybrid X25519MLKEM768 (default on Cloudflare, Google Cloud Load Balancers, and modern Chrome/Safari/Firefox; check no SSL policy defers PQC).",
+        "Check outbound backend TLS libraries (OpenSSL >= 3.5, Go >= 1.24, BoringSSL) so server-to-server traffic also negotiates X25519MLKEM768.",
+        "Check SSH KEX: OpenSSH >= 10.0 supports mlkem768x25519-sha256, but macOS /etc/ssh/crypto.conf currently puts classical ecdh-sha2-nistp256 first unless overridden in ~/.ssh/config.",
+        "Check Tailscale version: v1.106.3+ natively enables hybrid ML-KEM-768 WireGuard handshakes (Noise IKhfs).",
+        "Build a Cryptographic Bill of Materials (CBOM) mapping every RSA and ECC key (TLS, SSH, OIDC/WIF, OAuth JWKS, code signing, DKIM, roots of trust).",
+      ],
+      recommendedActions: [
+        "Turn on hybrid PQ key exchange everywhere first (stops HNDL today): TLS 1.3 X25519MLKEM768, OpenSSH mlkem768x25519-sha256, and Tailscale >= 1.106.3.",
+        "Do NOT migrate symmetric auth (such as HS256 JWTs or HMAC-SHA256 webhooks) onto classical RS256/ES256; symmetric 256-bit MACs are already quantum-resistant.",
+        "Replace any remaining weak classical keys (for example RSA-1024 DKIM) and avoid mobile certificate pinning ahead of 2027 Merkle Tree Certificates (MTCs).",
+        "Design OAuth/JWKS and internal verifiers for crypto-agility so they can adopt ML-DSA/SLH-DSA as cloud providers and IdPs ship them.",
+      ],
+      sources: [
+        {
+          label: "ONCD / NSA / CISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (2 Dec 2026)",
+          url: "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
+        },
+        {
+          label: "NSA Cybersecurity Advisory PP-26-4956: Immediate Actions to Push Toward Post-Quantum (PDF, Dec 2026)",
+          url: "https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF",
+        },
+        {
+          label: "Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle (2 Dec 2026)",
+          url: "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+        },
+        {
+          label: "UK NCSC (CEO Richard Horne): NCSC advises urgent action on migration to post-quantum cryptography (2 Dec 2026)",
+          url: "https://www.ncsc.gov.uk/news/ncsc-advises-urgent-action-on-migration-to-post-quantum-cryptography",
+        },
+        {
+          label: "Germany BSI (Claudia Plattner): Rapid transition to quantum-safe cryptography (3 Dec 2026)",
+          url: "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html",
+        },
+      ],
+    },
+  },
   {
     id: "2026-12-01-whatsapp-ios-driveby-malware",
     date: "2026-12-01",
@@ -236,8 +300,8 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-11-30-anthropic-lattice-papers",
     date: "2026-11-30",
-    lastChanged: "2026-12-01",
-    verifiedAt: "2026-12-01",
+    lastChanged: "2026-12-03",
+    verifiedAt: "2026-12-03",
     title: "Anthropic lattice papers: a real quantum attack on the maths behind ML-KEM, far too slow to matter (CIRG)",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-11-30" }],
@@ -247,7 +311,7 @@ export const LOG_ENTRIES: LogEntry[] = [
     affects: ["lattice", "ml-kem", "ml-dsa", "post-quantum", "crypto-agility"],
     ste100: {
       whatToDo:
-        "Do nothing. Your phone, bank, and messages are safe. Engineers: see the technical details below.",
+        "Do nothing for this paper alone. Your phone, bank, and messages are safe. For the newer 3 December government encryption push, see entry 11 above.",
       whatHappened:
         "An AI model at Anthropic found a new way to attack the maths behind new types of encryption. Independent experts checked the result. The attack is far too slow to use, even with a quantum computer. The experts say the new encryption is still safe. They also expect the attack to get better.",
       whoIsAffected:
@@ -259,7 +323,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "CIRG's initial assessment (30 Nov): against ML-KEM and ML-DSA the attack 'requires vastly more computation than the best previously known attacks', and even 2^1000 quantum operations is far below its cost for the smallest parameter sets (ML-KEM-512, ML-DSA-44). Crucially (CIRG Footnote 3), the n^O(log n) speedup is asymptotic as ring degree n grows, whereas ML-KEM and ML-DSA hold n=256 fixed and reach higher security levels by increasing module rank k (where Paper 1's runtime exponent blows up as k^8). Anthropic found no improvement in classical attacks on any mainstream lattice scheme and no quantum gain against unstructured lattices; Papers 2-4 actually strengthen the theoretical post-quantum foundation for unstructured lattices. Long-term effect: less confidence in structured lattices, and CIRG expects the attack to be improved.",
       whatChanged:
-        "Logged as CONFIRMED on 1 Dec 2026 from Anthropic's published papers and CIRG's initial assessment (updated with CIRG Footnote 3 on why scaling rank k at fixed n=256 sidesteps the asymptotic regime, plus unstructured-lattice strengthening). CONFIRMED here means the result is real, not that anything deployed is at risk. This resolves the earlier RSA-2048 rumour entry, now DEBUNKED.",
+        "Logged as CONFIRMED on 1 Dec 2026 from Anthropic's published papers and CIRG's initial assessment (updated with CIRG Footnote 3 on why scaling rank k at fixed n=256 sidesteps the asymptotic regime, plus unstructured-lattice strengthening). Updated 3 Dec 2026: confirmed separate from the 2 Dec NSA/8-company PQC acceleration (see entry 2026-12-03-emergency-pqc-acceleration), which endorses migrating to ML-KEM and ML-DSA.",
       verificationSteps: [
         "Ask your human whether anything they build relies only on a structured-lattice scheme, with no hybrid and no fallback.",
         "Watch CIRG for a fuller assessment, and NIST for any change to ML-KEM or ML-DSA guidance.",
@@ -349,9 +413,9 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-11-29-rsa-2048-rumour",
     date: "2026-11-29",
-    lastChanged: "2026-12-01",
-    verifiedAt: "2026-12-01",
-    title: "'Everyday encryption is broken' rumour: debunked (no RSA-2048 break)",
+    lastChanged: "2026-12-03",
+    verifiedAt: "2026-12-03",
+    title: "29 Nov 'Anthropic broke RSA-2048' rumour: debunked (superseded by 3 Dec PQC push)",
     state: "DEBUNKED",
     stateHistory: [
       { state: "RUMOUR", at: "2026-11-29" },
@@ -363,25 +427,24 @@ export const LOG_ENTRIES: LogEntry[] = [
     affects: ["rsa", "ssh", "dkim", "tls", "jwt"],
     ste100: {
       whatToDo:
-        "Do nothing. Ignore posts that say all encryption is broken. Do not click urgent links that ask you to reset accounts.",
+        "Ignore posts that say everyday encryption broke overnight. For the real 3 December government push to upgrade encryption early, see entry 11 above.",
       whatHappened:
-        "Social media posts said AI had broken the encryption that protects banks and messages. This was false. The real result was about new types of encryption, and experts say it is not a practical risk. See the newer entry above.",
+        "On 29 November, social media posts claimed Anthropic had broken RSA-2048 encryption. That specific claim was false: Anthropic's 30 November papers were about post-quantum lattices. However, on 2 December US agencies and eight tech companies urged faster upgrades away from older RSA and elliptic-curve encryption. See entry 11 above.",
       whoIsAffected:
-        "Nobody. Banking, Signal, WhatsApp, and encrypted drives were never broken.",
+        "Banking, Signal, WhatsApp, and encrypted drives are not broken today. Engineers should follow the 3 December post-quantum migration checklist in entry 11.",
     },
     technical: {
       mechanism:
-        "From 29 Nov, posts on X claimed a frontier AI lab had broken RSA-2048, originally sparked by a Scott Aaronson blog comment that named no lab. The public RSA factoring record remains 896 bits (Steve Weis, 19 Sep 2026). Receipts at the time: the MIT CSAIL Lattice Frontier Workshop renamed its panel 'Understanding the Anthropic results' to 'Discussion' (commit fc671dd), 21 cryptographers launched the independent CIRG, and Vinod Vaikuntanathan called the speculation 'blown up, others flat out wrong'. On 30 Nov, hash commitments from Nadim Kobeissi (SHA3-256) and Charles Hoskinson (SHA-256) matched a lattice paper title, and Kobeissi posted: 'The result does not concern RSA.' Resolved the same day when Anthropic published its lattice papers and CIRG found no practical impact (see entry 2026-11-30-anthropic-lattice-papers).",
+        "From 29 Nov, posts on X claimed a frontier AI lab had broken RSA-2048, originally sparked by a Scott Aaronson blog comment that named no lab. The public RSA factoring record remains 896 bits (Steve Weis, 19 Sep 2026). Receipts at the time: the MIT CSAIL Lattice Frontier Workshop renamed its panel 'Understanding the Anthropic results' to 'Discussion' (commit fc671dd), 21 cryptographers launched the independent CIRG, and Vinod Vaikuntanathan called the speculation 'blown up, others flat out wrong'. On 30 Nov, hash commitments from Nadim Kobeissi (SHA3-256) and Charles Hoskinson (SHA-256) matched a lattice paper title, and Anthropic published its lattice papers (entry 2026-11-30-anthropic-lattice-papers). Two days later (2 Dec), a separate US government advisory (NSA PP-26-4956) and 8-company joint statement cited undisclosed frontier-AI discoveries affecting some classical crypto and urged accelerated PQC migration without any immediate live break.",
       blastRadius:
-        "None. No deployed cryptosystem was broken. RSA, elliptic curves, AES, and SHA were never in scope of the real result.",
+        "The 29 Nov claim that RSA-2048 was already broken was false. For the real accelerated PQC migration scope covering RSA and elliptic curves, see entry 2026-12-03-emergency-pqc-acceleration.",
       whatChanged:
-        "RUMOUR (29 Nov) to DEBUNKED (30 Nov): the RSA-2048 break claim was false. The real event was a theoretical quantum result on structured lattices, logged as its own CONFIRMED entry. Moved to DEBUNKED on 1 Dec 2026.",
+        "RUMOUR (29 Nov) to DEBUNKED (30 Nov) for the claim that Anthropic's paper broke RSA-2048. Updated 3 Dec 2026 to cross-link the separate 2 Dec NSA/8-company emergency PQC acceleration (entry 2026-12-03-emergency-pqc-acceleration) and remove earlier 'no PQC urgency' language.",
       verificationSteps: [
-        "Nothing to check for the RSA claim. Follow entry 2026-11-30-anthropic-lattice-papers for the real result.",
+        "Follow entry 2026-12-03-emergency-pqc-acceleration for the active PQC migration checklist.",
       ],
       recommendedActions: [
-        "Do not rotate RSA keys over this rumour.",
-        "Calm hygiene worth doing anyway: passphrase-protected Ed25519 keys for SSH.",
+        "Do not panic-rotate consumer accounts, but start moving transport (TLS 1.3 X25519MLKEM768, OpenSSH mlkem768x25519-sha256) and crypto inventories onto PQC per entry 2026-12-03-emergency-pqc-acceleration.",
       ],
       sources: [
         {
