@@ -56,12 +56,12 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 11,
+  revision: 12,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-03T08:30:00Z",
+  lastUpdated: "2026-12-03T08:45:00Z",
   lastUpdatedDisplay: "2026-12-03",
 };
 
@@ -774,6 +774,121 @@ export function getContentHash(): string {
     .digest("hex")
     .slice(0, 16);
 }
+
+export interface CryptoStandardCell {
+  status: "used" | "early" | "removed" | "none";
+  note?: string;
+}
+
+export interface CryptoStandardRow {
+  useCase: string;
+  subtitle: string;
+  rsa: CryptoStandardCell;
+  ec: CryptoStandardCell;
+  ed25519: CryptoStandardCell;
+  mlKem: CryptoStandardCell;
+  mlDsa: CryptoStandardCell;
+  slhDsa: CryptoStandardCell;
+}
+
+export const CRYPTO_STANDARDS_META = {
+  verifiedDate: "2026-12-03",
+  footnote:
+    "Not shown: symmetric encryption and hashes (AES-256, ChaCha20, SHA-256) remain quantum-safe with 256-bit keys and digests. NIST is also finalizing two backup standards not yet published as of December 2026: FN-DSA (FIPS 206, based on Falcon, compact lattice signatures) and HQC (code-based backup KEM selected March 2025, expected around 2027).",
+};
+
+export const CRYPTO_STANDARDS_ROWS: CryptoStandardRow[] = [
+  {
+    useCase: "TLS / HTTPS key exchange",
+    subtitle: "Establishes session encryption key",
+    rsa: { status: "removed", note: "Removed in TLS 1.3" },
+    ec: { status: "used", note: "X25519 / P-256" },
+    ed25519: { status: "none" },
+    mlKem: { status: "used", note: "X25519MLKEM768 (RFC 10024)" },
+    mlDsa: { status: "none" },
+    slhDsa: { status: "none" },
+  },
+  {
+    useCase: "SSH key exchange",
+    subtitle: "Encrypts SSH session traffic",
+    rsa: { status: "none" },
+    ec: { status: "used", note: "curve25519 / ECDH" },
+    ed25519: { status: "none" },
+    mlKem: { status: "used", note: "OpenSSH 10+ default" },
+    mlDsa: { status: "none" },
+    slhDsa: { status: "none" },
+  },
+  {
+    useCase: "TLS certificates",
+    subtitle: "Proves website or server identity",
+    rsa: { status: "used", note: "Legacy & compat" },
+    ec: { status: "used", note: "ECDSA P-256 / P-384" },
+    ed25519: { status: "none" },
+    mlKem: { status: "none" },
+    mlDsa: { status: "early", note: "RFC 9881; WebPKI via MTCs (2027)" },
+    slhDsa: { status: "early", note: "RFC 9909; too large for WebPKI" },
+  },
+  {
+    useCase: "SSH login & host keys",
+    subtitle: "Proves user or server identity",
+    rsa: { status: "used", note: "rsa-sha2-256/512" },
+    ec: { status: "used", note: "ECDSA P-256 / P-384" },
+    ed25519: { status: "used", note: "OpenSSH default" },
+    mlKem: { status: "none" },
+    mlDsa: { status: "used", note: "Hybrid w/ Ed25519 (OpenSSH 10.6)" },
+    slhDsa: { status: "none" },
+  },
+  {
+    useCase: "Code & firmware signing",
+    subtitle: "Verifies software and device updates",
+    rsa: { status: "used", note: "Legacy (3072+ pref)" },
+    ec: { status: "used", note: "ECDSA P-256 / P-384" },
+    ed25519: { status: "used", note: "Git, packages, Sigstore" },
+    mlKem: { status: "none" },
+    mlDsa: { status: "used", note: "Primary PQ (CNSA 2.0: ML-DSA-87)" },
+    slhDsa: { status: "used", note: "Stateless hash fallback" },
+  },
+  {
+    useCase: "VPNs & encrypted chat",
+    subtitle: "WireGuard, Tailscale, IPsec, Signal",
+    rsa: { status: "none" },
+    ec: { status: "used", note: "X25519 / ECDH" },
+    ed25519: { status: "used", note: "Identity / auth" },
+    mlKem: { status: "used", note: "Signal PQXDH+SPQR, Tailscale IKhfs" },
+    mlDsa: { status: "early", note: "IKEv2 auth drafts" },
+    slhDsa: { status: "none" },
+  },
+  {
+    useCase: "Auth tokens & passkeys",
+    subtitle: "SSO, JWTs, WebAuthn / FIDO2",
+    rsa: { status: "used", note: "RS256 JWT, SAML" },
+    ec: { status: "used", note: "ES256, passkeys" },
+    ed25519: { status: "used", note: "EdDSA, passkeys" },
+    mlKem: { status: "none" },
+    mlDsa: { status: "early", note: "JOSE/COSE (RFC 9964); WebAuthn early" },
+    slhDsa: { status: "none" },
+  },
+  {
+    useCase: "Email & DNS security",
+    subtitle: "S/MIME, PGP, DKIM, DNSSEC",
+    rsa: { status: "used", note: "Legacy default" },
+    ec: { status: "used", note: "ECDSA P-256" },
+    ed25519: { status: "used", note: "DKIM, DNSSEC, PGP" },
+    mlKem: { status: "used", note: "S/MIME (RFC 9936), PGP (RFC 9980)" },
+    mlDsa: { status: "early", note: "S/MIME, PGP; DNSSEC testing" },
+    slhDsa: { status: "early", note: "S/MIME (RFC 9814), PGP, MTL draft" },
+  },
+  {
+    useCase: "Bitcoin & crypto",
+    subtitle: "Wallet and transaction signing",
+    rsa: { status: "none" },
+    ec: { status: "used", note: "secp256k1 (BTC/ETH), BLS" },
+    ed25519: { status: "used", note: "Solana, Cardano" },
+    mlKem: { status: "none" },
+    mlDsa: { status: "early", note: "Proposed / devnets" },
+    slhDsa: { status: "early", note: "BTC candidate (BIP 360 is P2MR prep)" },
+  },
+];
 
 export function getCounts(): Record<EntryState, number> {
   return LOG_ENTRIES.reduce(
