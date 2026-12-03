@@ -56,12 +56,12 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 12,
+  revision: 13,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-03T08:45:00Z",
+  lastUpdated: "2026-12-03T09:52:00Z",
   lastUpdatedDisplay: "2026-12-03",
 };
 
@@ -194,6 +194,51 @@ export const LOG_ENTRIES: LogEntry[] = [
         {
           label: "Germany BSI (Claudia Plattner): Rapid transition to quantum-safe cryptography (3 Dec 2026)",
           url: "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-02-chrome-158-ai-found-flaws",
+    date: "2026-12-02",
+    lastChanged: "2026-12-03",
+    verifiedAt: "2026-12-03",
+    title: "Chrome 158 patches record 229 security flaws (21 Critical), heavily found by frontier AI tools",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-02" }],
+    audience: "everyone",
+    familyActionRequired: false,
+    cves: [],
+    affects: ["chrome", "chromium", "desktop", "android", "browser"],
+    ste100: {
+      whatToDo:
+        "Open Chrome on your laptop or desktop today. Click the Update button or open chrome://settings/help, then relaunch Chrome so version 158.0.8127.107 or 158.0.8127.108 is active. Do the same for Chromium browsers (Edge, Brave, Arc) as their patches arrive.",
+      whatHappened:
+        "Google released Chrome 158.0.8127.107/.108 with 229 security fixes, including 21 Critical and 182 High-severity bugs. A large share of those bugs were discovered using frontier AI security tools (including Anthropic Claude and OpenAI Codex Security). None are reported as actively exploited yet, so this is a calm update, not an emergency.",
+      whoIsAffected:
+        "Everyone running Chrome or Chromium-based browsers on macOS, Windows, Linux, or Android.",
+    },
+    technical: {
+      mechanism:
+        "Chrome 158 Stable (158.0.8127.107/.108 for Windows and macOS; 158.0.8127.107 for Linux and Android) patches 229 vulnerabilities (21 Critical, 182 High), dominated by memory-safety issues (over 100 use-after-free bugs, out-of-bounds read/write, and type confusion) across V8, ANGLE, Skia, and Blink. Google flagged no active in-the-wild exploitation at release. The notable defensive-coscaling signal is the scale of critical C++ browser-engine bugs surfaced by frontier AI-assisted vulnerability research before attackers weaponize them.",
+      blastRadius:
+        "Any unpatched Chrome or Chromium browser session (including Electron apps and headless Chromium runners) prior to 158.0.8127.107.",
+      whatChanged:
+        "Added 3 Dec 2026 following the 1-2 Dec Chrome 158 Stable security drop. Relaunching Chrome is required for the updated binary to take effect.",
+      verificationSteps: [
+        "Open chrome://settings/help and confirm version is 158.0.8127.107 or 158.0.8127.108 (or newer).",
+        "On macOS CLI: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' --version.",
+        "Check Chromium-based browsers (Arc, Brave, Edge) and Electron apps for upstream Chromium 158 updates.",
+      ],
+      recommendedActions: [
+        "Relaunch Chrome today on every desktop and laptop so the 158.0.8127.107/.108 update activates.",
+        "Keep browser automatic updates enabled; do not leave browser windows un-relaunched for weeks.",
+        "For builders running headless Chromium or Playwright in containers against untrusted pages, rebuild images once Chromium 158 lands.",
+      ],
+      sources: [
+        {
+          label: "Google Chrome Releases Blog: Stable Channel Update for Desktop (158.0.8127.107/.108)",
+          url: "https://chromereleases.googleblog.com/",
         },
       ],
     },
