@@ -5,8 +5,10 @@ import "../styles/global.css";
 import { SITE } from "../data/site";
 import { getCollection } from "astro:content";
 import { LOG_META, getFamilyStatus } from "../data/defensive-coscaling";
+import { CLINICAL_LOG_META, getClinicalCounts } from "../data/clinical-coscaling";
 
 const family = getFamilyStatus();
+const clinicalCounts = getClinicalCounts();
 const livingLogs = [
   {
     href: "/defensive-coscaling",
@@ -14,6 +16,13 @@ const livingLogs = [
     alert: family.actionNeeded,
     status: family.actionNeeded ? "Family: action needed" : "Family: nothing urgent today",
     updated: new Date(LOG_META.lastUpdatedDisplay),
+  },
+  {
+    href: "/clinical-coscaling",
+    title: CLINICAL_LOG_META.shortTitle,
+    alert: false,
+    status: `${clinicalCounts.CLINICAL} clinical · ${clinicalCounts.MODEL} AI models`,
+    updated: new Date(CLINICAL_LOG_META.lastUpdatedDisplay),
   },
 ];
 
@@ -52,34 +61,37 @@ const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
           </a>
         ))}
       </div>
-      <!-- Living logs: set apart as a logbook tab, not another post -->
-      <div class="mt-9 flex flex-col items-center gap-2">
-        {livingLogs.map((log) => (
-          <a
-            href={log.href}
-            class="group inline-flex items-center gap-3 px-4 py-2.5 text-left border-y-[3px] border-double border-stone-400/50 dark:border-stone-600/60 bg-[#f3eee3]/80 dark:bg-[#1f1c18]/80 hover:border-amber-600/60 dark:hover:border-amber-400/50 transition-colors"
-          >
-            <span class="shrink-0 -rotate-2 text-[10px] font-mono font-semibold uppercase tracking-widest px-1.5 py-0.5 border border-current rounded-sm text-stone-600 dark:text-stone-400">
-              Living log
-            </span>
-            <span class="flex flex-col">
-              <span class="text-sm font-medium text-stone-800 dark:text-stone-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors">
-                {log.title} <span class="inline-block group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+      <!-- Living logs: 2x1 grid set apart as logbook tabs, not another post -->
+      <div class="mt-9 w-full">
+        <span class="text-xs font-mono uppercase tracking-widest text-stone-400 dark:text-stone-500 mb-2.5 block">Living Logs</span>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+          {livingLogs.map((log) => (
+            <a
+              href={log.href}
+              class="group flex items-center gap-3 px-4 py-2.5 border-y-[3px] border-double border-stone-400/50 dark:border-stone-600/60 bg-[#f3eee3]/80 dark:bg-[#1f1c18]/80 hover:border-amber-600/60 dark:hover:border-amber-400/50 transition-colors"
+            >
+              <span class="shrink-0 -rotate-2 text-[10px] font-mono font-semibold uppercase tracking-widest px-1.5 py-0.5 border border-current rounded-sm text-stone-600 dark:text-stone-400">
+                Log
               </span>
-              <span class="font-mono text-[10px] text-stone-500 dark:text-stone-400 flex flex-wrap items-center gap-x-1.5 mt-0.5 whitespace-nowrap">
-                <span
-                  aria-hidden="true"
-                  class:list={[
-                    "inline-block w-1.5 h-1.5 rounded-full",
-                    log.alert ? "bg-red-600 dark:bg-red-400" : "bg-emerald-600 dark:bg-emerald-400",
-                  ]}
-                ></span>
-                <span class:list={[log.alert && "text-red-700 dark:text-red-300 font-semibold"]}>{log.status}</span>
-                <span class="text-stone-400 dark:text-stone-500">updated {log.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>
+              <span class="flex flex-col min-w-0">
+                <span class="text-sm font-medium text-stone-800 dark:text-stone-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 transition-colors truncate">
+                  {log.title} <span class="inline-block group-hover:translate-x-0.5 transition-transform">&rarr;</span>
+                </span>
+                <span class="font-mono text-[10px] text-stone-500 dark:text-stone-400 flex flex-wrap items-center gap-x-1.5 mt-0.5">
+                  <span
+                    aria-hidden="true"
+                    class:list={[
+                      "inline-block w-1.5 h-1.5 rounded-full shrink-0",
+                      log.alert ? "bg-red-600 dark:bg-red-400" : "bg-emerald-600 dark:bg-emerald-400",
+                    ]}
+                  ></span>
+                  <span class:list={[log.alert && "text-red-700 dark:text-red-300 font-semibold"]}>{log.status}</span>
+                  <span class="text-stone-400 dark:text-stone-500">· {log.updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</span>
+                </span>
               </span>
-            </span>
-          </a>
-        ))}
+            </a>
+          ))}
+        </div>
       </div>
       <div class="flex items-center justify-center gap-4 mt-6 text-xs text-stone-400/60 dark:text-stone-500/60">
         <span>&copy; 2026</span>

@@ -1,0 +1,498 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FormattedDate from "../components/FormattedDate.astro";
+import {
+  CLINICAL_FIRST_PRINCIPLES_PROMPT,
+  CLINICAL_LOG_ENTRIES,
+  CLINICAL_LOG_META,
+  CLINICAL_REPUTABLE_TRACKERS,
+  DATA_FILE_PATH,
+  EVERGREEN_EVIDENCE_BASELINE,
+  REPO_URL,
+  getClinicalCounts,
+  getClinicalHeadlineStatus,
+  getClinicalLogCommitHash,
+  renderClinicalMarkdownLog,
+  type ClinicalAudience,
+  type ClinicalEntryState,
+} from "../data/clinical-coscaling";
+
+const commitHash = getClinicalLogCommitHash();
+const rawMarkdown = renderClinicalMarkdownLog(commitHash);
+const counts = getClinicalCounts();
+const status = getClinicalHeadlineStatus();
+
+function safeJson(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+function stampClass(state: ClinicalEntryState): string {
+  if (state === "CLINICAL") return "stamp-green";
+  if (state === "HYPE") return "stamp-red";
+  if (state === "RUMOUR") return "stamp-dashed";
+  return "stamp-ink";
+}
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const audienceLabels: Record<ClinicalAudience, string> = {
+  everyone: "Everyone",
+  patients: "Patients & Families",
+  builders: "Researchers & Builders",
+};
+
+const patientsCount = CLINICAL_LOG_ENTRIES.filter(
+  (e) => e.audience === "patients" || e.audience === "everyone"
+).length;
+const buildersCount = CLINICAL_LOG_ENTRIES.filter(
+  (e) => e.audience === "builders" || e.audience === "everyone"
+).length;
+---
+
+<BaseLayout
+  title={`${CLINICAL_LOG_META.shortTitle} | Rob Maye`}
+  description={CLINICAL_LOG_META.description}
+  bodyClass="paper"
+>
+  <Fragment slot="head">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+  </Fragment>
+  <article>
+    <!-- 1. Logbook masthead (double rule, quiet meta) -->
+    <header class="mb-8">
+      <div
+        class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-stone-500 dark:text-stone-400 mb-6 py-2 border-y-[3px] border-double border-(--dc-rule-strong)/50"
+      >
+        <span class="uppercase tracking-wider text-stone-700 dark:text-stone-300 font-medium">
+          Living log &middot; Rev {CLINICAL_LOG_META.revision}
+        </span>
+        <span>&middot;</span>
+        <span>
+          Updated <FormattedDate date={new Date(CLINICAL_LOG_META.lastUpdatedDisplay)} />
+        </span>
+        <span>&middot;</span>
+        <span>
+          {counts.CLINICAL} clinical, {counts.MODEL} model, {counts.LAB} lab, {counts.HYPE} hype, {counts.RUMOUR} rumour
+        </span>
+        {
+          commitHash && (
+            <>
+              <span>&middot;</span>
+              <a
+                href={`${REPO_URL}/commits/master/${DATA_FILE_PATH}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-amber-600 dark:text-amber-400 hover:text-amber-500 underline underline-offset-2"
+              >
+                changelog ({commitHash})
+              </a>
+            </>
+          )
+        }
+      </div>
+
+      <!-- 2. H1 + Opening Lede -->
+      <h1
+        class="font-serif-display text-4xl sm:text-5xl font-medium tracking-tight leading-[1.05] text-stone-900 dark:text-stone-100 mb-5"
+      >
+        {CLINICAL_LOG_META.title}
+      </h1>
+
+      <p class="font-serif-display text-xl italic leading-relaxed text-stone-800 dark:text-stone-200 mb-7">
+        Can human clinical evidence keep pace with AI biology? Tracking what is actually
+        working in medicine, gene editing, and longevity as superintelligence scales up
+        the biology vector.
+      </p>
+
+      <!-- 3. Status Banner -->
+      <div
+        class="rounded-r-lg border-l-4 border-emerald-600 dark:border-emerald-400 px-4 py-3 mb-6 bg-(--dc-card)"
+      >
+        <div class="text-xs font-mono uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-0.5">
+          {status.label}
+        </div>
+        <p class="text-sm text-stone-900 dark:text-stone-100 leading-snug">
+          {status.line}
+        </p>
+      </div>
+
+      <!-- 4. Evergreen Evidence Baseline -->
+      <section
+        aria-labelledby="evidence-baseline-heading"
+        class="rounded-lg border border-dashed border-(--dc-rule-strong)/40 bg-(--dc-card)/70 px-5 py-4 mb-8"
+      >
+        <div class="flex items-baseline justify-between gap-2 mb-2.5">
+          <h2
+            id="evidence-baseline-heading"
+            class="font-serif-display text-lg font-medium text-stone-900 dark:text-stone-100"
+          >
+            Evidence Filter (Always On)
+          </h2>
+          <span class="text-xs font-mono text-stone-500 dark:text-stone-400">
+            5 standing checks
+          </span>
+        </div>
+        <ol class="list-decimal pl-5 space-y-1.5 text-sm text-stone-800 dark:text-stone-200 leading-relaxed">
+          {EVERGREEN_EVIDENCE_BASELINE.map((habit) => <li>{habit}</li>)}
+        </ol>
+      </section>
+    </header>
+
+    <!-- 5. Intro Frame -->
+    <section class="prose mb-8">
+      <p>
+        AI is accelerating biology, gene editing, and longevity research faster than any
+        one person, clinician, or family can track. Half the headlines are genuine human
+        clinical breakthroughs. The other half are mouse studies, high-dose dish results,
+        or billion-dollar valuations with zero patients dosed yet.
+      </p>
+      <p>
+        This is a stateful, evolving log of what is actually moving in AI-driven medicine
+        and longevity, and what is still hype. I am a software engineer, not a doctor or
+        biologist. I use AI tools to track primary papers, registered trials, and open
+        model releases, then check whether the evidence holds up against real human
+        biology rather than a press release.
+      </p>
+      <p>
+        Every entry starts with a short <strong>ASD-STE100</strong> summary (plain
+        English, short sentences, one clear takeaway) so you can tell in 30 seconds
+        whether something matters for patients today or is still years away. Expand the
+        technical section underneath for primary PMIDs, trial IDs, doses, and translational
+        gaps.
+      </p>
+      <p>
+        Entries are stamped as <code>CLINICAL</code>, <code>LAB</code>,{" "}
+        <code>MODEL</code>, <code>HYPE</code>, or <code>RUMOUR</code>. Nothing here is
+        medical advice. DYOR. Criticism and corrections welcome:{" "}
+        <a href="mailto:robert@robertmaye.co.uk">robert@robertmaye.co.uk</a>.
+      </p>
+    </section>
+
+    <!-- 6. Action Bar -->
+    <div class="mb-12 pb-6 border-b border-(--dc-rule)">
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="copy-for-ai-btn"
+          class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-md bg-amber-500 hover:bg-amber-400 text-stone-950 font-semibold transition-colors cursor-pointer"
+        >
+          Copy for your AI
+        </button>
+        <button
+          type="button"
+          id="expand-all-btn"
+          class="inline-flex items-center gap-1.5 text-xs font-mono px-3 py-1.5 rounded-md border border-stone-300 dark:border-stone-700 text-stone-700 dark:text-stone-300 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors cursor-pointer"
+        >
+          Expand technical details
+        </button>
+        <a
+          href="/clinical-coscaling.md"
+          class="inline-flex items-center gap-1 text-xs font-mono px-2.5 py-1.5 rounded-md border border-(--dc-rule) text-stone-600 dark:text-stone-400 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+        >
+          raw .md
+        </a>
+        <a
+          href="/clinical-coscaling.json"
+          class="inline-flex items-center gap-1 text-xs font-mono px-2.5 py-1.5 rounded-md border border-(--dc-rule) text-stone-600 dark:text-stone-400 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 transition-colors"
+        >
+          .json
+        </a>
+      </div>
+      <p
+        id="copy-status"
+        role="status"
+        aria-live="polite"
+        class="text-xs font-mono text-stone-500 dark:text-stone-400 mt-2 min-h-[1rem]"
+      ></p>
+    </div>
+
+    <!-- 7. State Log -->
+    <section id="log" class="mb-16">
+      <div class="flex flex-wrap items-baseline justify-between gap-3 mb-4">
+        <h2
+          class="font-serif-display text-3xl font-medium tracking-tight text-stone-900 dark:text-stone-100"
+        >
+          State Log
+        </h2>
+        <div
+          id="audience-filters"
+          class="flex items-center gap-1.5 text-xs font-mono"
+        >
+          <button
+            type="button"
+            data-filter="all"
+            class="px-2.5 py-1 rounded-full border border-stone-900 dark:border-stone-100 bg-stone-900 dark:bg-stone-100 text-stone-50 dark:text-stone-950 cursor-pointer"
+          >
+            All ({CLINICAL_LOG_ENTRIES.length})
+          </button>
+          <button
+            type="button"
+            data-filter="patients"
+            class="px-2.5 py-1 rounded-full border border-(--dc-rule) text-stone-600 dark:text-stone-400 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer"
+          >
+            Patients &amp; Families ({patientsCount})
+          </button>
+          <button
+            type="button"
+            data-filter="builders"
+            class="px-2.5 py-1 rounded-full border border-(--dc-rule) text-stone-600 dark:text-stone-400 hover:border-amber-500 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer"
+          >
+            Researchers &amp; Builders ({buildersCount})
+          </button>
+        </div>
+      </div>
+
+      <div
+        id="log-list"
+        class="divide-y divide-(--dc-rule) border-t border-b border-(--dc-rule)"
+      >
+        {
+          CLINICAL_LOG_ENTRIES.map((entry, i) => (
+            <div
+              id={entry.id}
+              data-audience={entry.audience}
+              class="py-7 scroll-mt-20"
+            >
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-mono text-stone-500 dark:text-stone-400 mb-3">
+                <span class="text-stone-400 dark:text-stone-500 tabular-nums">
+                  No. {pad(CLINICAL_LOG_ENTRIES.length - i)}
+                </span>
+                <span class:list={["stamp text-[11px] mx-1", stampClass(entry.state)]}>
+                  {entry.state}
+                </span>
+                <span>&middot;</span>
+                <span>{audienceLabels[entry.audience]}</span>
+                <span>&middot;</span>
+                <FormattedDate date={new Date(entry.date)} />
+                <a
+                  href={`#${entry.id}`}
+                  aria-label={`Permalink to ${entry.title}`}
+                  class="ml-auto text-stone-400 hover:text-amber-600 dark:hover:text-amber-400"
+                >
+                  #
+                </a>
+              </div>
+
+              <h3 class="font-serif-display text-2xl font-medium text-stone-900 dark:text-stone-100 leading-snug mb-3">
+                {entry.title}
+              </h3>
+
+              <!-- Human Layer (ASD-STE100) -->
+              <div class="space-y-2.5 text-sm leading-relaxed">
+                <p class="text-stone-900 dark:text-stone-100 border-l-2 border-stone-400 dark:border-stone-600 pl-3.5 py-0.5">
+                  <strong class="font-semibold">Bottom line:</strong>{" "}
+                  {entry.ste100.bottomLine}
+                </p>
+                <p class="text-stone-700 dark:text-stone-300">
+                  <strong class="font-medium text-stone-900 dark:text-stone-100">
+                    What happened:
+                  </strong>{" "}
+                  {entry.ste100.whatHappened}
+                </p>
+                <p class="text-stone-700 dark:text-stone-300">
+                  <strong class="font-medium text-stone-900 dark:text-stone-100">
+                    Who this helps today:
+                  </strong>{" "}
+                  {entry.ste100.whoThisHelpsToday}
+                </p>
+              </div>
+
+              {entry.subpostUrl && (
+                <div class="mt-3">
+                  <a
+                    href={entry.subpostUrl}
+                    class="text-xs font-mono text-amber-700 dark:text-amber-400 hover:underline underline-offset-2"
+                  >
+                    Read full deep dive &rarr;
+                  </a>
+                </div>
+              )}
+
+              <!-- Collapsible Technical Drawer -->
+              <details class="tech-drawer group mt-4">
+                <summary class="text-xs font-mono text-stone-500 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 cursor-pointer select-none inline-flex items-center gap-1.5 list-none">
+                  <span>Technical details</span>
+                  <span class="transition-transform group-open:rotate-180">
+                    &#9662;
+                  </span>
+                </summary>
+                <div class="mt-3 pl-4 border-l border-(--dc-rule) space-y-3 text-sm text-stone-700 dark:text-stone-300 leading-relaxed">
+                  {entry.identifiers.length > 0 && (
+                    <div class="text-xs font-mono text-stone-500 dark:text-stone-400">
+                      IDs: {entry.identifiers.join(" · ")}
+                    </div>
+                  )}
+                  <div>
+                    <div class="text-xs font-mono uppercase text-stone-500 dark:text-stone-400 mb-0.5">
+                      Mechanism &amp; data
+                    </div>
+                    <p>{entry.technical.mechanism}</p>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono uppercase text-stone-500 dark:text-stone-400 mb-0.5">
+                      Translational gap
+                    </div>
+                    <p>{entry.technical.translationalGap}</p>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono uppercase text-stone-500 dark:text-stone-400 mb-0.5">
+                      What to watch next
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1">
+                      {entry.technical.verificationChecks.map((step) => (
+                        <li>{step}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <div class="text-xs font-mono uppercase text-stone-500 dark:text-stone-400 mb-0.5">
+                      Primary sources
+                    </div>
+                    <ul class="list-disc pl-5 space-y-1">
+                      {entry.technical.sources.map((src) => (
+                        <li>
+                          <a
+                            href={src.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="text-amber-700 dark:text-amber-400 hover:underline underline-offset-2"
+                          >
+                            {src.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </details>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 8. Primary Registries Footer -->
+    <section class="mb-12 pt-6 border-t border-(--dc-rule)">
+      <h2
+        class="font-serif-display text-2xl font-medium text-stone-900 dark:text-stone-100 mb-3"
+      >
+        Where I Check Claims
+      </h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-stone-700 dark:text-stone-300">
+        {
+          CLINICAL_REPUTABLE_TRACKERS.map((s) => (
+            <li>
+              <a
+                href={s.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-amber-700 dark:text-amber-400 hover:underline underline-offset-2"
+              >
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="mt-6 pt-4 border-t border-(--dc-rule) flex items-center justify-between text-xs font-mono text-stone-500 dark:text-stone-400">
+        <a href="#log" class="hover:text-amber-600 dark:hover:text-amber-400">
+          &uarr; Back to State Log
+        </a>
+        <a href="/defensive-coscaling" class="hover:text-amber-600 dark:hover:text-amber-400">
+          Defensive Coscaling &rarr;
+        </a>
+      </div>
+    </section>
+  </article>
+
+  <script id="copy-markdown-data" type="application/json" set:html={safeJson(rawMarkdown)} />
+  <script id="copy-prompt-data" type="application/json" set:html={safeJson(CLINICAL_FIRST_PRINCIPLES_PROMPT)} />
+</BaseLayout>
+
+<script>
+  const statusEl = document.getElementById("copy-status");
+
+  async function copyFromScript(
+    scriptId: string,
+    button: HTMLButtonElement,
+    doneLabel: string,
+    statusMsg: string
+  ) {
+    const el = document.getElementById(scriptId);
+    if (!el?.textContent) return;
+    const text = JSON.parse(el.textContent);
+    const original = button.textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      button.textContent = doneLabel;
+      if (statusEl) statusEl.textContent = statusMsg;
+      setTimeout(() => {
+        button.textContent = original;
+      }, 2000);
+    } catch {
+      button.textContent = "Copy failed";
+      if (statusEl) {
+        statusEl.innerHTML =
+          'Clipboard blocked. Open <a href="/clinical-coscaling.md" class="underline text-amber-600 dark:text-amber-400">/clinical-coscaling.md</a> directly.';
+      }
+      setTimeout(() => {
+        button.textContent = original;
+      }, 2200);
+    }
+  }
+
+  const aiBtn = document.getElementById("copy-for-ai-btn") as HTMLButtonElement | null;
+  aiBtn?.addEventListener("click", () =>
+    copyFromScript(
+      "copy-markdown-data",
+      aiBtn,
+      "Copied!",
+      "Copied prompt + live log. Now paste into Claude, Gemini, or ChatGPT."
+    )
+  );
+
+  const expandBtn = document.getElementById("expand-all-btn") as HTMLButtonElement | null;
+  let allExpanded = false;
+  expandBtn?.addEventListener("click", () => {
+    allExpanded = !allExpanded;
+    document.querySelectorAll<HTMLDetailsElement>(".tech-drawer").forEach((d) => {
+      d.open = allExpanded;
+    });
+    expandBtn.textContent = allExpanded
+      ? "Collapse technical details"
+      : "Expand technical details";
+  });
+
+  const filterWrap = document.getElementById("audience-filters");
+  const items = document.querySelectorAll<HTMLElement>("#log-list > div[data-audience]");
+  filterWrap?.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-filter]");
+    if (!btn) return;
+    const mode = btn.dataset.filter || "all";
+
+    filterWrap.querySelectorAll<HTMLButtonElement>("button[data-filter]").forEach((b) => {
+      const active = b.dataset.filter === mode;
+      b.classList.toggle("bg-stone-900", active);
+      b.classList.toggle("dark:bg-stone-100", active);
+      b.classList.toggle("text-stone-50", active);
+      b.classList.toggle("dark:text-stone-950", active);
+      b.classList.toggle("border-stone-900", active);
+      b.classList.toggle("dark:border-stone-100", active);
+      b.classList.toggle("text-stone-600", !active);
+      b.classList.toggle("dark:text-stone-400", !active);
+      b.classList.toggle("border-(--dc-rule)", !active);
+    });
+
+    items.forEach((item) => {
+      const aud = item.dataset.audience;
+      const show = mode === "all" || aud === "everyone" || aud === mode;
+      item.style.display = show ? "" : "none";
+    });
+  });
+</script>
