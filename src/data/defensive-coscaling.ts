@@ -56,13 +56,13 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 13,
+  revision: 14,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-03T09:52:00Z",
-  lastUpdatedDisplay: "2026-12-03",
+  lastUpdated: "2026-12-04T11:52:00Z",
+  lastUpdatedDisplay: "2026-12-04",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -137,9 +137,9 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-03-emergency-pqc-acceleration",
     date: "2026-12-03",
-    lastChanged: "2026-12-03",
-    verifiedAt: "2026-12-03",
-    title: "US NSA/CISA, UK NCSC, Germany BSI & 8 tech giants urge immediate move to post-quantum encryption",
+    lastChanged: "2026-12-04",
+    verifiedAt: "2026-12-04",
+    title: "US NSA/CISA, UK NCSC, Germany BSI & 8 tech giants urge immediate move to post-quantum encryption (Chrome sets 15 Mar 2027 P-256 CA cutoff)",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-03" }],
     audience: "everyone",
@@ -150,31 +150,56 @@ export const LOG_ENTRIES: LogEntry[] = [
       whatToDo:
         "Do not panic. Keep your phone, laptop, and browser updated. Use Signal or iMessage for private messages. Ignore urgent links that ask you to reset accounts.",
       whatHappened:
-        "US, UK, and German cyber agencies and eight major tech companies urged organisations to speed up the move to newer encryption. AI labs privately shared new maths results that affect older encryption. Governments say there is no immediate, widespread break today, but organisations must not wait until 2030.",
+        "US, UK, and German cyber agencies and eight major tech companies urged organisations to speed up the move to newer encryption. On 3-4 Dec, concrete deadlines landed: Google Chrome will stop trusting ECDSA P-256 certificate authorities on 15 March 2027, NIST announced a faster deprecation timeline, Cloudflare pulled full post-quantum deployment forward to 2027, and Tailscale shipped post-quantum WireGuard in v1.106.4. There is still no active break today.",
       whoIsAffected:
-        "Ordinary users: your banks, phones, and messaging apps are not broken today, and most updates happen automatically. Engineers and companies that run servers or software must start upgrading now.",
+        "Ordinary users: your banks, phones, and messaging apps are not broken today, and browser/OS updates happen automatically. Engineers and organisations running servers, TLS certificates, or crypto wallets must start auditing P-256 and RSA/ECC dependencies now.",
     },
     technical: {
       mechanism:
-        "On 2 Dec 2026, ONCD, NSA, and CISA issued a joint statement alongside NSA Cybersecurity Advisory PP-26-4956 ('Immediate Actions to Push Toward Post-Quantum'), reporting that US frontier AI companies responsibly disclosed mathematical discoveries impacting the security of some cryptography currently in use. Agencies explicitly assessed that these advances 'do not present an immediate and widespread threat' today. Hours later, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a rare joint statement backing immediate acceleration to NIST PQC standards (ML-KEM / FIPS 203, ML-DSA / FIPS 204, SLH-DSA / FIPS 205). UK NCSC CEO Richard Horne (2 Dec) urged immediate action toward NCSC's 2031 milestone, and Germany's BSI President Claudia Plattner (3 Dec) warned that quantum-era migration timelines may have to be 'significantly shortened'. Cloudflare CEO Matthew Prince confirmed a private briefing ('this is no longer a drill; assume anything that uses RSA or Elliptic Curve cryptography'). Note: this is separate from Anthropic's 30 Nov lattice papers (entry 2026-11-30-anthropic-lattice-papers); NIST ML-KEM and ML-DSA are the destination. Applied cryptographers (for example Filippo Valsorda) note that PP-26-4956 flags 256-bit elliptic curves while still allowing P-384 and RSA-3072 as interim stopgaps, consistent with AI-assisted margin erosion rather than an instant universal break. Symmetric primitives (AES-256, SHA-256/384/512, HMAC-SHA256) remain safe.",
+        "On 2 Dec 2026, ONCD, NSA, and CISA issued a joint statement alongside NSA Cybersecurity Advisory PP-26-4956 ('Immediate Actions to Push Toward Post-Quantum'), reporting that US frontier AI companies responsibly disclosed mathematical discoveries impacting the security of some cryptography currently in use. Agencies explicitly assessed that these advances 'do not present an immediate and widespread threat' today. Hours later, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle issued a rare joint statement backing immediate acceleration to NIST PQC standards (ML-KEM / FIPS 203, ML-DSA / FIPS 204, SLH-DSA / FIPS 205), followed by UK NCSC (2 Dec), Germany BSI (3 Dec), Australia ASD (3 Dec), and NIST (3 Dec, announcing a revised, more aggressive deprecation timeline). On 3-4 Dec, browser and infrastructure deadlines crystallized around 256-bit elliptic curves (P-256): Google Chrome announced it will stop trusting CA keys using ECDSA P-256 (secp256r1) starting 15 March 2027 (~100 days out) and urged servers off P-256; Mozilla promoted P-384 ahead of P-256/X25519 when hybrid PQC is unavailable; Cloudflare pulled its full-PQC target from 2029 to 2027 (Project Quantum Leap); Let's Encrypt published accelerated ML-DSA cert plans; Tailscale shipped ML-KEM-768 WireGuard in v1.106.3/1.106.4; nine core Bitcoin developers targeted concrete PQ signature proposals by end of Jan 2027; and Solana targeted 31 March 2027 for mainnet PQ security. Symmetric primitives (AES-256, SHA-256/384/512, HMAC-SHA256) remain safe.",
       blastRadius:
-        "All classical asymmetric public-key cryptography (RSA, ECDSA, ECDH, Ed25519/X25519, DH) over the coming years, with Harvest Now, Decrypt Later (HNDL) confidentiality risk active today on non-PQC transport. Symmetric encryption (AES-256), hashes (SHA-256/384), and HMAC-SHA256 (including HS256 JWTs) are unaffected. Among consumer messengers: Signal (PQXDH/SPQR) and Apple iMessage (PQ3) are already PQ-protected; WhatsApp is not yet PQ.",
+        "All classical asymmetric public-key cryptography (especially 256-bit ECC / P-256 first, plus RSA and Ed25519/X25519) over the coming months and years, with Harvest Now, Decrypt Later (HNDL) confidentiality risk active today on non-PQC transport. Symmetric encryption (AES-256), hashes (SHA-256/384), and HMAC-SHA256 (including HS256 JWTs) are unaffected. Among consumer messengers: Signal (PQXDH/SPQR) and Apple iMessage (PQ3) are already PQ-protected; WhatsApp is not yet PQ.",
       whatChanged:
-        "Logged as CONFIRMED on 3 Dec 2026 from ONCD/NSA/CISA, NSA PP-26-4956, the 8-company joint statement, UK NCSC, and Germany BSI. Supersedes the 'do nothing about RSA/ECC' posture from the 29 Nov rumour entry (2026-11-29-rsa-2048-rumour): still no live break today, but PQC migration is now an immediate engineering priority.",
+        "Updated 4 Dec 2026 (Rev 14) with the 3-4 Dec concrete deadlines: Chrome's 15 March 2027 ECDSA P-256 CA distrust cutoff, NIST's revised deprecation timeline announcement, Cloudflare's 2027 pull-forward, Mozilla's P-384 fallback promotion, Let's Encrypt's ML-DSA plan, Tailscale v1.106.4 live ML-KEM-768 release, and Bitcoin/Solana Q1 2027 targets. Still no public paper on the underlying math advance and no CIRG Statement #2.",
       verificationSteps: [
         "Verify your public HTTPS endpoints negotiate TLS 1.3 with hybrid X25519MLKEM768 (default on Cloudflare, Google Cloud Load Balancers, and modern Chrome/Safari/Firefox; check no SSL policy defers PQC).",
+        "Inspect your TLS certificate chains for ECDSA P-256 CA keys ahead of Chrome's 15 March 2027 cutoff (managed certs from Google Trust Services / Cloudflare / Let's Encrypt will rotate automatically, but custom or pinned chains need checking).",
         "Check outbound backend TLS libraries (OpenSSL >= 3.5, Go >= 1.24, BoringSSL) so server-to-server traffic also negotiates X25519MLKEM768.",
-        "Check SSH KEX: OpenSSH >= 10.0 supports mlkem768x25519-sha256, but macOS /etc/ssh/crypto.conf currently puts classical ecdh-sha2-nistp256 first unless overridden in ~/.ssh/config.",
-        "Check Tailscale version: v1.106.3+ natively enables hybrid ML-KEM-768 WireGuard handshakes (Noise IKhfs).",
+        "Check SSH KEX: OpenSSH >= 10.0 supports mlkem768x25519-sha256, but macOS /etc/ssh/crypto.conf puts classical ecdh-sha2-nistp256 first unless overridden in ~/.ssh/config.",
+        "Check Tailscale version: v1.106.4 (stable, 3 Dec) natively enables hybrid ML-KEM-768 WireGuard handshakes (Noise IKhfs).",
         "Build a Cryptographic Bill of Materials (CBOM) mapping every RSA and ECC key (TLS, SSH, OIDC/WIF, OAuth JWKS, code signing, DKIM, roots of trust).",
       ],
       recommendedActions: [
-        "Turn on hybrid PQ key exchange everywhere first (stops HNDL today): TLS 1.3 X25519MLKEM768, OpenSSH mlkem768x25519-sha256, and Tailscale >= 1.106.3.",
+        "Turn on hybrid PQ key exchange everywhere first (stops HNDL today): TLS 1.3 X25519MLKEM768, OpenSSH mlkem768x25519-sha256, and Tailscale >= 1.106.4.",
+        "Move custom TLS server/CA keys off ECDSA P-256 well before Chrome's 15 March 2027 deadline, and avoid mobile certificate pinning ahead of 2027 Merkle Tree Certificates (MTCs).",
         "Do NOT migrate symmetric auth (such as HS256 JWTs or HMAC-SHA256 webhooks) onto classical RS256/ES256; symmetric 256-bit MACs are already quantum-resistant.",
-        "Replace any remaining weak classical keys (for example RSA-1024 DKIM) and avoid mobile certificate pinning ahead of 2027 Merkle Tree Certificates (MTCs).",
         "Design OAuth/JWKS and internal verifiers for crypto-agility so they can adopt ML-DSA/SLH-DSA as cloud providers and IdPs ship them.",
       ],
       sources: [
+        {
+          label: "Google Chrome Security Blog: Keeping HTTPS Connections Safe in Chrome (15 Mar 2027 P-256 CA cutoff, 3-4 Dec 2026)",
+          url: "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+        },
+        {
+          label: "NIST: Statement on Implications of Recent Research on Cryptographic Security (3 Dec 2026)",
+          url: "https://www.nist.gov/pqc/nist-statement-implications-recent-research-cryptographic-security",
+        },
+        {
+          label: "Cloudflare: Project Quantum Leap - fully post-quantum in 2027 (3 Dec 2026)",
+          url: "https://blog.cloudflare.com/project-quantum-leap/",
+        },
+        {
+          label: "Mozilla: Post-quantum transition (3 Dec 2026)",
+          url: "https://blog.mozilla.org/en/mozilla/post-quantum-transition/",
+        },
+        {
+          label: "Let's Encrypt: Cryptographic Algorithm Plans and Recommendations (3 Dec 2026)",
+          url: "https://letsencrypt.org/2026/12/03/crypto-algorithms.html",
+        },
+        {
+          label: "Tailscale: Post-quantum key exchange in v1.106.4 (3 Dec 2026)",
+          url: "https://tailscale.com/blog/pqc-key-exchange",
+        },
         {
           label: "ONCD / NSA / CISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities (2 Dec 2026)",
           url: "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities",
@@ -194,6 +219,10 @@ export const LOG_ENTRIES: LogEntry[] = [
         {
           label: "Germany BSI (Claudia Plattner): Rapid transition to quantum-safe cryptography (3 Dec 2026)",
           url: "https://www.bsi.bund.de/DE/Service-Navi/Presse/Pressemitteilungen/Presse2026/261203_Umstieg_quantensichere_Kryptografie.html",
+        },
+        {
+          label: "Solana: Solana Is Going Post-Quantum (31 Mar 2027 target, 3 Dec 2026)",
+          url: "https://solana.com/news/solana-is-going-post-quantum",
         },
       ],
     },
