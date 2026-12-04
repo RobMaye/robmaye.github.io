@@ -46,13 +46,13 @@ export const DATA_FILE_PATH = "src/data/clinical-coscaling.ts";
 
 export const CLINICAL_LOG_META = {
   schema: "clinical-coscaling.v1",
-  revision: 1,
+  revision: 2,
   title: "Clinical Coscaling in the Age of the Singularity",
   shortTitle: "Clinical Coscaling",
   description:
     "Can human clinical evidence keep pace with AI biology? Plain English for patients and families, primary papers and benchmarks for builders.",
-  lastUpdated: "2026-12-03T09:05:00Z",
-  lastUpdatedDisplay: "2026-12-03",
+  lastUpdated: "2026-12-04T13:45:00Z",
+  lastUpdatedDisplay: "2026-12-04",
 };
 
 export const EVERGREEN_EVIDENCE_BASELINE: string[] = [
@@ -98,6 +98,97 @@ export const CLINICAL_REPUTABLE_TRACKERS: SourceLink[] = [
 
 export const CLINICAL_LOG_ENTRIES: ClinicalLogEntry[] = [
   {
+    id: "2026-12-03-google-medgemma-2",
+    date: "2026-12-03",
+    lastChanged: "2026-12-04",
+    verifiedAt: "2026-12-04",
+    title: "Google Research releases MedGemma 2 (26B MoE & offline E4B) with native EHR tool calling",
+    state: "MODEL",
+    stateHistory: [{ state: "MODEL", at: "2026-12-04" }],
+    audience: "everyone",
+    tags: ["medgemma", "gemma-4", "ehr", "fhir", "clinical-ai", "open-weights"],
+    identifiers: ["google/medgemma-2-26B-A4B-it", "google/medgemma-2-E4B-it", "HAI-DEF"],
+    ste100: {
+      bottomLine:
+        "Major step for private, offline hospital and clinic AI tools, not an approved medical device. Hospitals can now run strong medical reasoning, imaging, and EHR querying on their own servers without sending patient records to external clouds.",
+      whatHappened:
+        "Google Research released MedGemma 2, built on Gemma 4, in two open-weight sizes: a 26B Mixture-of-Experts model (~4B active parameters) for hospital servers and a compact E4B model that runs offline on laptops and phones. Unlike MedGemma 1, it adds native medical tool calling, SQL/FHIR health-record querying, grounded citations, and clinical audio.",
+      whoThisHelpsToday:
+        "Hospital IT teams, digital health builders, and clinical researchers building privacy-preserving triage, imaging, and EHR workflows. Not cleared for standalone clinical diagnosis or treatment.",
+    },
+    technical: {
+      mechanism:
+        "Built on Gemma 4 under Health AI Developer Foundations (HAI-DEF) gated Terms of Use (not Apache 2.0). Verified benchmarks (E4B / 26B-A4B MoE): MedQA 82.3% (E4B vs 74.0% base Gemma 4 E4B), MedAgentBench FHIR tool calling 53.3% / 86.3%, AgentEHR SQL 27.7 / 30.7 F1, MedCalc-Bench Verified 59.1% / 72.8%, Grounded Clinical QA 94.8% / 95.6%, MIMIC-CXR 86.3 / 89.8 Macro F1, and Eye Gaze CXR audio dictation 7.3% WER on E4B (vs 24.2% base Gemma 4 E4B).",
+      translationalGap:
+        "Explicitly a developer starting point, not an FDA- or MHRA-cleared medical device. Practical implication: local clinical validation, audit trails, and clinician oversight remain mandatory before touching real patient care, and AgentEHR SQL (~30 F1) shows complex real-world database querying is still error-prone.",
+      whatChanged:
+        "Logged on 4 Dec 2026 from Google Research's official MedGemma 2 release and Hugging Face collection.",
+      verificationChecks: [
+        "Verify HAI-DEF licensing terms before commercial deployment (gated on Hugging Face, separate from Apache 2.0).",
+        "Benchmark locally on de-identified hospital EHR/imaging tasks before any clinical pilot.",
+      ],
+      sources: [
+        {
+          label: "Google Research Blog: Introducing MedGemma 2 (3 Dec 2026)",
+          url: "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
+        },
+        {
+          label: "Google Blog: MedGemma 2",
+          url: "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+        },
+        {
+          label: "Hugging Face Collection: google/medgemma-2",
+          url: "https://huggingface.co/collections/google/medgemma-2",
+        },
+        {
+          label: "Google Developers: MedGemma Model Card",
+          url: "https://developers.google.com/health-ai-developer-foundations/medgemma/model-card",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-02-nejm-cap002-bbb-aav-cerebral-edema",
+    date: "2026-12-02",
+    lastChanged: "2026-12-04",
+    verifiedAt: "2026-12-04",
+    title: "NEJM reports fatal cerebral edema 65 hours after IV BBB-engineered AAV gene therapy (CAP-002)",
+    state: "CLINICAL",
+    stateHistory: [{ state: "CLINICAL", at: "2026-12-04" }],
+    audience: "everyone",
+    tags: ["aav", "bbb-delivery", "gene-therapy", "safety", "nejm", "cns"],
+    identifiers: ["PMID:43125604", "NCT06983158", "CAP-002", "NEJM"],
+    ste100: {
+      bottomLine:
+        "A stark safety boundary for intravenous brain-targeted viral gene therapy. High-dose engineered AAV capsids that cross the blood-brain barrier can injure brain blood vessels rapidly, raising the bar for viral CNS delivery and boosting urgency for non-viral alternatives.",
+      whatHappened:
+        "A New England Journal of Medicine report (Child et al.) detailed fatal cerebral edema and vascular leak 65 hours after an intravenous dose of an engineered blood-brain-barrier-crossing AAV gene therapy (CAP-002) in an STXBP1 trial. The investigation pinpointed acute injury to brain postcapillary venule endothelial cells.",
+      whoThisHelpsToday:
+        "Clinicians, regulators, and rare-disease families evaluating CNS gene-therapy risk. Practical implication: intravenous BBB-engineered viral vectors are not yet a plug-and-play safe solution for brain disorders, making non-viral RNA shuttles (like Arrowhead's ARO-MAPT) much more important to watch.",
+    },
+    technical: {
+      mechanism:
+        "Child et al. (NEJM, 2 Dec 2026, PMID 43125604, DOI 10.1056/NEJMc2613054) reported rapid-onset fatal cerebral edema and vascular leak 65 hours after IV administration of BBB-engineered AAV CAP-002 at 3.8e13 vg/kg in the STXBP1 clinical trial (NCT06983158), implicating direct endothelial/postcapillary venule vector toxicity.",
+      translationalGap:
+        "Engineered capsids that dramatically increase brain uptake via endothelial receptors also concentrate viral capsid load inside brain blood-vessel walls. Implication: future IV BBB-AAV trials will likely require lower doses, tighter endothelial-toxicity preclinical screening, and closer acute ICU monitoring.",
+      whatChanged:
+        "Logged on 4 Dec 2026 from NEJM (2 Dec 2026) and NCT06983158.",
+      verificationChecks: [
+        "Compare endothelial safety profiles across next-generation BBB-AAV capsids vs non-viral TfR1/siRNA CNS shuttles.",
+      ],
+      sources: [
+        {
+          label: "NEJM (2 Dec 2026): Fatal Cerebral Edema after IV BBB-Engineered AAV (PMID: 43125604)",
+          url: "https://pubmed.ncbi.nlm.nih.gov/43125604/",
+        },
+        {
+          label: "ClinicalTrials.gov: CAP-002 STXBP1 Trial (NCT06983158)",
+          url: "https://clinicaltrials.gov/study/NCT06983158",
+        },
+      ],
+    },
+  },
+  {
     id: "2026-12-01-google-deepmind-cellgemma",
     date: "2026-12-01",
     lastChanged: "2026-12-03",
@@ -139,6 +230,47 @@ export const CLINICAL_LOG_ENTRIES: ClinicalLogEntry[] = [
         {
           label: "DeepMind Model Page: CellGemma",
           url: "https://deepmind.google/models/gemma/cellgemma/",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-11-20-fda-rejects-capricor-deramiocel-bla",
+    date: "2026-11-20",
+    lastChanged: "2026-12-04",
+    verifiedAt: "2026-12-04",
+    title: "FDA rejects Capricor DMD cell therapy (deramiocel) over blinding and protocol-integrity breaches",
+    state: "CLINICAL",
+    stateHistory: [{ state: "CLINICAL", at: "2026-12-04" }],
+    audience: "everyone",
+    tags: ["fda", "clinical-trials", "blinding", "rare-disease", "cell-therapy"],
+    identifiers: ["NCT05126758", "HOPE-3", "FDA-CRL"],
+    ste100: {
+      bottomLine:
+        "Even in urgent rare diseases with high unmet need, regulators will reject a trial if blinding breaks or endpoints are changed after looking at the data. Rigorous pre-registered trial design is non-negotiable.",
+      whatHappened:
+        "The FDA issued a Complete Response Letter rejecting Capricor Therapeutics' application for deramiocel, an allogeneic cell therapy for Duchenne muscular dystrophy. The agency cited serious data-integrity violations in the Phase 3 HOPE-3 trial, including unauthorized post-hoc changes to the statistical analysis plan and blinding breaches.",
+      whoThisHelpsToday:
+        "Rare-disease charities, trial sponsors, and clinicians designing small clinical studies. Practical implication: cutting corners on blinding or statistical plans does not save time; it destroys years of patient effort at the regulatory finish line.",
+    },
+    technical: {
+      mechanism:
+        "FDA CBER issued a public statement on 20 Nov 2026 following inspection and review of Phase 3 HOPE-3 (NCT05126758), detailing unauthorized post-hoc modifications to the statistical analysis plan and breaches in trial blinding that invalidated efficacy interpretation.",
+      translationalGap:
+        "Highlights the tension in rare-disease trials: small populations and high family hope increase expectancy bias, making pre-specified endpoints, intact blinding, and independent data monitoring essential for regulatory approval.",
+      whatChanged:
+        "Logged on 4 Dec 2026 from FDA's official 20 Nov 2026 statement.",
+      verificationChecks: [
+        "Audit whether any rare-disease trial you follow has pre-registered primary endpoints, intact blinding, and an independent DSMB.",
+      ],
+      sources: [
+        {
+          label: "FDA Official Statement: Deramiocel BLA in Duchenne Muscular Dystrophy (20 Nov 2026)",
+          url: "https://www.fda.gov/vaccines-blood-biologics/whats-new-biologics/statement-deramiocel-bla-duchenne-muscular-dystrophy",
+        },
+        {
+          label: "ClinicalTrials.gov: HOPE-3 Phase 3 Trial (NCT05126758)",
+          url: "https://clinicaltrials.gov/study/NCT05126758",
         },
       ],
     },
@@ -266,6 +398,80 @@ export const CLINICAL_LOG_ENTRIES: ClinicalLogEntry[] = [
         {
           label: "ClinicalTrials.gov: INTerpath-001 (NCT05933577)",
           url: "https://clinicaltrials.gov/study/NCT05933577",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-10-27-fda-bespoke-genome-editing-draft-guidance",
+    date: "2026-10-27",
+    lastChanged: "2026-12-04",
+    verifiedAt: "2026-12-04",
+    title: "FDA issues 'plug-and-play' bespoke genome-editing draft guidance for ultra-rare mutations",
+    state: "CLINICAL",
+    stateHistory: [{ state: "CLINICAL", at: "2026-12-04" }],
+    audience: "everyone",
+    tags: ["fda", "regulation", "gene-editing", "n-of-1", "rare-disease"],
+    identifiers: ["FDA-2026-D-11783", "FDA-2026-D-1256"],
+    ste100: {
+      bottomLine:
+        "A major regulatory unlock for ultra-rare genetic diseases. Once a gene-editing platform is approved for one mutation in a gene, developers may be able to clear additional private mutations in the same gene using lab data instead of restarting a full human trial.",
+      whatHappened:
+        "The FDA released draft guidance on Individualized Human Genome Editing Products (Docket FDA-2026-D-11783), introducing an 'individualized feature space' framework. It operationalizes the agency's February 2026 Plausible Mechanism pathway so bespoke edits sharing the same delivery backbone can be updated post-approval without full repeat clinical trials.",
+      whoThisHelpsToday:
+        "Academic centers, rare-disease foundations, and gene-editing biotechs building N-of-1 therapies (following the Baby KJ precedent). Practical implication: removes the single biggest economic blocker that made single-family mutations commercially unviable.",
+    },
+    technical: {
+      mechanism:
+        "FDA draft guidance 'Individualized Human Genome Editing Products: Considerations for BLA Submission and Postapproval Management' (issued 27 Oct 2026; Federal Register 28 Oct 2026; Docket FDA-2026-D-11783), building on Feb 2026's Plausible Mechanism draft (FDA-2026-D-1256). Defines how guide-RNA swaps within an approved editor/LNP platform can qualify via nonclinical characterization.",
+      translationalGap:
+        "This is currently draft guidance (open to public comment before finalization) and applies most immediately to liver-accessible LNP editors where safety is established. Safe CNS delivery remains the gating biology hurdle for brain disorders.",
+      whatChanged:
+        "Logged on 4 Dec 2026 from Federal Register / Regulations.gov docket FDA-2026-D-11783.",
+      verificationChecks: [
+        "Watch for finalization of FDA-2026-D-11783 and parallel MHRA / EMA harmonization for platform-based N-of-1 gene editors.",
+      ],
+      sources: [
+        {
+          label: "Regulations.gov: FDA Individualized Human Genome Editing Draft Guidance (FDA-2026-D-11783)",
+          url: "https://www.regulations.gov/docket/FDA-2026-D-11783",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-10-14-arrowhead-aro-mapt-subq-bbb-sirna",
+    date: "2026-10-14",
+    lastChanged: "2026-12-04",
+    verifiedAt: "2026-12-04",
+    title: "Arrowhead ARO-MAPT proves a subcutaneous skin injection can cross the human blood-brain barrier",
+    state: "CLINICAL",
+    stateHistory: [{ state: "CLINICAL", at: "2026-12-04" }],
+    audience: "everyone",
+    tags: ["bbb-delivery", "sirna", "cns", "subcutaneous", "phase-1", "neurology"],
+    identifiers: ["NCT07221344", "ARO-MAPT"],
+    ste100: {
+      bottomLine:
+        "First human proof that a simple skin injection can deliver RNA medicine across the blood-brain barrier and strongly knock down a brain target without lumbar punctures or viral vectors.",
+      whatHappened:
+        "In a Phase 1/2a healthy-volunteer study (NCT07221344), Arrowhead Pharmaceuticals reported that subcutaneous ARO-MAPT achieved a 73% mean (up to 85%) reduction in spinal-fluid tau protein at Day 105 (90 days after the last dose), with zero serious adverse events or discontinuations.",
+      whoThisHelpsToday:
+        "Currently healthy volunteers and upcoming neurodegeneration trials (Alzheimer's / tauopathies). Practical implication: directly contrasts with the Dec 2 viral BBB-AAV safety warning, showing that quarterly, reversible, non-viral RNA shuttles can reach the human brain safely.",
+    },
+    technical: {
+      mechanism:
+        "Arrowhead's TRiM subcutaneous siRNA conjugate (ARO-MAPT, NCT07221344, 12.8 mg/kg cohort) demonstrated 73% mean (up to 85% max) CSF total tau knockdown at Day 105 (90 days post-last dose) with clean safety and durability supporting quarterly subcutaneous dosing (interim readout 14 Oct 2026).",
+      translationalGap:
+        "Demonstrates human CNS target knockdown (silencing a gene) via subcutaneous delivery, not yet full-gene replacement or clinical cognitive rescue. Still, proving safe non-viral BBB transport in humans opens a major pathway for reversible CNS RNA medicines (siRNAs and steric ASOs).",
+      whatChanged:
+        "Logged on 4 Dec 2026 from NCT07221344 and Arrowhead's 14 Oct 2026 Phase 1/2a interim readout.",
+      verificationChecks: [
+        "Watch for peer-reviewed publication of ARO-MAPT Phase 1/2a data and 2027 human readouts from competing TfR1 CNS shuttles (such as Denali DNL628, NCT07328451).",
+      ],
+      sources: [
+        {
+          label: "ClinicalTrials.gov: Arrowhead ARO-MAPT Phase 1/2a Study (NCT07221344)",
+          url: "https://clinicaltrials.gov/study/NCT07221344",
         },
       ],
     },
