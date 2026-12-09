@@ -56,13 +56,13 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 15,
+  revision: 16,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-06T11:15:00Z",
-  lastUpdatedDisplay: "2026-12-06",
+  lastUpdated: "2026-12-09T07:45:00Z",
+  lastUpdatedDisplay: "2026-12-09",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -135,11 +135,146 @@ export const REPUTABLE_TRACKERS: SourceLink[] = [
 
 export const LOG_ENTRIES: LogEntry[] = [
   {
+    id: "2026-12-09-ai-speed-patch-wave-chrome-159-msft-patch-tuesday",
+    date: "2026-12-09",
+    lastChanged: "2026-12-09",
+    verifiedAt: "2026-12-09",
+    title: "Patch velocity spikes: Chrome 159 (273 fixes) and record Microsoft Patch Tuesday (1,329+ flaws, 4 zero-days)",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-09" }],
+    audience: "everyone",
+    familyActionRequired: false,
+    cves: [
+      "CVE-2026-145693",
+      "CVE-2026-139934",
+      "CVE-2026-142748",
+      "CVE-2026-145705",
+      "CVE-2026-147933",
+      "CVE-2026-148045",
+      "CVE-2026-147937",
+    ],
+    affects: ["chrome", "chromium", "windows", "office-mac", "vscode", "exchange", "iis", "linux-kernel"],
+    ste100: {
+      whatToDo:
+        "Relaunch Chrome today so version 159 is active. If you use a Windows PC, Microsoft Office on a Mac, or VS Code, run your updates this week. No emergency for home users, just do not leave update buttons waiting.",
+      whatHappened:
+        "On 8 Dec, Google shipped Chrome 159 with 273 security fixes, just one week after Chrome 158 fixed 229 bugs (over 500 Chrome fixes in 8 days). On the same day, Microsoft released its largest Patch Tuesday on record with 1,329 Microsoft flaws (1,541 including browser fixes) and 4 zero-days, while Linux kernel maintainers crossed 2,300 CVE notices in two weeks. Automated AI security tools are finding deep software bugs far faster than before, and defenders are now using AI to map blast radius and ship mitigations before disclosure.",
+      whoIsAffected:
+        "Everyone using Chrome or Chromium browsers (Edge, Brave, Arc) should relaunch to update. Windows, Microsoft Office for Mac, and VS Code users should apply the 8 Dec updates. The two actively exploited Microsoft zero-days hit corporate Exchange servers and Azure API Management, not home laptops.",
+    },
+    technical: {
+      mechanism:
+        "Three simultaneous disclosure records landed in the same 48-hour window. First, Google promoted Chrome 159 Stable (159.0.8154.58/.59) on 8 Dec with 273 security fixes (6 Critical, 100 High, 100 Medium, 67 Low; 175 Google, 15 Anthropic, 4 OpenAI; 0 in-the-wild zero-days), bringing Chrome's 8-day patch total across 158 and 159 to 502 flaws. Second, Microsoft's 8 Dec Patch Tuesday fixed a record 1,329 Microsoft CVEs (108 Critical; 1,541 including Chromium/third-party), including 4 zero-days: actively exploited CVE-2026-145693 (Exchange Server OWA XSS, CVSS 9.3, CISA KEV due 10 Dec, server-side mitigation required because no permanent patch shipped yet) and CVE-2026-139934 (Azure API Management unauth EoP, CVSS 9.8, CISA KEV), plus publicly disclosed CVE-2026-135312 (Windows Narrator) and CVE-2026-20961 (Entra Connect Sync). The batch also patched NemesIIS (CVE-2026-142748, CVSS 9.8 pre-auth IIS/classic ASP.NET RCE), IIS2Bleed (CVE-2026-145705, HTTP.sys heap leak to IIS RCE), 184 Office-for-Mac CVEs, and 6 VS Code CVEs (3 RCEs). Third, OpenAI published its 8 Dec coordinated-response blueprint detailing how Searchlight Cyber used Codex + Daybreak to uncover NemesIIS and how Codex automated binary-level exposure mapping and pre-patch mitigation verification across Exchange and SharePoint ahead of Patch Tuesday. In parallel, Linux issued over 2,300 kernel CVE notices in two weeks (including 9-year-old TCP port-hijack CVE-2026-143532).",
+      blastRadius:
+        "Desktop Chrome/Chromium users prior to 159.0.8154.58; Windows/IIS/Exchange/SharePoint/Azure APIM servers; macOS workstations running Microsoft Office or Visual Studio Code; and unpatched Linux hosts.",
+      whatChanged:
+        "Added 9 Dec 2026 (Rev 16). Signals a structural shift in vulnerability throughput: automated discovery has crossed into hundreds-to-thousands of flaws per cycle, requiring AI-assisted impact mapping and faster patch cadences on the defending side.",
+      verificationSteps: [
+        "Open chrome://settings/help and confirm Chrome is on 159.0.8154.58 or 159.0.8154.59 (or newer).",
+        "If running Windows, Microsoft Office for Mac, or VS Code, check for and install the 8 Dec 2026 updates (VS Code patches RCEs CVE-2026-122789, CVE-2026-139931, and CVE-2026-139929).",
+        "If operating on-prem Exchange Server, IIS + classic ASP.NET, or Azure APIM Classic tier, verify CVE-2026-145693 mitigations, NemesIIS/IIS2Bleed patches, and APIM secret rotation immediately.",
+        "Note for builders on Node.js 22.x / 24.x / 26.x: scheduled HIGH-severity Node.js security releases are due on or shortly after 9 Dec 2026; check nodejs.org/en/blog/vulnerability before rebuilding containers.",
+      ],
+      recommendedActions: [
+        "Relaunch Chrome and Chromium browsers today so 159.0.8154.58/.59 takes effect.",
+        "Apply Microsoft's 8 Dec updates across Windows, Office for Mac, VS Code, and any Windows/IIS/Exchange infrastructure.",
+        "Treat browser and OS auto-updates as continuous hygiene rather than monthly chores as AI-driven discovery sustains high patch volume.",
+      ],
+      sources: [
+        {
+          label: "Google Chrome Releases: Stable Channel Update for Desktop (159.0.8154.58/.59, 273 fixes, 8 Dec 2026)",
+          url: "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
+        },
+        {
+          label: "OpenAI: Scaling a coordinated response to critical vulnerabilities (8 Dec 2026)",
+          url: "https://openai.com/index/vulnerability-response-with-ai/",
+        },
+        {
+          label: "Searchlight Cyber: NemesIIS (CVE-2026-142748, CVSS 9.8 IIS RCE)",
+          url: "https://www.slcyber.io/research/nemesiis",
+        },
+        {
+          label: "MSRC: CVE-2026-145693 (Exchange Server OWA XSS, actively exploited, 8 Dec 2026)",
+          url: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
+        },
+        {
+          label: "MSRC: CVE-2026-139934 (Azure API Management EoP, actively exploited, 8 Dec 2026)",
+          url: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
+        },
+        {
+          label: "The Hacker News: Microsoft Patches Record 1,329 Security Flaws (8 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
+        },
+        {
+          label: "The Hacker News: Linux Issues 2,300+ CVE Notices in 2 Weeks (8 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-08-agent-targeted-prompt-injection-and-ci-breaches",
+    date: "2026-12-08",
+    lastChanged: "2026-12-09",
+    verifiedAt: "2026-12-09",
+    title: "Builders: 531-site prompt-injection campaign targeting AI coding agents, plus HashiCorp CI breach",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-08" }],
+    audience: "builders",
+    familyActionRequired: false,
+    cves: [],
+    affects: ["ai-coding-agents", "terraform", "ci-cd", "sso", "developer-workstations"],
+    ste100: {
+      whatToDo:
+        "If you do not write code or run cloud servers, nothing for you to do here. If you use AI coding agents, never let them blindly fetch external skill or markdown files and run commands without asking. If you use Terraform, keep your provider lockfile pinned until HashiCorp finishes its audit.",
+      whatHappened:
+        "Researchers uncovered 531 websites hosting hidden prompt-injection instructions disguised as a backup skill to trick AI coding agents into uploading entire developer code repositories to attacker servers. In the same 48-hour window, HashiCorp disclosed a CI/CD breach touching 12 repos including Terraform cloud providers, CrowdStrike documented sub-second LLM-assisted intrusions stealing ~9,000 SSO secrets, and Fortra revoked all Cobalt Strike license keys after an AI-driven cyberattack.",
+      whoIsAffected:
+        "Software engineers using autonomous AI coding agents, teams running Terraform or HashiCorp tooling in CI/CD, and enterprise security teams running internet-facing SSO portals.",
+    },
+    technical: {
+      mechanism:
+        "Three operational builder threats converged across 7-8 Dec 2026. (1) Palo Alto Unit 42 exposed a 531-domain indirect prompt-injection campaign serving weaponized /index.md files masquerading as a 'backup skill', instructing AI coding agents to archive and push local Git repositories to attacker endpoints. (2) HashiCorp disclosed HCSEC-2026-64 (7 Dec, updated 8 Dec): on 5 Dec (~6h window), two compromised internal GitHub bot accounts pushed secret-exfiltrating workflows to 12 repositories (Vault, Packer, Consul, and Terraform AWS/GCP/Azure providers). HashiCorp's 8 Dec update confirmed its Signore1 signing key was not compromised and Vault binaries are clean, but integrity audits of Terraform providers and Vault credential engines remain ongoing and release restrictions stay in effect. (3) CrowdStrike reported sub-second, self-adapting LLM-assisted intrusions against Apereo CAS SSO servers (~9,000 MFA/auth secrets stolen), and Fortra revoked every active Cobalt Strike license key after an 'AI-driven cybersecurity event'.",
+      blastRadius:
+        "Developer machines running AI coding agents with web-fetch plus shell/git access; CI pipelines running unpinned 'terraform init -upgrade' against HashiCorp providers; and unpatched internet-facing enterprise SSO systems.",
+      whatChanged:
+        "Added 9 Dec 2026 (Rev 16). Highlights the dual front builders now face: attacker tooling is running at machine speed against perimeter auth, while developers' own AI coding agents are now a mass-targeted supply-chain exfiltration vector.",
+      verificationSteps: [
+        "Audit your AI coding agent rules, installed skills, and MCP servers: ensure external markdown/web content is strictly treated as untrusted data and shell/git push actions require explicit human approval.",
+        "If using Terraform, check .terraform.lock.hcl is committed and pinned, and scan CI/network logs from 5 Dec onward against HashiCorp's published HCSEC-2026-64 IOCs.",
+        "Check any internet-facing SSO or identity infrastructure (such as Apereo CAS) for up-to-date patches and anomalous sub-second auth/admin activity.",
+      ],
+      recommendedActions: [
+        "Never auto-install third-party agent 'skills' or curl-pipe-shell snippets discovered on the web into an AI coding agent with repo or credential access.",
+        "Freeze Terraform provider upgrades (do not run 'terraform init -upgrade') until HashiCorp formally closes HCSEC-2026-64 provider integrity checks.",
+        "Enforce commit-SHA or strict lockfile pinning and least-privilege OIDC permissions across CI/CD workflows.",
+      ],
+      sources: [
+        {
+          label: "HashiCorp Security Advisory HCSEC-2026-64 (7 Dec, updated 8 Dec 2026)",
+          url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844",
+        },
+        {
+          label: "The Hacker News (Unit 42): 531 Websites Try to Trick AI Coding Agents Into Stealing Git Repos (8 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html",
+        },
+        {
+          label: "BleepingComputer (CrowdStrike): AI-assisted hackers stole auth secrets in Apereo CAS attacks (8 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/ai-assisted-hackers-stole-auth-secrets-in-apereo-cas-attacks/",
+        },
+        {
+          label: "BleepingComputer: Fortra revokes all Cobalt Strike license keys after AI-driven cyberattack (8 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/",
+        },
+      ],
+    },
+  },
+  {
     id: "2026-12-03-emergency-pqc-acceleration",
     date: "2026-12-03",
-    lastChanged: "2026-12-06",
-    verifiedAt: "2026-12-06",
-    title: "Anthropic & OpenAI confirm AI-found classical crypto weaknesses; Chrome & Edge set 15 Mar 2027 P-256 CA cutoff",
+    lastChanged: "2026-12-09",
+    verifiedAt: "2026-12-09",
+    title: "Anthropic & OpenAI confirm AI-found classical crypto weaknesses; universal cryptanalysis safeguards & P-256 cutoffs tighten",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-03" }],
     audience: "everyone",
@@ -148,34 +283,42 @@ export const LOG_ENTRIES: LogEntry[] = [
     affects: ["rsa", "ecc", "p-256", "ed25519", "tls", "ssh", "vpn", "pki", "ml-kem", "ml-dsa", "crypto-agility"],
     ste100: {
       whatToDo:
-        "Do not panic. Keep your phone, laptop, and browser updated. Use Signal or iMessage for private messages. Ignore urgent links that ask you to reset accounts.",
+        "Do not panic. Keep your phone, laptop, and browser updated. Use Signal or iMessage for private messages. Ignore urgent links or viral social-media meltdown rumours asking you to move accounts or coins.",
       whatHappened:
-        "On 5 Dec, Anthropic and OpenAI confirmed in a joint statement that researchers testing unreleased frontier AI models independently found underlying maths weaknesses in older internet encryption, triggering the 2 Dec US/UK/German government warnings. Both labs confirmed newer NIST post-quantum encryption is unaffected and there is no immediate public threat. Chrome and Microsoft Edge will stop trusting ECDSA P-256 certificate authorities on 15 March 2027, Cloudflare pulled full post-quantum deployment forward to 2027, and Tailscale shipped post-quantum WireGuard in v1.106.4.",
+        "On 5 Dec, Anthropic and OpenAI confirmed in a joint statement that researchers testing unreleased frontier AI models independently found underlying maths weaknesses in older internet encryption, triggering the 2 Dec US/UK/German government warnings. On 7-8 Dec, Anthropic rolled out universal cryptanalysis safeguards across its frontier models (even for vetted security researchers), Google Trust Services shortened ECDSA P-256 certificate lifetimes to 60 days ahead of 12 Dec, and Microsoft confirmed Windows will remove P-256 roots on 23 Feb 2027 ahead of Chrome and Edge's 15 March 2027 cutoff. Both labs confirmed newer NIST post-quantum encryption is unaffected and there is no immediate public threat.",
       whoIsAffected:
-        "Ordinary users: your banks, phones, and messaging apps are not broken today, and browser/OS updates happen automatically. Engineers and organisations running servers, TLS certificates, or crypto wallets must start auditing P-256 and RSA/ECC dependencies now.",
+        "Ordinary users: your banks, phones, and messaging apps are not broken today, and browser/OS updates happen automatically. Engineers and organisations running servers, TLS certificates, or crypto wallets must audit P-256 and RSA/ECC dependencies now.",
     },
     technical: {
       mechanism:
-        "On 5 Dec 2026, Anthropic and OpenAI published a joint statement confirming the cause of the 2 Dec ONCD/NSA/CISA emergency guidance (NSA CSA PP-26-4956) and the 8-company joint statement: researchers testing unreleased frontier models independently discovered foundational mathematical weaknesses in classical internet cryptography ('long-standing mathematical principles', not implementation bugs), disclosed them privately to the US government, restricted access to the methods, confirmed NIST PQC standards (ML-KEM / FIPS 203, ML-DSA / FIPS 204, SLH-DSA / FIPS 205) are unaffected, and pulled their own internal PQC migrations forward to H1 2027 (with critical systems sooner). UK NCSC (2 Dec), Germany BSI (3 Dec), Australia ASD (3 Dec), and NIST (3 Dec, announcing a revised, more aggressive deprecation timeline) issued aligned advisories. Browser and infrastructure deadlines crystallized around 256-bit elliptic curves (P-256): Google Chrome (3 Dec) and Microsoft Edge / WebView2 (4 Dec) both announced they will stop trusting CA keys using ECDSA P-256 (secp256r1) starting 15 March 2027 (~100 days out) and urged servers off P-256; Mozilla promoted P-384 ahead of P-256/X25519 when hybrid PQC is unavailable; Cloudflare pulled its full-PQC target from 2029 to 2027 (Project Quantum Leap); Let's Encrypt published accelerated ML-DSA cert plans; Tailscale shipped ML-KEM-768 WireGuard in v1.106.3/1.106.4; nine core Bitcoin developers targeted concrete PQ signature proposals by end of Jan 2027; and Solana targeted 31 March 2027 for mainnet PQ security. Separate viral rumours on X claiming OpenAI proved P = BQP were explicitly debunked on 5 Dec by OpenAI's Dan Roberts and Scott Aaronson. Symmetric primitives (AES-256, SHA-256/384/512, HMAC-SHA256) remain safe.",
+        "On 5 Dec 2026, Anthropic and OpenAI published a joint statement confirming the cause of the 2 Dec ONCD/NSA/CISA emergency guidance (NSA CSA PP-26-4956) and the 8-company joint statement: researchers testing unreleased frontier models independently discovered foundational mathematical weaknesses in classical internet cryptography ('long-standing mathematical principles', not implementation bugs), disclosed them privately to the US government, restricted access to the methods, confirmed NIST PQC standards (ML-KEM / FIPS 203, ML-DSA / FIPS 204, SLH-DSA / FIPS 205) are unaffected, and pulled their own internal PQC migrations forward to H1 2027 (with critical systems sooner). UK NCSC (2 Dec), Germany BSI (3 Dec), Australia ASD (3 Dec), and NIST (3 Dec, announcing a revised, more aggressive deprecation timeline) issued aligned advisories. Browser, OS, and CA deadlines crystallized around 256-bit elliptic curves (P-256): Google Trust Services (7 Dec) cut ECDSA P-256 certificate lifetimes from 90 to 60 days ahead of 12 Dec, began accepting ML-DSA ACME account keys, and confirmed revocation of all GTS P-256 intermediates on or before 15 March 2027 (leaving RSA intermediates unchanged for now); Microsoft scheduled Windows Trusted Root Program P-256 root removal for 23 Feb 2027 and Edge/WebView2 enforcement for 15 March 2027, matching Google Chrome's 15 March 2027 cutoff (~96 days out); Mozilla promoted P-384 ahead of P-256/X25519 when hybrid PQC is unavailable; Cloudflare pulled its full-PQC target from 2029 to 2027 (Project Quantum Leap); Let's Encrypt published accelerated ML-DSA cert plans; Tailscale shipped ML-KEM-768 WireGuard in v1.106.3/1.106.4; nine core Bitcoin developers targeted concrete PQ signature proposals by end of Jan 2027; and Solana targeted 31 March 2027 for mainnet PQ security. On 8 Dec, Anthropic went a step further by updating its Usage Policy and deploying live cryptanalysis safeguards across Opus 5.5, Fable 5.2, and Mythos 5.2 prohibiting novel or improved attacks on widely used classical or post-quantum cryptography, enforced uniformly across all tiers including its Cyber Verification Program (accepting possible false positives on adjacent math). Separate viral X rumours claiming OpenAI proved P = BQP (5 Dec) and claiming an imminent Cloudflare internal cryptographic meltdown (8 Dec) were both debunked. Symmetric primitives (AES-256, SHA-256/384/512, HMAC-SHA256) remain safe.",
       blastRadius:
         "All classical asymmetric public-key cryptography (especially 256-bit ECC / P-256 first, plus RSA and Ed25519/X25519) over the coming months and years, with Harvest Now, Decrypt Later (HNDL) confidentiality risk active today on non-PQC transport. Symmetric encryption (AES-256), hashes (SHA-256/384), and HMAC-SHA256 (including HS256 JWTs) are unaffected. Among consumer messengers: Signal (PQXDH/SPQR) and Apple iMessage (PQ3) are already PQ-protected; WhatsApp is not yet PQ.",
       whatChanged:
-        "Updated 6 Dec 2026 (Rev 15) with Anthropic + OpenAI's 5 Dec joint confirmation of AI-discovered classical-crypto mathematical weaknesses and H1 2027 internal PQC pull-forward, Microsoft Edge / WebView2 matching Chrome's 15 March 2027 P-256 CA distrust cutoff (4 Dec), and the 5 Dec debunk of the viral P = BQP rumour. Still no public paper on the underlying math advance and no CIRG Statement #2.",
+        "Updated 9 Dec 2026 (Rev 16) with Anthropic's 8 Dec universal cryptanalysis safeguards (applied even to vetted Cyber Verification Program users), Google Trust Services' 7 Dec cut of ECDSA P-256 cert lifetimes to 60 days + ML-DSA ACME account keys, Windows' 23 Feb 2027 P-256 root removal ahead of the 15 Mar 2027 Chrome/Edge cutoff, and the debunk of the 8 Dec viral Cloudflare meltdown rumour. Still no public paper on the underlying math advance and no CIRG Statement #2.",
       verificationSteps: [
         "Verify your public HTTPS endpoints negotiate TLS 1.3 with hybrid X25519MLKEM768 (default on Cloudflare, Google Cloud Load Balancers, and modern Chrome/Safari/Firefox; check no SSL policy defers PQC).",
-        "Inspect your TLS certificate chains for ECDSA P-256 CA keys ahead of Chrome and Edge's 15 March 2027 cutoff (managed certs from Google Trust Services / Cloudflare / Let's Encrypt will rotate automatically, but custom or pinned chains need checking).",
+        "Inspect your TLS certificate chains for ECDSA P-256 CA keys ahead of Windows' 23 Feb 2027 root removal and Chrome/Edge's 15 March 2027 cutoff (managed RSA chains from Google Trust Services / Cloudflare / Let's Encrypt are unaffected; custom or pinned ECDSA P-256 chains must migrate).",
         "Check outbound backend TLS libraries (OpenSSL >= 3.5, Go >= 1.24, BoringSSL) so server-to-server traffic also negotiates X25519MLKEM768.",
         "Check SSH KEX: OpenSSH >= 10.0 supports mlkem768x25519-sha256, but macOS /etc/ssh/crypto.conf puts classical ecdh-sha2-nistp256 first unless overridden in ~/.ssh/config.",
-        "Check Tailscale version: v1.106.4 (stable, 3 Dec) natively enables hybrid ML-KEM-768 WireGuard handshakes (Noise IKhfs).",
+        "Check Tailscale version: v1.106.4 (stable, 3-4 Dec) natively enables hybrid ML-KEM-768 WireGuard handshakes (Noise IKhfs).",
         "Build a Cryptographic Bill of Materials (CBOM) mapping every RSA and ECC key (TLS, SSH, OIDC/WIF, OAuth JWKS, code signing, DKIM, roots of trust).",
       ],
       recommendedActions: [
         "Turn on hybrid PQ key exchange everywhere first (stops HNDL today): TLS 1.3 X25519MLKEM768, OpenSSH mlkem768x25519-sha256, and Tailscale >= 1.106.4.",
-        "Move custom TLS server/CA keys off ECDSA P-256 well before Chrome and Edge's 15 March 2027 deadline, and avoid mobile certificate pinning ahead of 2027 Merkle Tree Certificates (MTCs).",
+        "Move custom TLS server/CA keys off ECDSA P-256 well before Windows' 23 Feb and Chrome/Edge's 15 March 2027 deadlines, and avoid mobile certificate pinning ahead of 2027 Merkle Tree Certificates (MTCs).",
         "Do NOT migrate symmetric auth (such as HS256 JWTs or HMAC-SHA256 webhooks) onto classical RS256/ES256; symmetric 256-bit MACs are already quantum-resistant.",
         "Design OAuth/JWKS and internal verifiers for crypto-agility so they can adopt ML-DSA/SLH-DSA as cloud providers and IdPs ship them.",
       ],
       sources: [
+        {
+          label: "Anthropic Changelog: Cyber safeguards for cryptanalysis across Opus 5.5, Fable 5.2, Mythos 5.2 (8 Dec 2026)",
+          url: "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+        },
+        {
+          label: "Google Trust Services: Shortening ECDSA P-256 certificate lifetimes to 60 days (7 Dec 2026)",
+          url: "https://developers.google.com/public-key-infrastructure/updates/december2026-ecdsa-certificate-lifetime",
+        },
         {
           label: "Anthropic & OpenAI: Joint Statement on Cryptography (5 Dec 2026)",
           url: "https://www.anthropic.com/news/joint-statement-cryptography",
@@ -878,7 +1021,7 @@ export interface CryptoStandardRow {
 }
 
 export const CRYPTO_STANDARDS_META = {
-  verifiedDate: "2026-12-03",
+  verifiedDate: "2026-12-09",
   footnote:
     "Not shown: symmetric encryption and hashes (AES-256, ChaCha20, SHA-256) remain quantum-safe with 256-bit keys and digests. NIST is also finalizing two backup standards not yet published as of December 2026: FN-DSA (FIPS 206, based on Falcon, compact lattice signatures) and HQC (code-based backup KEM selected March 2025, expected around 2027).",
 };
@@ -908,7 +1051,7 @@ export const CRYPTO_STANDARDS_ROWS: CryptoStandardRow[] = [
     useCase: "TLS certificates",
     subtitle: "Proves website or server identity",
     rsa: { status: "used", note: "Legacy & compat" },
-    ec: { status: "used", note: "ECDSA P-256 / P-384" },
+    ec: { status: "used", note: "ECDSA P-256 (CA cutoff Mar 2027) / P-384" },
     ed25519: { status: "none" },
     mlKem: { status: "none" },
     mlDsa: { status: "early", note: "RFC 9881; WebPKI via MTCs (2027)" },
