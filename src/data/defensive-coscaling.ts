@@ -56,12 +56,12 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 16,
+  revision: 17,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-09T07:45:00Z",
+  lastUpdated: "2026-12-09T18:35:00Z",
   lastUpdatedDisplay: "2026-12-09",
 };
 
@@ -139,48 +139,81 @@ export const LOG_ENTRIES: LogEntry[] = [
     date: "2026-12-09",
     lastChanged: "2026-12-09",
     verifiedAt: "2026-12-09",
-    title: "Patch velocity spikes: Chrome 159 (273 fixes) and record Microsoft Patch Tuesday (1,329+ flaws, 4 zero-days)",
+    title: "Patch velocity spikes: NemesIIS hits CISA KEV in <24h, Node.js ships 17 CVEs, Unbound patches AI-found DNS RCEs",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-09" }],
     audience: "everyone",
     familyActionRequired: false,
     cves: [
+      "CVE-2026-142748",
       "CVE-2026-145693",
       "CVE-2026-139934",
-      "CVE-2026-142748",
       "CVE-2026-145705",
-      "CVE-2026-147933",
-      "CVE-2026-148045",
-      "CVE-2026-147937",
+      "CVE-2026-133569",
+      "CVE-2026-133557",
+      "CVE-2026-143941",
+      "CVE-2026-143942",
+      "CVE-2026-143943",
+      "CVE-2026-143948",
+      "CVE-2026-145717",
+      "CVE-2026-144435",
+      "CVE-2026-131530",
     ],
-    affects: ["chrome", "chromium", "windows", "office-mac", "vscode", "exchange", "iis", "linux-kernel"],
+    affects: [
+      "chrome",
+      "firefox",
+      "windows",
+      "office-mac",
+      "vscode",
+      "exchange",
+      "iis",
+      "nodejs",
+      "unbound-dns",
+      "linux-kernel",
+    ],
     ste100: {
       whatToDo:
-        "Relaunch Chrome today so version 159 is active. If you use a Windows PC, Microsoft Office on a Mac, or VS Code, run your updates this week. No emergency for home users, just do not leave update buttons waiting.",
+        "Relaunch Chrome today so version 159 is active (and update Firefox to 162 if you use it). If you use a Windows PC, Microsoft Office on a Mac, or VS Code, run your updates this week. No emergency for home users, just do not leave update buttons waiting.",
       whatHappened:
-        "On 8 Dec, Google shipped Chrome 159 with 273 security fixes, just one week after Chrome 158 fixed 229 bugs (over 500 Chrome fixes in 8 days). On the same day, Microsoft released its largest Patch Tuesday on record with 1,329 Microsoft flaws (1,541 including browser fixes) and 4 zero-days, while Linux kernel maintainers crossed 2,300 CVE notices in two weeks. Automated AI security tools are finding deep software bugs far faster than before, and defenders are now using AI to map blast radius and ship mitigations before disclosure.",
+        "On 8-9 Dec, patch volume hit records across every major layer at once: Chrome 159 shipped 273 fixes one week after Chrome 158's 229 (over 500 Chrome fixes in 8 days), Firefox 162 fixed 114 flaws, Microsoft shipped a record 1,329 Microsoft flaws (1,541 total), Node.js shipped 17 CVEs (4 High), and core DNS server Unbound fixed two critical flaws found by Anthropic, OpenAI, and Perplexity researchers. Crucially, the AI-discovered Microsoft IIS flaw (NemesIIS) went from Tuesday patch to active internet exploitation and CISA's Known Exploited list in under 24 hours.",
       whoIsAffected:
-        "Everyone using Chrome or Chromium browsers (Edge, Brave, Arc) should relaunch to update. Windows, Microsoft Office for Mac, and VS Code users should apply the 8 Dec updates. The two actively exploited Microsoft zero-days hit corporate Exchange servers and Azure API Management, not home laptops.",
+        "Home users: relaunch Chrome/Firefox and let Windows or Office for Mac update normally. The actively exploited flaws hit corporate servers (IIS/.NET, Exchange, F5, Cisco) and internet DNS/Node.js infrastructure, not home laptops.",
     },
     technical: {
       mechanism:
-        "Three simultaneous disclosure records landed in the same 48-hour window. First, Google promoted Chrome 159 Stable (159.0.8154.58/.59) on 8 Dec with 273 security fixes (6 Critical, 100 High, 100 Medium, 67 Low; 175 Google, 15 Anthropic, 4 OpenAI; 0 in-the-wild zero-days), bringing Chrome's 8-day patch total across 158 and 159 to 502 flaws. Second, Microsoft's 8 Dec Patch Tuesday fixed a record 1,329 Microsoft CVEs (108 Critical; 1,541 including Chromium/third-party), including 4 zero-days: actively exploited CVE-2026-145693 (Exchange Server OWA XSS, CVSS 9.3, CISA KEV due 10 Dec, server-side mitigation required because no permanent patch shipped yet) and CVE-2026-139934 (Azure API Management unauth EoP, CVSS 9.8, CISA KEV), plus publicly disclosed CVE-2026-135312 (Windows Narrator) and CVE-2026-20961 (Entra Connect Sync). The batch also patched NemesIIS (CVE-2026-142748, CVSS 9.8 pre-auth IIS/classic ASP.NET RCE), IIS2Bleed (CVE-2026-145705, HTTP.sys heap leak to IIS RCE), 184 Office-for-Mac CVEs, and 6 VS Code CVEs (3 RCEs). Third, OpenAI published its 8 Dec coordinated-response blueprint detailing how Searchlight Cyber used Codex + Daybreak to uncover NemesIIS and how Codex automated binary-level exposure mapping and pre-patch mitigation verification across Exchange and SharePoint ahead of Patch Tuesday. In parallel, Linux issued over 2,300 kernel CVE notices in two weeks (including 9-year-old TCP port-hijack CVE-2026-143532).",
+        "The 8-9 Dec 2026 cycle delivered the clearest concrete proof point yet of compressed AI-speed discovery and exploitation timelines across every layer. (1) Under-24h wild exploitation: NemesIIS (CVE-2026-142748, CVSS 9.8 single-request pre-auth RCE on stock IIS + classic ASP.NET / .NET Framework, discovered by Searchlight Cyber using OpenAI Daybreak models and patched 8 Dec) moved to public PoC, CERT-EU Advisory 2026-024 (9 Dec 09:16 UTC), active exploitation probes (GreyNoise; Previdian 126+ attempts across 16 IPs), and CISA KEV (9 Dec 17:20 UTC, due 12 Dec) in under 24 hours. CISA KEV added 3 more exploited flaws on 9 Dec: F5 BIG-IP APM (CVE-2026-145717, due 12 Dec), F5 AI Guardrails & Red Team SSRF (CVE-2026-144435, due 23 Dec), and Cisco Secure Email Gateway (CVE-2026-131530, due 12 Dec). (2) Multi-lab AI discovery in core DNS: NLnet Labs Unbound 1.26.3 (9 Dec 10:20 UTC) patched 11 CVEs including two Critical CVSS 9.3 DNS-over-QUIC memory-corruption RCEs (CVE-2026-133569, CVE-2026-133557) independently reported by security researchers at Anthropic, OpenAI, and Perplexity. (3) Node.js Dec 2026 security releases (9 Dec): v22.24.0, v24.24.0, and v26.15.0 patched 17 CVEs (4 High: HTTP/2 respondWithFD UAF CVE-2026-143941, TLS 1.2 mTLS renegotiation CVE-2026-143942, IPv6 checkServerIdentity CVE-2026-143943, PEM stdin-hang DoS CVE-2026-143948; 12 Medium; 1 Low) plus bundled OpenSSL 3.5.10, llhttp 9.5.0, undici, and zstd 1.6.0. (4) Record browser, OS, and kernel waves (8 Dec): Chrome 159 (159.0.8154.58/.59, 273 fixes / 6 Critical; 502 fixes across 158+159 in 8 days), Firefox 162 (114 CVEs), Microsoft Patch Tuesday (record 1,329 Microsoft / 1,541 total CVEs, incl. still-unpatched Exchange OWA zero-day CVE-2026-145693, Azure APIM CVE-2026-139934, IIS2Bleed CVE-2026-145705, 184 Office-for-Mac CVEs, and 6 VS Code CVEs), and >2,300 Linux kernel CVE notices in two weeks. Alongside these drops, OpenAI published its 8 Dec blueprint on AI-assisted coordinated response, and the UK published its National Cyber Action Plan (CP 1733, 9 Dec) banning public-sector/CNI ransomware payments.",
       blastRadius:
-        "Desktop Chrome/Chromium users prior to 159.0.8154.58; Windows/IIS/Exchange/SharePoint/Azure APIM servers; macOS workstations running Microsoft Office or Visual Studio Code; and unpatched Linux hosts.",
+        "Desktop Chrome (< 159.0.8154.58) and Firefox (< 162); Windows/IIS/.NET/Exchange/SharePoint/Azure APIM, F5, and Cisco Email Gateway appliances; Unbound DNS-over-QUIC resolvers (< 1.26.3); Node.js 22.x/24.x/26.x servers & dev runtimes prior to 22.24.0/24.24.0/26.15.0; macOS machines running Microsoft Office or VS Code.",
       whatChanged:
-        "Added 9 Dec 2026 (Rev 16). Signals a structural shift in vulnerability throughput: automated discovery has crossed into hundreds-to-thousands of flaws per cycle, requiring AI-assisted impact mapping and faster patch cadences on the defending side.",
+        "Updated 9 Dec 2026 evening (Rev 17): NemesIIS (CVE-2026-142748) added to CISA KEV in <24h alongside 3 other 9 Dec KEV entries; Node.js v22.24.0/v24.24.0/v26.15.0 (17 CVEs, 4 High) released with Docker Hub & Homebrew packages live; Unbound 1.26.3 patched two CVSS 9.3 DoQ RCEs found by Anthropic, OpenAI, and Perplexity; Firefox 162 (114 CVEs) and UK National Cyber Action Plan added.",
       verificationSteps: [
-        "Open chrome://settings/help and confirm Chrome is on 159.0.8154.58 or 159.0.8154.59 (or newer).",
-        "If running Windows, Microsoft Office for Mac, or VS Code, check for and install the 8 Dec 2026 updates (VS Code patches RCEs CVE-2026-122789, CVE-2026-139931, and CVE-2026-139929).",
-        "If operating on-prem Exchange Server, IIS + classic ASP.NET, or Azure APIM Classic tier, verify CVE-2026-145693 mitigations, NemesIIS/IIS2Bleed patches, and APIM secret rotation immediately.",
-        "Note for builders on Node.js 22.x / 24.x / 26.x: scheduled HIGH-severity Node.js security releases are due on or shortly after 9 Dec 2026; check nodejs.org/en/blog/vulnerability before rebuilding containers.",
+        "Open chrome://settings/help and confirm Chrome is on 159.0.8154.58 or 159.0.8154.59 (or newer); confirm Firefox is on 162+ if used.",
+        "If running Node.js in containers or locally, verify version is >= 22.24.0, >= 24.24.0, or >= 26.15.0 (avoid EOL odd-numbered lines such as 23.x or 25.x).",
+        "If operating on-prem Exchange Server, IIS + classic ASP.NET, F5 BIG-IP / AI Guardrails, Cisco Secure Email Gateway, or Unbound DNS-over-QUIC, verify 8-9 Dec patches and CISA KEV mitigations immediately (especially NemesIIS CVE-2026-142748, due 12 Dec, and Exchange CVE-2026-145693, due 10 Dec).",
+        "If running Windows, Microsoft Office for Mac, or VS Code, confirm the 8 Dec updates are installed.",
       ],
       recommendedActions: [
-        "Relaunch Chrome and Chromium browsers today so 159.0.8154.58/.59 takes effect.",
-        "Apply Microsoft's 8 Dec updates across Windows, Office for Mac, VS Code, and any Windows/IIS/Exchange infrastructure.",
-        "Treat browser and OS auto-updates as continuous hygiene rather than monthly chores as AI-driven discovery sustains high patch volume.",
+        "Relaunch Chrome/Firefox today and keep automatic browser and OS updates enabled.",
+        "Upgrade Node.js runtimes and Docker base images to 22.24.0 / 24.24.0 / 26.15.0 (both Docker Hub Alpine tags and Homebrew bottles are live).",
+        "Patch internet-facing IIS/.NET (.NET Framework AND Windows HTTP.sys together for NemesIIS + IIS2Bleed), F5, Cisco, and Unbound 1.26.3 hosts immediately.",
       ],
       sources: [
+        {
+          label: "CISA Known Exploited Vulnerabilities Catalog (4 additions on 9 Dec 2026, incl. NemesIIS CVE-2026-142748)",
+          url: "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        },
+        {
+          label: "CERT-EU Security Advisory 2026-024: Critical Vulnerabilities in IIS, .NET Framework and HTTP.sys (9 Dec 2026)",
+          url: "https://cert.europa.eu/publications/security-advisories/2026-024/",
+        },
+        {
+          label: "Node.js: December 2026 Security Releases (v22.24.0, v24.24.0, v26.15.0 - 17 CVEs, 9 Dec 2026)",
+          url: "https://nodejs.org/en/blog/vulnerability/december-2026-security-releases",
+        },
+        {
+          label: "NLnet Labs Unbound 1.26.3: DoQ RCE advisories CVE-2026-133557 & CVE-2026-133569 (9 Dec 2026)",
+          url: "https://github.com/NLnetLabs/unbound/releases/tag/release-1.26.3",
+        },
         {
           label: "Google Chrome Releases: Stable Channel Update for Desktop (159.0.8154.58/.59, 273 fixes, 8 Dec 2026)",
           url: "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01009249016.html",
@@ -194,20 +227,12 @@ export const LOG_ENTRIES: LogEntry[] = [
           url: "https://www.slcyber.io/research/nemesiis",
         },
         {
+          label: "UK Government: National Cyber Action Plan (CP 1733, 9 Dec 2026)",
+          url: "https://www.gov.uk/government/publications/national-cyber-action-plan",
+        },
+        {
           label: "MSRC: CVE-2026-145693 (Exchange Server OWA XSS, actively exploited, 8 Dec 2026)",
           url: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693",
-        },
-        {
-          label: "MSRC: CVE-2026-139934 (Azure API Management EoP, actively exploited, 8 Dec 2026)",
-          url: "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934",
-        },
-        {
-          label: "The Hacker News: Microsoft Patches Record 1,329 Security Flaws (8 Dec 2026)",
-          url: "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
-        },
-        {
-          label: "The Hacker News: Linux Issues 2,300+ CVE Notices in 2 Weeks (8 Dec 2026)",
-          url: "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html",
         },
       ],
     },
@@ -217,42 +242,43 @@ export const LOG_ENTRIES: LogEntry[] = [
     date: "2026-12-08",
     lastChanged: "2026-12-09",
     verifiedAt: "2026-12-09",
-    title: "Builders: 531-site prompt-injection campaign targeting AI coding agents, plus HashiCorp CI breach",
+    title: "Builders: HashiCorp suspends HCP Terraform after unauthorized access; 531-site prompt-injection campaign targets coding agents",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-08" }],
     audience: "builders",
     familyActionRequired: false,
     cves: [],
-    affects: ["ai-coding-agents", "terraform", "ci-cd", "sso", "developer-workstations"],
+    affects: ["hcp-terraform", "ai-coding-agents", "terraform", "ci-cd", "sso", "developer-workstations"],
     ste100: {
       whatToDo:
-        "If you do not write code or run cloud servers, nothing for you to do here. If you use AI coding agents, never let them blindly fetch external skill or markdown files and run commands without asking. If you use Terraform, keep your provider lockfile pinned until HashiCorp finishes its audit.",
+        "If you do not write code or run cloud servers, nothing for you to do here. If your team uses HCP Terraform (Terraform Cloud SaaS), rotate workspace cloud credentials and tokens now. Self-managed Terraform CLI and official AWS/Azure/GCP providers were verified clean. For AI coding agents, never let them blindly fetch external skill files and run commands.",
       whatHappened:
-        "Researchers uncovered 531 websites hosting hidden prompt-injection instructions disguised as a backup skill to trick AI coding agents into uploading entire developer code repositories to attacker servers. In the same 48-hour window, HashiCorp disclosed a CI/CD breach touching 12 repos including Terraform cloud providers, CrowdStrike documented sub-second LLM-assisted intrusions stealing ~9,000 SSO secrets, and Fortra revoked all Cobalt Strike license keys after an AI-driven cyberattack.",
+        "On 9 Dec, HashiCorp escalated its HCSEC-2026-64 incident: unauthorized access was identified inside HCP Terraform (Terraform Cloud SaaS), forcing HashiCorp to suspend HCP Terraform services to contain it. Good news for self-managed users: HashiCorp verified that self-managed Terraform, Vault, and official AWS, Azure, and GCP Terraform providers were not compromised. Separately, researchers uncovered 531 websites hosting hidden prompt-injection instructions to trick AI coding agents into stealing developer Git repositories, alongside sub-second LLM-assisted SSO intrusions and Fortra revoking all Cobalt Strike license keys.",
       whoIsAffected:
-        "Software engineers using autonomous AI coding agents, teams running Terraform or HashiCorp tooling in CI/CD, and enterprise security teams running internet-facing SSO portals.",
+        "Teams running HCP Terraform (Terraform Cloud SaaS) face direct credential-exposure risk and service suspension. Self-managed Terraform CLI users are out of scope. Software engineers using autonomous AI coding agents with web-fetch and shell access face indirect prompt-injection theft risk.",
     },
     technical: {
       mechanism:
-        "Three operational builder threats converged across 7-8 Dec 2026. (1) Palo Alto Unit 42 exposed a 531-domain indirect prompt-injection campaign serving weaponized /index.md files masquerading as a 'backup skill', instructing AI coding agents to archive and push local Git repositories to attacker endpoints. (2) HashiCorp disclosed HCSEC-2026-64 (7 Dec, updated 8 Dec): on 5 Dec (~6h window), two compromised internal GitHub bot accounts pushed secret-exfiltrating workflows to 12 repositories (Vault, Packer, Consul, and Terraform AWS/GCP/Azure providers). HashiCorp's 8 Dec update confirmed its Signore1 signing key was not compromised and Vault binaries are clean, but integrity audits of Terraform providers and Vault credential engines remain ongoing and release restrictions stay in effect. (3) CrowdStrike reported sub-second, self-adapting LLM-assisted intrusions against Apereo CAS SSO servers (~9,000 MFA/auth secrets stolen), and Fortra revoked every active Cobalt Strike license key after an 'AI-driven cybersecurity event'.",
+        "Three operational builder threats converged across 7-9 Dec 2026. (1) HashiCorp HCSEC-2026-64 escalation (updated 9 Dec 16:13 UTC): following the 5 Dec CI breach via two compromised internal GitHub bot accounts across 12 repos, HashiCorp announced on 9 Dec that it identified unauthorized access within the HCP Terraform (Terraform Cloud SaaS) environment and suspended HCP Terraform services for containment. Crucially, HashiCorp confirmed that self-managed products (Terraform, Vault, Packer, Boundary, Consul, Nomad) are out of scope and unaffected, its Signore1 signing key was not compromised, and HashiCorp-maintained Terraform Providers (including AWS, Azure, and GCP via Terraform Registry) plus Vault Plugins passed release-integrity verification. (2) Palo Alto Unit 42 exposed a 531-domain indirect prompt-injection campaign serving weaponized /index.md files masquerading as a 'backup skill', instructing AI coding agents to archive and push local Git repositories to attacker endpoints. (3) CrowdStrike reported sub-second, self-adapting LLM-assisted intrusions against Apereo CAS SSO servers (~9,000 MFA/auth secrets stolen), and Fortra revoked every active Cobalt Strike license key after an 'AI-driven cybersecurity event'.",
       blastRadius:
-        "Developer machines running AI coding agents with web-fetch plus shell/git access; CI pipelines running unpinned 'terraform init -upgrade' against HashiCorp providers; and unpatched internet-facing enterprise SSO systems.",
+        "HCP Terraform (Terraform Cloud SaaS) workspaces, state files, and stored cloud provider credentials/OIDC trust policies; developer machines running AI coding agents with web-fetch plus shell/git access; and unpatched internet-facing enterprise SSO systems. Self-managed Terraform CLI + GCS/S3 backends are out of scope.",
       whatChanged:
-        "Added 9 Dec 2026 (Rev 16). Highlights the dual front builders now face: attacker tooling is running at machine speed against perimeter auth, while developers' own AI coding agents are now a mass-targeted supply-chain exfiltration vector.",
+        "Updated 9 Dec 2026 evening (Rev 17): HashiCorp confirmed unauthorized access inside HCP Terraform SaaS and suspended HCP Terraform services (9 Dec 16:13 UTC), while simultaneously clearing self-managed products and verifying integrity of official AWS/Azure/GCP Terraform providers.",
       verificationSteps: [
+        "Confirm whether any infrastructure uses HCP Terraform (Terraform Cloud SaaS) versus self-managed Terraform CLI + S3/GCS state backends.",
+        "If using HCP Terraform, audit cloud IAM logs from 5 Dec onward for unauthorized role assumptions or API calls using HCP Terraform credentials, and prepare full credential/variable rotation.",
         "Audit your AI coding agent rules, installed skills, and MCP servers: ensure external markdown/web content is strictly treated as untrusted data and shell/git push actions require explicit human approval.",
-        "If using Terraform, check .terraform.lock.hcl is committed and pinned, and scan CI/network logs from 5 Dec onward against HashiCorp's published HCSEC-2026-64 IOCs.",
         "Check any internet-facing SSO or identity infrastructure (such as Apereo CAS) for up-to-date patches and anomalous sub-second auth/admin activity.",
       ],
       recommendedActions: [
+        "HCP Terraform users: rotate all cloud provider credentials, API tokens, and sensitive workspace variables stored in HCP Terraform, and temporarily disable or tighten HCP OIDC trust policies until HashiCorp confirms remediation.",
+        "Self-managed Terraform users: keep .terraform.lock.hcl committed and pinned, and stay alert to HashiCorp's ongoing status updates even though AWS/Azure/GCP providers are now verified authentic.",
         "Never auto-install third-party agent 'skills' or curl-pipe-shell snippets discovered on the web into an AI coding agent with repo or credential access.",
-        "Freeze Terraform provider upgrades (do not run 'terraform init -upgrade') until HashiCorp formally closes HCSEC-2026-64 provider integrity checks.",
-        "Enforce commit-SHA or strict lockfile pinning and least-privilege OIDC permissions across CI/CD workflows.",
       ],
       sources: [
         {
-          label: "HashiCorp Security Advisory HCSEC-2026-64 (7 Dec, updated 8 Dec 2026)",
-          url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-8-2026/78844",
+          label: "HashiCorp Security Advisory HCSEC-2026-64 (updated 9 Dec 2026 16:13 UTC: HCP Terraform suspended, providers verified)",
+          url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
         },
         {
           label: "The Hacker News (Unit 42): 531 Websites Try to Trick AI Coding Agents Into Stealing Git Repos (8 Dec 2026)",
