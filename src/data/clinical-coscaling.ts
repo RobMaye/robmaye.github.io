@@ -46,13 +46,13 @@ export const DATA_FILE_PATH = "src/data/clinical-coscaling.ts";
 
 export const CLINICAL_LOG_META = {
   schema: "clinical-coscaling.v1",
-  revision: 2,
+  revision: 3,
   title: "Clinical Coscaling in the Age of the Singularity",
   shortTitle: "Clinical Coscaling",
   description:
     "Can human clinical evidence keep pace with AI biology? Plain English for patients and families, primary papers and benchmarks for builders.",
-  lastUpdated: "2026-12-04T13:45:00Z",
-  lastUpdatedDisplay: "2026-12-04",
+  lastUpdated: "2026-12-09T21:30:00Z",
+  lastUpdatedDisplay: "2026-12-09",
 };
 
 export const EVERGREEN_EVIDENCE_BASELINE: string[] = [
@@ -97,6 +97,127 @@ export const CLINICAL_REPUTABLE_TRACKERS: SourceLink[] = [
 ];
 
 export const CLINICAL_LOG_ENTRIES: ClinicalLogEntry[] = [
+  {
+    id: "2026-12-09-radar-32b-rare-disease-diagnosis-rct",
+    date: "2026-12-09",
+    lastChanged: "2026-12-09",
+    verifiedAt: "2026-12-09",
+    title:
+      "Open-weight 32B reasoning LLM (RaDaR) lifts physician rare-disease accuracy by +21.4 pp in 28-hospital RCT, but spikes overconfidence when wrong",
+    state: "CLINICAL",
+    stateHistory: [{ state: "CLINICAL", at: "2026-12-09" }],
+    audience: "everyone",
+    tags: ["clinical-ai", "rare-disease", "rct", "open-weights", "calibration", "nature-medicine"],
+    identifiers: ["DOI:10.1038/s41591-026-04765-0", "RaDaR-32B", "Nature Medicine"],
+    ste100: {
+      bottomLine:
+        "Real randomized hospital proof that a compact, open-weight reasoning AI can meaningfully help doctors diagnose rare diseases faster, paired with a sharp warning: when the AI is wrong, doctors become much more confident in the wrong answer.",
+      whatHappened:
+        "A Nature Medicine randomized trial (Chen et al., Tsinghua and Peking Union Medical College Hospital) tested RaDaR, a 32-billion-parameter open-weight reasoning model, with 76 physicians across 28 hospitals. AI assistance raised diagnostic accuracy from 28.0% to 49.4% (+21.4 percentage points, P < 0.0001) without adding consultation time, but incorrect diagnoses came with far higher physician overconfidence (65.9% vs 27.1%).",
+      whoThisHelpsToday:
+        "Hospital clinicians, clinical AI safety teams, and patients navigating long rare-disease diagnostic odysseys. Practical takeaway: open reasoning models can widen diagnostic recall today, but clinical interfaces must surface uncertainty and force independent verification rather than persuasive single answers.",
+    },
+    technical: {
+      mechanism:
+        "RaDaR (Rare Disease Navigator) is an open-source 32B reasoning LLM trained on 49,170 publicly available free-text clinical cases and 104,666 synthetic cases via reasoning distillation. Evaluated in a randomized physician-assistance trial (76 physicians, 28 hospitals; Nature Medicine, 9 Dec 2026, DOI 10.1038/s41591-026-04765-0), RaDaR improved rare-disease diagnostic accuracy by +21.4 percentage points (49.4% vs 28.0%, P < 0.0001) with no extra reading time, while error-case physician overconfidence jumped from 27.1% to 65.9%.",
+      translationalGap:
+        "A +21.4 pp gain on a controlled clinical-vignette RCT is substantial, yet 50.6% of cases were still missed and persuasive chain-of-thought text triggered severe automation bias on errors (65.9% overconfidence). Real-world hospital deployment requires prospective live-workflow trials, local regulatory clearance, and calibration guardrails.",
+      whatChanged:
+        "Logged on 9 Dec 2026 from the published Nature Medicine randomized physician-assistance trial.",
+      verificationChecks: [
+        "Audit both diagnostic accuracy and physician error-overconfidence (automation bias) before deploying reasoning LLMs in clinical triage.",
+        "Require external validation against local EHR populations and genetic confirmation workflows rather than relying on vignette benchmarks alone.",
+      ],
+      sources: [
+        {
+          label: "Nature Medicine (9 Dec 2026): RaDaR Rare-Disease Reasoning LLM RCT",
+          url: "https://www.nature.com/articles/s41591-026-04765-0",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-07-denali-dnl126-tfr-bbb-pivotal-topline",
+    date: "2026-12-07",
+    lastChanged: "2026-12-09",
+    verifiedAt: "2026-12-09",
+    title:
+      "Denali Therapeutics IV blood-brain barrier shuttle (zafinofusp alfa / DNL126) cuts CSF heparan sulfate >90% in pivotal Sanfilippo A study",
+    state: "CLINICAL",
+    stateHistory: [{ state: "CLINICAL", at: "2026-12-09" }],
+    audience: "everyone",
+    tags: ["bbb-delivery", "tfr1", "cns", "rare-disease", "enzyme-replacement", "clinical-trial"],
+    identifiers: ["NCT06181136", "DNL126", "zafinofusp-alfa", "MPS-IIIA"],
+    ste100: {
+      bottomLine:
+        "Second pivotal human validation that intravenous TfR blood-brain barrier shuttles can carry large biologic medicines cleanly into the human brain without spinal injections or high-dose viral capsids.",
+      whatHappened:
+        "Denali Therapeutics reported positive pivotal Phase 1/2 topline results for zafinofusp alfa (DNL126) in pediatric Sanfilippo syndrome type A (MPS IIIA). Weekly IV dosing reduced toxic brain-fluid heparan sulfate by more than 90% on average at Week 49 (reaching normal levels) and cut serum neurofilament light chain (NfL), a marker of nerve-cell damage, at Week 73.",
+      whoThisHelpsToday:
+        "Families affected by Sanfilippo syndrome type A (accelerated-approval FDA filing planned for 2027) and the broader CNS therapeutics field. Coming five days after the NEJM CAP-002 viral BBB-AAV safety report, this strengthens the case for non-viral TfR shuttles across brain enzymes, antibodies, and RNA drugs.",
+    },
+    technical: {
+      mechanism:
+        "Zafinofusp alfa (DNL126) fuses the missing lysosomal enzyme SGSH to Denali's engineered Fc transferrin-receptor (TfR) TransportVehicle for receptor-mediated transcytosis across the human blood-brain barrier. In the pivotal open-label Phase 1/2 study (NCT06181136), IV dosing met its primary endpoint with >90% mean reduction from baseline in CSF heparan sulfate (with normalization) at Week 49, robust serum NfL reduction at Week 73, and substantial peripheral reductions in urine HS and liver volume; infusion-related reactions were the most common adverse events.",
+      translationalGap:
+        "Topline data are press-release biomarkers (CSF HS and serum NfL) from an open-label Phase 1/2 trial rather than peer-reviewed long-term cognitive/neurodevelopmental outcomes. Full clinical results are slated for WORLDSymposium 2027, and FDA accelerated-approval BLA submission is planned for 2027.",
+      whatChanged:
+        "Logged on 9 Dec 2026 from Denali Therapeutics' 7 Dec 2026 pivotal topline release and NCT06181136.",
+      verificationChecks: [
+        "Watch WORLDSymposium 2027 for full peer-reviewed cognitive/adaptive behavior trajectories alongside CSF HS and NfL curves.",
+        "Monitor FDA accelerated-approval review of biomarker-driven CNS surrogate endpoints in 2027.",
+      ],
+      sources: [
+        {
+          label: "Denali Therapeutics Topline Release: Pivotal Phase 1/2 DNL126 (7 Dec 2026)",
+          url: "https://investors.denalitherapeutics.com/news-releases/news-release-details/denali-therapeutics-announces-positive-topline-results-pivotal",
+        },
+        {
+          label: "ClinicalTrials.gov: DNL126 in Pediatric MPS IIIA (NCT06181136)",
+          url: "https://clinicaltrials.gov/study/NCT06181136",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-07-baker-lab-rfdpoly-de-novo-rna-diffusion",
+    date: "2026-12-07",
+    lastChanged: "2026-12-09",
+    verifiedAt: "2026-12-09",
+    title:
+      "Baker Lab extends generative diffusion beyond proteins to de novo RNA and nucleoprotein complexes (RFDpoly)",
+    state: "LAB",
+    stateHistory: [{ state: "LAB", at: "2026-12-09" }],
+    audience: "builders",
+    tags: ["rna-design", "diffusion", "generative-bio", "baker-lab", "structural-biology"],
+    identifiers: ["DOI:10.1038/s41592-026-03340-2", "RFDpoly", "NA-MPNN", "Nature Methods"],
+    ste100: {
+      bottomLine:
+        "Generative AI drug design just moved past proteins into custom-folded RNA and DNA structures validated at atomic accuracy in the lab, though clinical medicines using these folds are still years away.",
+      whatHappened:
+        "David Baker's lab at the University of Washington published RoseTTAFold diffusion-polymer (RFDpoly) and NA-MPNN in Nature Methods. The framework designs brand-new 3D RNA, DNA, and protein-nucleic acid structures from scratch, and the team verified their computer-designed RNA folds experimentally using SHAPE-seq, electron microscopy, and an atomic-resolution crystal structure.",
+      whoThisHelpsToday:
+        "RNA engineers, structural biologists, and therapeutic platform teams designing aptamers, RNA scaffolds, ribozymes, and nucleic-acid binders. No direct patient impact today.",
+    },
+    technical: {
+      mechanism:
+        "Favor et al. (UW Institute for Protein Design; Nature Methods, 7 Dec 2026, DOI 10.1038/s41592-026-03340-2) generalize generative structural diffusion to arbitrary biopolymers (RNA, DNA, and proteins) via RFDpoly paired with nucleic-acid sequence design (NA-MPNN). De novo designed RNA tertiary folds were experimentally validated by chemical probing (SHAPE-seq), electron microscopy, and an atomic-accuracy X-ray crystal structure matching design coordinates.",
+      translationalGap:
+        "Demonstrates structural foldability in vitro rather than in vivo RNA stability, immunogenicity, delivery, or therapeutic efficacy. Turning de novo 3D RNA folds into safe, chemically modified medicines still faces nuclease degradation and tissue-delivery bottlenecks.",
+      whatChanged:
+        "Logged on 9 Dec 2026 from the Nature Methods publication (7 Dec 2026).",
+      verificationChecks: [
+        "Track independent wet-lab replication of RFDpoly + NA-MPNN designs for functional small-molecule or protein-binding RNA aptamers.",
+        "Watch how chemical RNA modifications (2'-OMe, 2'-F, phosphorothioate) affect predicted 3D fold fidelity.",
+      ],
+      sources: [
+        {
+          label: "Nature Methods (7 Dec 2026): De novo design of RNA and nucleoprotein complexes (RFDpoly)",
+          url: "https://www.nature.com/articles/s41592-026-03340-2",
+        },
+      ],
+    },
+  },
   {
     id: "2026-12-03-google-medgemma-2",
     date: "2026-12-03",
