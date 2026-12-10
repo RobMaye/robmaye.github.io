@@ -46,13 +46,13 @@ export const DATA_FILE_PATH = "src/data/clinical-coscaling.ts";
 
 export const CLINICAL_LOG_META = {
   schema: "clinical-coscaling.v1",
-  revision: 3,
+  revision: 4,
   title: "Clinical Coscaling in the Age of the Singularity",
   shortTitle: "Clinical Coscaling",
   description:
     "Can human clinical evidence keep pace with AI biology? Plain English for patients and families, primary papers and benchmarks for builders.",
-  lastUpdated: "2026-12-09T21:30:00Z",
-  lastUpdatedDisplay: "2026-12-09",
+  lastUpdated: "2026-12-10T15:40:00Z",
+  lastUpdatedDisplay: "2026-12-10",
 };
 
 export const EVERGREEN_EVIDENCE_BASELINE: string[] = [
@@ -97,6 +97,53 @@ export const CLINICAL_REPUTABLE_TRACKERS: SourceLink[] = [
 ];
 
 export const CLINICAL_LOG_ENTRIES: ClinicalLogEntry[] = [
+  {
+    id: "2026-12-10-google-deepmind-alphafold-kinome",
+    date: "2026-12-10",
+    lastChanged: "2026-12-10",
+    verifiedAt: "2026-12-10",
+    title:
+      "Google DeepMind & EMBL-EBI release AlphaFold Kinome (150M+ signaling predictions across 6 species, live-cell validated at the Crick)",
+    state: "MODEL",
+    stateHistory: [{ state: "MODEL", at: "2026-12-10" }],
+    audience: "builders",
+    tags: ["alphafold", "cell-signaling", "kinome", "proteomics", "virtual-cell", "deepmind"],
+    identifiers: ["AlphaFold-Kinome", "AFK", "EMBL-EBI", "CC-BY-NC-4.0"],
+    ste100: {
+      bottomLine:
+        "AlphaFold moves from static 3D protein shapes into dynamic cell-signaling wiring, cutting wet-lab kinase shortlists by roughly two-thirds, though tyrosine kinases and open model weights are still missing.",
+      whatHappened:
+        "Google DeepMind and EMBL-EBI released AlphaFold Kinome, an AlphaFold 3-derived model predicting which signaling enzymes (kinases) switch target proteins on and off across more than 150 million precomputed pairs in six species. In human tests across 372 serine/threonine kinases, it ranked the true kinase in the top 12 at the median (vs top 33 for wet-lab peptide screens), and Sir Paul Nurse's lab at the Francis Crick Institute confirmed newly predicted fission-yeast targets in living cells.",
+      whoThisHelpsToday:
+        "Molecular biologists, cancer-signaling labs, and proteomics teams mapping unknown phosphorylation sites (over 95% of known sites currently lack an assigned kinase). No direct patient or clinical impact today.",
+    },
+    technical: {
+      mechanism:
+        "Basu, Zielinski, Assael, Curran et al. (Google DeepMind and The Francis Crick Institute, 10 Dec 2026) adapt AlphaFold 3 to co-fold full-length kinases, full-length substrates, and cofactors as a single 3D unit, capturing distal docking motifs missed by short-peptide PSSMs. Across 372 active human Ser/Thr kinases (>90% of cellular phosphosites), AlphaFold Kinome reaches median rank 12 (vs 33 for peptide screens) and median rank 5 in its Very High trust tier, with explicit abstention flags on noisy low-trust sites. Trained solely on human and mouse data, zero-shot predictions generalized to Schizosaccharomyces pombe, where rapid Ark1 inactivation in Sir Paul Nurse's lab confirmed phosphate loss on newly predicted mitotic targets within minutes. Over 150M predictions across human, mouse, fly, worm, budding yeast, and fission yeast are live in the EMBL-EBI AlphaFold Database (CC BY-NC 4.0).",
+      translationalGap:
+        "Covers serine/threonine kinases only (tyrosine kinases, central to many oncology drug targets, are excluded). The manuscript is a technical report rather than a peer-reviewed publication, full model code/weights are not yet publicly released (precomputed non-commercial database only), and 3D binding compatibility does not prove two proteins co-express or colocalize in the same tissue or cellular compartment.",
+      whatChanged:
+        "Logged on 10 Dec 2026 from Google DeepMind's release post, primary technical paper PDF, and live EMBL-EBI AlphaFold Database integration.",
+      verificationChecks: [
+        "Watch peer review and public release of model weights/code, plus whether a follow-on release covers human tyrosine kinases.",
+        "Track independent wet-lab confirmation rates of Very High vs High trust tier predictions in primary human cell types beyond yeast Ark1.",
+      ],
+      sources: [
+        {
+          label: "Google DeepMind Blog (10 Dec 2026): AlphaFold Kinome - Mapping the internal wiring of the cell",
+          url: "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+        },
+        {
+          label: "Technical Paper PDF (Basu et al., 10 Dec 2026): Structure-based prediction of kinase signalling across evolution",
+          url: "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf",
+        },
+        {
+          label: "EMBL-EBI AlphaFold Protein Structure Database",
+          url: "https://alphafold.ebi.ac.uk/",
+        },
+      ],
+    },
+  },
   {
     id: "2026-12-09-radar-32b-rare-disease-diagnosis-rct",
     date: "2026-12-09",
