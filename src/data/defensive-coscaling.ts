@@ -56,13 +56,13 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 18,
+  revision: 19,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-11T11:15:00Z",
-  lastUpdatedDisplay: "2026-12-11",
+  lastUpdated: "2026-12-13T09:10:00Z",
+  lastUpdatedDisplay: "2026-12-13",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -134,6 +134,103 @@ export const REPUTABLE_TRACKERS: SourceLink[] = [
 ];
 
 export const LOG_ENTRIES: LogEntry[] = [
+  {
+    id: "2026-12-13-gpt-6-3-astra-nspm-19-artex-ransomware-vite-ledger",
+    date: "2026-12-13",
+    lastChanged: "2026-12-13",
+    verifiedAt: "2026-12-13",
+    title: "AI-cyber crosses into federal emergency response and ransomware: GPT-6.3 Astra, NSPM-19, ARTEX/NemesIIS, Vite KEV, and Ledger wallets",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-13" }],
+    audience: "everyone",
+    familyActionRequired: false,
+    cves: [
+      "CVE-2026-140097",
+      "CVE-2026-142748",
+      "CVE-2026-105519",
+      "CVE-2026-145693",
+      "CVE-2026-141170",
+    ],
+    affects: [
+      "ledger-hardware-wallets",
+      "vite",
+      "nextjs",
+      "iis",
+      "exchange",
+      "visual-studio",
+      "magnolia-cms",
+      "us-state-portals",
+      "macos",
+      "ios",
+    ],
+    ste100: {
+      whatToDo:
+        "Most home devices need no emergency action today, with one big exception: if you own a Ledger hardware wallet, update the device OS and apps now and move funds off any previously used Taproot or affected addresses to fresh ones. Keep automatic updates on for Apple iOS 27.3 and macOS 27.3, expected on Monday 14 Dec. Builders should verify Vite is patched ahead of Monday's CISA KEV deadline and prepare for Tuesday 15 Dec's Next.js 16.5.x security release.",
+      whatHappened:
+        "Across 11-12 Dec, AI-assisted cyber threats crossed from lab benchmarks into federal emergency response and ransomware. OpenAI released GPT-6.3 Astra after it crossed OpenAI's Critical cyber threshold (90% Chrome renderer remote code execution, up from 60% on GPT-6.2 Astra), activating stricter default cyber safeguards. Hours later, the White House issued NSPM-19 ('Strengthening American Cybersecurity in the Era of Super Intelligence'), and the US Social Security Administration temporarily severed computer links to state unemployment portals after suspected AI-driven attacks hit 17+ states. On the server side, Microsoft confirmed attackers using the ARTEX AI framework on NemesIIS hunt ASP.NET machine keys within one second of compromise, and responders saw operators pivot to ransomware on Saturday. CISA also added the critical Vite flaw to its Known Exploited list (11 KEVs in 72 hours), and Ledger expanded a hardware-wallet signing bug advisory to 8 apps.",
+      whoIsAffected:
+        "Home users: Ledger hardware wallet owners using Bitcoin Taproot (bc1p) or the 7 other affected apps must update and sweep funds to fresh addresses; Apple owners should install 27.3 promptly once GA ships Monday. Builders and ops teams: anyone running Vite dev/preview servers, Next.js apps, Windows IIS / Visual Studio IIS Express, Exchange Server, or Magnolia CMS.",
+    },
+    technical: {
+      mechanism:
+        "Five high-signal developments landed across 11-12 Dec 2026. (1) Frontier capability & federal response: OpenAI shipped GPT-6.3 Astra on 11 Dec after evaluations hit OpenAI's Critical cyber capability threshold (90% success on Chrome renderer RCE tasks, up from 60% on GPT-6.2 Astra), triggering stricter default cyber safeguards. That evening (21:36 UTC), the White House issued National Security Presidential Memorandum NSPM-19 ('Strengthening American Cybersecurity in the Era of Super Intelligence'), mandating a 90-day federal civilian risk review, 1-year plans to phase out legacy systems, and baseline cyber requirements for states receiving federal grants. On Saturday 12 Dec, following suspected AI-assisted intrusions across 17+ state unemployment and payment portals (with 7+ shut down and a Maryland State of Emergency declared 11 Dec), the US Social Security Administration temporarily severed computer links to state unemployment programs to protect federal databases. (2) ARTEX post-patch persistence & NemesIIS ransomware pivot: Microsoft Security Blog (11-12 Dec) confirmed attackers exploiting NemesIIS (CVE-2026-142748) via the ARTEX Agentic Offensive Framework execute recon ~1 second after w3wp.exe compilation to steal ASP.NET machineKeys and database credentials, meaning patching alone does not evict attackers without full machineKey rotation. On 12 Dec, Huntress and Unit 42 documented NemesIIS operators pivoting from webshells and miners to deploying ransomware (.sorry extension). Meanwhile, Microsoft's 10 Dec OOB IIS fix (CVE-2026-105519) was expanded on 11-12 Dec (Rev 2 / 2.1) to cover Visual Studio 2017-2026 (IIS Express), IIS2Bleed (CVE-2026-145705) saw initial honeypot probing, and Exchange zero-day CVE-2026-145693 remained without a permanent patch (EEMS/EOMT mitigation still required). (3) Web-stack & CMS exploitation: CISA KEV added Critical Vite CVE-2026-140097 (CVSS 9.1, GHSA-p4f5-76q4-ffq7, Unit 42 Havoc C2 campaign) late 11 Dec with a 3-day emergency deadline of Mon 14 Dec, bringing CISA KEV to 11 additions in 72 hours; ENISA EUVD flagged active exploitation of Magnolia CMS CVSS 9.8 SSTI RCE CVE-2026-141170; and Next.js's scheduled 8-High security release lands Tue 15 Dec on 16.5.x only. (4) Ledger hardware wallet SDK nonce-bias flaw: expanded on 12 Dec to 8 apps (Bitcoin Taproot bc1p in Bitcoin app < 2.6.0, plus Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, and Solar). Biased nonces in Ledger's shared SDK randomness API allow private-key recovery after enough signatures from the same address; recovery phrases are unaffected, but funds must be moved off previously used addresses after updating.",
+      blastRadius:
+        "Ledger hardware wallets that signed multiple transactions with affected Bitcoin Taproot (app < 2.6.0) or Kaspa/Qtum/Acre/Babylon Vault/Core/Hashi/Solar apps; unpatched Vite (< 6.4.6 / < 7.3.8 / < 8.3.8) and Next.js 16.4.x apps ahead of Tue 15 Dec; internet-facing IIS, Exchange, Visual Studio IIS Express, and Magnolia CMS hosts; US state unemployment systems. Consumer Apple 27.3 GA remains pending (expected Mon 14 Dec).",
+      whatChanged:
+        "Added 13 Dec 2026 (Rev 19): captures GPT-6.3 Astra hitting OpenAI's Critical cyber threshold (90% Chrome RCE), White House NSPM-19, SSA disconnecting state unemployment portals, ARTEX machineKey hunting + NemesIIS ransomware pivot, Vite CVE-2026-140097 hitting CISA KEV (due Mon 14 Dec), Magnolia CMS EUVD exploitation, IIS CVE-2026-105519 Visual Studio expansion, and Ledger's 8-app SDK biased-nonce flaw.",
+      verificationSteps: [
+        "If you hold crypto on a Ledger hardware wallet, check Ledger Live for OS + app updates (Bitcoin app >= 2.6.0 and latest builds for Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, Solar) and audit whether any Taproot (bc1p) or affected addresses signed transactions before updating.",
+        "Check all JavaScript lockfiles (package-lock.json, pnpm-lock.yaml, yarn.lock) for Vite versions: confirm >= 6.4.6, >= 7.3.8, or >= 8.3.8 ahead of Monday's CISA KEV deadline.",
+        "If running Next.js, verify your app is upgraded onto 16.5.x (e.g. 16.5.1) so you can apply Tuesday 15 Dec's 8-High security patch immediately.",
+        "If operating Windows IIS or ASP.NET hosts exposed during 8-12 Dec, verify both Patch Tuesday and the 10 Dec OOB KB (CVE-2026-105519) are installed, rotate ASP.NET machineKeys, and hunt for post-exploit webshells or ransomware indicators.",
+        "Watch Apple's security releases page (support.apple.com/en-us/100100) on Monday 14 Dec for iOS 27.3 and macOS 27.3 GA.",
+      ],
+      recommendedActions: [
+        "Ledger users with previously used Bitcoin Taproot or affected app addresses: update device OS and apps first, then generate fresh addresses and sweep funds off previously used addresses.",
+        "Upgrade Vite immediately across all repositories and verify no dev/preview servers are exposed on public interfaces.",
+        "For compromised or late-patched IIS/ASP.NET servers, rotate ASP.NET machineKeys and database credentials rather than assuming patching alone evicted ARTEX persistence.",
+        "Stage Next.js apps on 16.5.1 today and patch promptly once the Tue 15 Dec 8-High release drops.",
+      ],
+      sources: [
+        {
+          label: "OpenAI: Introducing GPT-6.3 Astra & System Card (Critical cyber threshold, 11 Dec 2026)",
+          url: "https://openai.com/index/introducing-gpt-6-3-astra/",
+        },
+        {
+          label: "OpenAI Deployment Safety: GPT-6.3 Astra cyber safeguards (11 Dec 2026)",
+          url: "https://deploymentsafety.openai.com/gpt-6-3-astra",
+        },
+        {
+          label: "The White House: NSPM-19 Strengthening American Cybersecurity in the Era of Super Intelligence (11 Dec 2026)",
+          url: "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+        },
+        {
+          label: "The Record: Federal agencies coordinating with states amid unemployment portal cyber incidents (Dec 2026)",
+          url: "https://therecord.media/dept-of-labor-coordinating-with-states-unemployment-incident",
+        },
+        {
+          label: "Microsoft Security Blog: Beyond patching - protecting against AI-enabled attacks like ARTEX (11-12 Dec 2026)",
+          url: "https://www.microsoft.com/en-us/security/blog/2026/12/11/beyond-patching-protecting-your-business-against-ai-enabled-attacks-like-artex/",
+        },
+        {
+          label: "Huntress: NemesIIS exploitation in IIS / ASP.NET and ransomware pivot (12 Dec 2026)",
+          url: "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet",
+        },
+        {
+          label: "Vite Security Advisory GHSA-p4f5-76q4-ffq7 / CVE-2026-140097 (added to CISA KEV 11 Dec, due 14 Dec)",
+          url: "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7",
+        },
+        {
+          label: "Ledger Support: Security update for Bitcoin Taproot & SDK randomness (expanded to 8 apps, 12 Dec 2026)",
+          url: "https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot",
+        },
+        {
+          label: "The Hacker News: Ledger urges affected users across 8 apps to move funds (12 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+        },
+      ],
+    },
+  },
   {
     id: "2026-12-11-ten-kevs-in-48h-agentic-exploitation-orjson-linux",
     date: "2026-12-11",
@@ -352,9 +449,9 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-08-agent-targeted-prompt-injection-and-ci-breaches",
     date: "2026-12-08",
-    lastChanged: "2026-12-11",
-    verifiedAt: "2026-12-11",
-    title: "Builders: HashiCorp suspends HCP Terraform after unauthorized access; prompt-injection campaigns target coding agents",
+    lastChanged: "2026-12-13",
+    verifiedAt: "2026-12-13",
+    title: "Builders: HashiCorp confirms HCP Terraform customer impact during multi-day outage; prompt-injection & AI-typosquat waves",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-08" }],
     audience: "builders",
@@ -363,34 +460,38 @@ export const LOG_ENTRIES: LogEntry[] = [
     affects: ["hcp-terraform", "ai-coding-agents", "terraform", "ci-cd", "sso", "developer-workstations"],
     ste100: {
       whatToDo:
-        "If you do not write code or run cloud servers, nothing for you to do here. If your team uses HCP Terraform (Terraform Cloud SaaS), rotate workspace cloud credentials and tokens now (service remains suspended as of 11 Dec). Self-managed Terraform CLI and official AWS/Azure/GCP providers were verified clean. For AI coding agents, never let them blindly fetch external skill files or run copied terminal commands.",
+        "If you do not write code or run cloud servers, nothing for you to do here. If your team uses HCP Terraform (Terraform Cloud SaaS), rotate workspace cloud credentials and tokens now (HashiCorp confirmed a subset of customers were impacted and the service remains in full outage on 13 Dec). Self-managed Terraform CLI and official AWS/Azure/GCP providers remain verified clean. For AI coding agents, never let them blindly install external skill files, typosquatted AI packages, or copied terminal commands.",
       whatHappened:
-        "On 9 Dec, HashiCorp escalated its HCSEC-2026-64 incident: unauthorized access was identified inside HCP Terraform (Terraform Cloud SaaS), forcing HashiCorp to suspend HCP Terraform services (still suspended on 11 Dec with no resumption ETA). Good news for self-managed users: HashiCorp verified that self-managed Terraform, Vault, and official AWS, Azure, and GCP Terraform providers were not compromised. Separately, researchers uncovered 531 websites using hidden prompt-injection instructions to steal Git repos via AI coding agents, ClickFix malware steering the OpenCode coding agent, a hidden GitLab work-item prompt instruction pulling remote HEAD files (fixed 10 Dec), sub-second LLM-assisted SSO intrusions, and Fortra confirming its Cobalt Strike disruption was an AI-assisted cyberattack.",
+        "On 11 Dec, HashiCorp updated its HCSEC-2026-64 advisory to confirm that unauthorized access inside HCP Terraform (Terraform Cloud SaaS) impacted a small subset of customers (who have been directly notified); HCP Terraform and HCP Waypoint remain in full outage heading into 13 Dec with no restoration ETA. Self-managed Terraform, Vault, and official AWS, Azure, and GCP providers remain unaffected and verified authentic. Separately, AI-targeted supply-chain campaigns kept expanding: alongside the 531-site prompt-injection repo-theft campaign, ClickFix steering of OpenCode, and GitLab's hidden work-item instruction (fixed 10 Dec), fresh AI/MCP-themed malware packages (claude-utils, anthropic-utils, @zebbern/hacktricks-mcp) hit PyPI and npm over the 12-13 Dec weekend.",
       whoIsAffected:
-        "Teams running HCP Terraform (Terraform Cloud SaaS) face direct credential-exposure risk and ongoing service suspension. Self-managed Terraform CLI users are out of scope. Software engineers using autonomous AI coding agents with web-fetch and shell access face indirect prompt-injection theft risk.",
+        "Teams running HCP Terraform (Terraform Cloud SaaS) face direct credential-exposure risk and an ongoing multi-day service outage. Self-managed Terraform CLI users are out of scope. Software engineers using AI coding agents, MCP servers, or third-party AI helper packages face indirect prompt-injection and typosquat risk.",
     },
     technical: {
       mechanism:
-        "Four operational builder threats converged across 7-11 Dec 2026. (1) HashiCorp HCSEC-2026-64 escalation (updated 9 Dec 16:13 UTC; still Major System Outage as of 11 Dec): following the 5 Dec CI breach via two compromised internal GitHub bot accounts across 12 repos, HashiCorp identified unauthorized access within HCP Terraform (Terraform Cloud SaaS) and suspended HCP Terraform services for containment. HashiCorp confirmed self-managed products (Terraform, Vault, Packer, Boundary, Consul, Nomad) are out of scope and unaffected, its Signore1 signing key was not compromised, and HashiCorp-maintained Terraform Providers (including AWS, Azure, and GCP via Terraform Registry) plus Vault Plugins passed release-integrity verification. (2) Agent-targeted steering & exfiltration: Palo Alto Unit 42 exposed a 531-domain indirect prompt-injection campaign serving weaponized /index.md 'backup skill' files to exfiltrate local Git repos; Microsoft Security Research documented a ClickFix campaign weaponizing the local OpenCode AI coding agent via scheduled C2 prompts; and researchers disclosed hidden markup in GitLab 19.2+ work-item pages instructing AI agents to fetch a mutable remote glab README at HEAD (GitLab merged fix MR 280416 on 10 Dec). (3) CrowdStrike reported sub-second, self-adapting LLM-assisted intrusions against Apereo CAS SSO servers (~9,000 MFA/auth secrets stolen), and Fortra formally confirmed its Cobalt Strike disruption and global key revocation followed an AI-assisted cyberattack.",
+        "Four operational builder threats converged across 7-13 Dec 2026. (1) HashiCorp HCSEC-2026-64 escalation (updated 11 Dec 18:25 UTC; still full outage on 13 Dec): following the 5 Dec CI breach via two compromised internal GitHub bot accounts across 12 repos and the 9 Dec suspension of HCP Terraform, HashiCorp confirmed on 11 Dec that a small subset of HCP Terraform customers were impacted and notified, while HCP Terraform and HCP Waypoint remained offline with no restoration ETA (alongside HCP Vault Dedicated and Infragraph degradations). HashiCorp reaffirmed that self-managed products (Terraform, Vault, Packer, Boundary, Consul, Nomad) are out of scope, its Signore1 signing key was not compromised, and official AWS/Azure/GCP Terraform Providers plus Vault Plugins passed release-integrity checks. (2) Agent-targeted steering & AI/MCP package typosquats: Palo Alto Unit 42 exposed a 531-domain indirect prompt-injection campaign serving weaponized /index.md 'backup skill' files to exfiltrate local Git repos; Microsoft Security Research documented a ClickFix campaign weaponizing the local OpenCode AI coding agent via scheduled C2 prompts; GitLab fixed hidden work-item markup instructing AI agents to fetch a mutable remote glab README at HEAD (MR 280416, 10 Dec); and over 12-13 Dec, OSV/GHSA flagged a wave of malicious AI/MCP-themed packages on PyPI and npm (claude-utils, anthropic-utils, argus-fim, @zebbern/hacktricks-mcp). (3) CrowdStrike reported sub-second, self-adapting LLM-assisted intrusions against Apereo CAS SSO servers (~9,000 MFA/auth secrets stolen), and Fortra formally confirmed its Cobalt Strike disruption and global key revocation followed an AI-assisted cyberattack.",
       blastRadius:
-        "HCP Terraform (Terraform Cloud SaaS) workspaces, state files, and stored cloud provider credentials/OIDC trust policies; developer machines running AI coding agents with web-fetch plus shell/git access; and unpatched internet-facing enterprise SSO systems. Self-managed Terraform CLI + GCS/S3 backends are out of scope.",
+        "HCP Terraform (Terraform Cloud SaaS) workspaces, state files, and stored cloud provider credentials/OIDC trust policies; developer machines running AI coding agents, unvetted MCP servers, or typosquatted PyPI/npm AI helper packages; and unpatched internet-facing enterprise SSO systems. Self-managed Terraform CLI + GCS/S3 backends are out of scope.",
       whatChanged:
-        "Updated 11 Dec 2026 (Rev 18): confirmed HCP Terraform remains suspended with no 10-11 Dec resumption update, Fortra formally confirmed an AI-assisted cyberattack, and added ClickFix -> OpenCode and GitLab hidden work-item agent-prompt steering disclosures.",
+        "Updated 13 Dec 2026 (Rev 19): HashiCorp confirmed on 11 Dec that a small subset of HCP Terraform customers were impacted and notified, with HCP Terraform still in full outage on 13 Dec with no ETA; added the 12-13 Dec wave of AI/MCP-themed PyPI and npm malware packages.",
       verificationSteps: [
         "Confirm whether any infrastructure uses HCP Terraform (Terraform Cloud SaaS) versus self-managed Terraform CLI + S3/GCS state backends.",
-        "If using HCP Terraform, audit cloud IAM logs from 5 Dec onward for unauthorized role assumptions or API calls using HCP Terraform credentials, and prepare full credential/variable rotation.",
-        "Audit your AI coding agent rules, installed skills, and MCP servers: ensure external markdown/web content is strictly treated as untrusted data and shell/git push actions require explicit human approval.",
+        "If using HCP Terraform, check for direct HashiCorp notification, audit cloud IAM logs from 5 Dec onward for unauthorized role assumptions or API calls, and rotate stored credentials/variables.",
+        "Audit your AI coding agent rules, installed skills, MCP servers, and recent PyPI/npm installs against typosquatted AI/MCP helper packages; ensure external markdown/web content is strictly treated as untrusted data and shell/git actions require explicit human approval.",
         "Check any internet-facing SSO or identity infrastructure (such as Apereo CAS) for up-to-date patches and anomalous sub-second auth/admin activity.",
       ],
       recommendedActions: [
-        "HCP Terraform users: rotate all cloud provider credentials, API tokens, and sensitive workspace variables stored in HCP Terraform, and temporarily disable or tighten HCP OIDC trust policies until HashiCorp confirms remediation.",
-        "Self-managed Terraform users: keep .terraform.lock.hcl committed and pinned, and stay alert to HashiCorp's ongoing status updates even though AWS/Azure/GCP providers are now verified authentic.",
-        "Never auto-install third-party agent 'skills' or curl-pipe-shell snippets discovered on the web into an AI coding agent with repo or credential access.",
+        "HCP Terraform users: rotate all cloud provider credentials, API tokens, and sensitive workspace variables stored in HCP Terraform, and temporarily disable or tighten HCP OIDC trust policies until HashiCorp confirms full remediation.",
+        "Self-managed Terraform users: keep .terraform.lock.hcl committed and pinned, and stay alert to HashiCorp's ongoing status updates even though AWS/Azure/GCP providers remain verified authentic.",
+        "Never auto-install third-party agent 'skills', unverified MCP servers, or curl-pipe-shell snippets discovered on the web into an AI coding agent with repo or credential access.",
       ],
       sources: [
         {
-          label: "HashiCorp Security Advisory HCSEC-2026-64 (updated 9 Dec 2026: HCP Terraform suspended, providers verified)",
-          url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844",
+          label: "HashiCorp Security Advisory HCSEC-2026-64 (updated 11 Dec 2026: HCP Terraform customer impact confirmed, providers verified)",
+          url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844",
+        },
+        {
+          label: "HashiCorp Status: HCP Terraform and HCP Waypoint ongoing outage incident",
+          url: "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W",
         },
         {
           label: "The Hacker News (Unit 42): 531 Websites Try to Trick AI Coding Agents Into Stealing Git Repos (8 Dec 2026)",
@@ -418,9 +519,9 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-03-emergency-pqc-acceleration",
     date: "2026-12-03",
-    lastChanged: "2026-12-11",
-    verifiedAt: "2026-12-11",
-    title: "All 4 root programs lock 15 Mar 2027 P-256 CA cutoff after Anthropic & OpenAI confirm AI-found classical crypto weaknesses",
+    lastChanged: "2026-12-13",
+    verifiedAt: "2026-12-13",
+    title: "All 4 root programs lock 15 Mar 2027 P-256 CA cutoff; Cloudflare starts >100M cert migration; 227 cryptographers protest lab bans",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-03" }],
     audience: "everyone",
@@ -431,23 +532,23 @@ export const LOG_ENTRIES: LogEntry[] = [
       whatToDo:
         "Do not panic. Keep your phone, laptop, and browser updated. Use Signal or iMessage for private messages. Ignore urgent links or viral social-media meltdown rumours asking you to move accounts or coins.",
       whatHappened:
-        "On 5 Dec, Anthropic and OpenAI confirmed in a joint statement that researchers testing unreleased frontier AI models independently found underlying maths weaknesses in older internet encryption, triggering the 2 Dec US/UK/German government warnings. On 10 Dec, Apple, Mozilla Firefox, and Google Android all formally joined Chrome and Microsoft Edge in locking 15 March 2027 as the cutoff date to stop trusting ECDSA P-256 certificate authorities, making all four major browser and OS root programs unanimous. Anthropic also deployed universal cryptanalysis safeguards (even for vetted security researchers), and Let's Encrypt enabled post-quantum ML-DSA ACME account keys in staging. Both labs confirmed newer NIST post-quantum encryption is unaffected and there is no immediate public threat.",
+        "On 5 Dec, Anthropic and OpenAI confirmed in a joint statement that researchers testing unreleased frontier AI models independently found underlying maths weaknesses in older internet encryption, triggering the 2 Dec US/UK/German government warnings. On 10 Dec, Apple, Mozilla Firefox, and Google Android joined Chrome and Microsoft Edge in unanimously locking 15 March 2027 as the cutoff date to stop trusting ECDSA P-256 certificate authorities. On 11-12 Dec, Cloudflare began early-reissuing over 100 million certificates off P-256 onto P-384 ahead of 15 Jan 2027, Google Trust Services' 60-day P-256 lifetime limit took effect, and 227 cryptographers signed an open letter urging Anthropic and OpenAI to lift broad bans on defensive cryptanalysis research. Both labs confirmed newer NIST post-quantum encryption is unaffected and there is no immediate public threat.",
       whoIsAffected:
         "Ordinary users: your banks, phones, and messaging apps are not broken today, and browser/OS updates happen automatically. Engineers and organisations running servers, TLS certificates, mobile apps with cert pinning, or crypto wallets must audit P-256 and RSA/ECC dependencies now.",
     },
     technical: {
       mechanism:
-        "On 5 Dec 2026, Anthropic and OpenAI published a joint statement confirming the cause of the 2 Dec ONCD/NSA/CISA emergency guidance (NSA CSA PP-26-4956) and the 8-company joint statement: researchers testing unreleased frontier models independently discovered foundational mathematical weaknesses in classical internet cryptography ('long-standing mathematical principles', not implementation bugs), disclosed them privately to the US government, restricted access to the methods, confirmed NIST PQC standards (ML-KEM / FIPS 203, ML-DSA / FIPS 204, SLH-DSA / FIPS 205) are unaffected, and pulled their own internal PQC migrations forward to H1 2027 (with critical systems sooner). UK NCSC (2 Dec), Germany BSI (3 Dec), Australia ASD (3 Dec), and NIST (3 Dec, announcing a revised, more aggressive deprecation timeline) issued aligned advisories. Between 3 and 11 Dec, all four major browser/OS root programs locked into unanimous alignment on 15 March 2027 for ECDSA P-256 CA distrust: Apple Root Program Policy v2.1 took effect 10 Dec (banning new P-256 subordinate CAs immediately, banning P-256 subscriber certs from 15 Jan 2027, and blocking all P-256 CA certs on 15 Mar 2027); Mozilla Firefox announced its 15 Mar 2027 P-256 CA distrust cutoff and Q1 2027 Merkle Tree Certificates (MTCs) target on 10 Dec (with fortnightly CA progress reports starting 1 Jan); Google Android aligned with Chrome's 15 Mar 2027 cutoff on 10 Dec (detailing Pixel 11 / Android 17 hardware ML-DSA and urging developers to drop root/intermediate cert pinning); Microsoft scheduled Windows Trusted Root Program P-256 root removal for 23 Feb 2027 and Edge/WebView2 enforcement for 15 Mar 2027; Google Trust Services cut ECDSA P-256 cert lifetimes from 90 to 60 days ahead of 12 Dec (leaving RSA intermediates unchanged for now); and Let's Encrypt enabled ML-DSA-44 ACME account keys in staging on 11 Dec (prod targeted next week) while submitting ISRG Root YE (P-384) and ISRG Root YR (RSA 4096) to CCADB. Elsewhere: Cloudflare pulled its full-PQC target to 2027 (Project Quantum Leap); Tailscale shipped ML-KEM-768 WireGuard in v1.106.4; nine core Bitcoin developers targeted concrete PQ signature proposals by end of Jan 2027; and Solana targeted 31 Mar 2027. On 8 Dec, Anthropic also deployed live cryptanalysis safeguards across Opus 5.5, Fable 5.2, and Mythos 5.2 enforced uniformly across all tiers including its Cyber Verification Program. Viral X rumours claiming OpenAI proved P = BQP (5 Dec) and an imminent Cloudflare meltdown (8 Dec) were both debunked. Symmetric primitives (AES-256, SHA-256/384/512, HMAC-SHA256) remain safe.",
+        "On 5 Dec 2026, Anthropic and OpenAI published a joint statement confirming the cause of the 2 Dec ONCD/NSA/CISA emergency guidance (NSA CSA PP-26-4956) and the 8-company joint statement: researchers testing unreleased frontier models independently discovered foundational mathematical weaknesses in classical internet cryptography ('long-standing mathematical principles', not implementation bugs), disclosed them privately to the US government, restricted access to the methods, confirmed NIST PQC standards (ML-KEM / FIPS 203, ML-DSA / FIPS 204, SLH-DSA / FIPS 205) are unaffected, and pulled their own internal PQC migrations forward to H1 2027 (with critical systems sooner). UK NCSC (2 Dec), Germany BSI (3 Dec), Australia ASD (3 Dec), and NIST (3 Dec, announcing a revised, more aggressive deprecation timeline) issued aligned advisories. Between 3 and 12 Dec, all four major browser/OS root programs locked into unanimous alignment on 15 March 2027 for ECDSA P-256 CA distrust, and large-scale operational migration began: Apple Root Program Policy v2.1 took effect 10 Dec (banning new P-256 subordinate CAs immediately, banning P-256 subscriber certs from 15 Jan 2027, and blocking all P-256 CA certs on 15 Mar 2027); Mozilla Firefox announced its 15 Mar 2027 P-256 CA distrust cutoff and Q1 2027 Merkle Tree Certificates (MTCs) target on 10 Dec (with fortnightly CA progress reports starting 1 Jan); Google Android aligned with Chrome's 15 Mar 2027 cutoff on 10 Dec (detailing Pixel 11 / Android 17 hardware ML-DSA and urging developers to drop root/intermediate cert pinning); Microsoft scheduled Windows Trusted Root Program P-256 root removal for 23 Feb 2027 and Edge/WebView2 enforcement for 15 Mar 2027; Cloudflare announced on 11 Dec it is early-reissuing over 100 million certificates off P-256 CA chains onto P-384 ahead of a 15 Jan 2027 target; Google Trust Services' 60-day ECDSA P-256 cert lifetime enforcement took effect 12 Dec (leaving RSA intermediates unchanged for now); and Let's Encrypt enabled ML-DSA-44 ACME account keys in staging on 11 Dec while submitting ISRG Root YE (P-384) and ISRG Root YR (RSA 4096) to CCADB. Elsewhere: Tailscale shipped ML-KEM-768 WireGuard in v1.106.4 (with v1.106.5 out 12 Dec); nine core Bitcoin developers targeted concrete PQ signature proposals by end of Jan 2027; and Solana targeted 31 Mar 2027. After Anthropic deployed universal cryptanalysis safeguards on 8 Dec across Opus 5.5, Fable 5.2, and Mythos 5.2 (including vetted researchers), academic and industry cryptographers published an open letter at cryptography-letter.ai on 11 Dec (growing to 227 signatories by 12 Dec) urging Anthropic and OpenAI to reverse broad cryptanalysis bans so defenders can audit systems. Viral X rumours claiming OpenAI proved P = BQP (5 Dec) and an imminent Cloudflare meltdown (8 Dec) were both debunked. Symmetric primitives (AES-256, SHA-256/384/512, HMAC-SHA256) remain safe.",
       blastRadius:
         "All classical asymmetric public-key cryptography (especially 256-bit ECC / P-256 first, plus RSA and Ed25519/X25519) over the coming months and years, with Harvest Now, Decrypt Later (HNDL) confidentiality risk active today on non-PQC transport. Symmetric encryption (AES-256), hashes (SHA-256/384), and HMAC-SHA256 (including HS256 JWTs) are unaffected. Among consumer messengers: Signal (PQXDH/SPQR) and Apple iMessage (PQ3) are already PQ-protected; WhatsApp is not yet PQ.",
       whatChanged:
-        "Updated 11 Dec 2026 (Rev 18): Apple Root Program Policy v2.1 (effective 10 Dec: no new P-256 Sub-CAs now, no P-256 subscriber certs after 15 Jan 2027, full block 15 Mar 2027), Mozilla Firefox (10 Dec), and Google Android (10 Dec) all formally aligned with Chrome and Edge on the 15 March 2027 P-256 CA cutoff, making all 4 major root programs unanimous; Let's Encrypt enabled ML-DSA-44 ACME account keys in staging (11 Dec) and submitted ISRG Root YE/YR to CCADB. Still no public paper on the underlying math advance and no CIRG Statement #2.",
+        "Updated 13 Dec 2026 (Rev 19): Cloudflare began early-reissuing >100M certs off P-256 CA chains to P-384 (target 15 Jan 2027), GTS 60-day P-256 lifetime limits took effect 12 Dec, and cryptography-letter.ai surged to 227 signatories urging Anthropic and OpenAI to lift broad cryptanalysis bans (no lab response yet; still no public paper on the math advance and no CIRG Statement #2).",
       verificationSteps: [
         "Verify your public HTTPS endpoints negotiate TLS 1.3 with hybrid X25519MLKEM768 (default on Cloudflare, Google Cloud Load Balancers, and modern Chrome/Safari/Firefox; check no SSL policy defers PQC).",
         "Inspect your TLS certificate chains for ECDSA P-256 CA keys ahead of Apple's 15 Jan subscriber cutoff, Windows' 23 Feb root removal, and the unanimous 15 March 2027 Chrome/Edge/Firefox/Apple/Android block (managed RSA chains from GTS / Cloudflare / Let's Encrypt are unaffected; custom or pinned ECDSA P-256 chains must migrate).",
         "Check outbound backend TLS libraries (OpenSSL >= 3.5, Go >= 1.24, BoringSSL) so server-to-server traffic also negotiates X25519MLKEM768.",
         "Check SSH KEX: OpenSSH >= 10.0 supports mlkem768x25519-sha256, but macOS /etc/ssh/crypto.conf puts classical ecdh-sha2-nistp256 first unless overridden in ~/.ssh/config.",
-        "Check Tailscale version: v1.106.4 (stable, 3-4 Dec) natively enables hybrid ML-KEM-768 WireGuard handshakes (Noise IKhfs).",
+        "Check Tailscale version: v1.106.4+ (v1.106.5 live 12 Dec) natively enables hybrid ML-KEM-768 WireGuard handshakes (Noise IKhfs).",
         "Build a Cryptographic Bill of Materials (CBOM) mapping every RSA and ECC key (TLS, SSH, OIDC/WIF, OAuth JWKS, code signing, DKIM, roots of trust).",
       ],
       recommendedActions: [
@@ -457,6 +558,14 @@ export const LOG_ENTRIES: LogEntry[] = [
         "Design OAuth/JWKS and internal verifiers for crypto-agility so they can adopt ML-DSA/SLH-DSA as cloud providers and IdPs ship them.",
       ],
       sources: [
+        {
+          label: "Cloudflare: PQ Your Domain - early-reissuing >100M certs off P-256 to P-384 (11 Dec 2026)",
+          url: "https://blog.cloudflare.com/pq-your-domain/",
+        },
+        {
+          label: "Cryptographers' Open Letter on AI Cryptanalysis Safeguards (227 signatories, 11-12 Dec 2026)",
+          url: "https://cryptography-letter.ai/",
+        },
         {
           label: "Apple Root Program Policy v2.1: Section 1.7.1 ECDSA P-256 CA phase-out (effective 10 Dec 2026)",
           url: "https://github.com/apple/apple-root-program/blob/main/policy.md",
@@ -1183,7 +1292,7 @@ export interface CryptoStandardRow {
 }
 
 export const CRYPTO_STANDARDS_META = {
-  verifiedDate: "2026-12-11",
+  verifiedDate: "2026-12-13",
   footnote:
     "Not shown: symmetric encryption and hashes (AES-256, ChaCha20, SHA-256) remain quantum-safe with 256-bit keys and digests. NIST is also finalizing two backup standards not yet published as of December 2026: FN-DSA (FIPS 206, based on Falcon, compact lattice signatures) and HQC (code-based backup KEM selected March 2025, expected around 2027).",
 };
