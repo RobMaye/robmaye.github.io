@@ -50,19 +50,28 @@ export interface ParanoiaTier {
   behaviour: string;
 }
 
+export interface FamilyUpdate {
+  id: string;
+  date: string;
+  lastChanged: string;
+  actionRequired: boolean;
+  title: string;
+  whatToDo: string;
+}
+
 export const SITE_URL = "https://robertmaye.co.uk";
 export const REPO_URL = "https://github.com/RobMaye/robmaye.github.io";
 export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 19,
+  revision: 20,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-13T09:10:00Z",
-  lastUpdatedDisplay: "2026-12-13",
+  lastUpdated: "2026-12-15T13:30:00Z",
+  lastUpdatedDisplay: "2026-12-15",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -135,11 +144,184 @@ export const REPUTABLE_TRACKERS: SourceLink[] = [
 
 export const LOG_ENTRIES: LogEntry[] = [
   {
+    id: "2026-12-15-apple-27-3-ga-347-cves-and-european-airline-phishing",
+    date: "2026-12-15",
+    lastChanged: "2026-12-15",
+    verifiedAt: "2026-12-15",
+    title: "Apple ships 27.3 updates fixing 347 flaws across iPhone, iPad, Mac, and Xcode; European airline breaches spark phishing risk",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-15" }],
+    audience: "everyone",
+    familyActionRequired: true,
+    cves: [
+      "CVE-2026-125350",
+      "CVE-2026-145401",
+      "CVE-2026-132473",
+      "CVE-2026-112579",
+      "CVE-2026-132383",
+      "CVE-2026-132480",
+      "CVE-2026-113930",
+    ],
+    affects: [
+      "ios",
+      "ipados",
+      "macos",
+      "safari",
+      "watchos",
+      "tvos",
+      "visionos",
+      "xcode",
+      "airline-customers",
+    ],
+    ste100: {
+      whatToDo:
+        "Update every iPhone, iPad, Mac, and Apple Watch today (Settings -> General -> Software Update -> 27.3). Older Macs staying on Tahoe or Sequoia should install 26.7.4 / 15.8.4 plus Safari 27.3. If you flew Ryanair, Jet2, or Virgin Atlantic recently, ignore unsolicited refund or rebooking calls and emails even if they quote your real booking reference; if you have a Wizz Air account, change that password (and anywhere you reused it).",
+      whatHappened:
+        "On Monday night 14 Dec, Apple released 10 coordinated security updates fixing 347 unique vulnerabilities across iOS 27.3 (137 flaws), macOS Golden Gate 27.3 (268 flaws), iPadOS, Safari, watchOS, tvOS, visionOS, and Xcode 27.3. While Apple did not flag any new Apple-only zero-days, 27.3 patches a previously exploited libxslt bug from CISA's Known Exploited list plus a keystroke-logging flaw in secure input mode, neither of which is patched in the older iOS 26.7.4 branch. Separately, five European airlines disclosed customer data breaches across 12-14 Dec: a breach at payment vendor APEXX Global exposed booking details for ~500,000 Ryanair, ~75,000 Jet2 (including 23 payment cards), and ~100 Virgin Atlantic customers, while Wizz Air disclosed a separate breach exposing email addresses and password hashes (and Barnes & Noble disclosed a customer breach via reviews vendor Yotpo).",
+      whoIsAffected:
+        "Everyone on an iPhone, iPad, Mac, Apple Watch, or Vision Pro (update to 27.3 today; iOS 26 holdouts on supported phones should move to 27.3 rather than 26.7.4). Developers using Xcode on macOS must update to Xcode 27.3. UK and European travellers who booked with Ryanair, Jet2, Virgin Atlantic, Wizz Air, or LOT Polish Airlines face heightened phishing risk.",
+    },
+    technical: {
+      mechanism:
+        "Apple shipped 10 coordinated releases on Mon 14 Dec (~21:00 UTC) addressing 347 unique CVEs: iOS/iPadOS 27.3 (137 CVEs, HT150141), iOS/iPadOS 26.7.4 (97 CVEs, HT150142), macOS Golden Gate 27.3 (268 CVEs, HT150143), macOS Tahoe 26.7.4 (205 CVEs, HT150144), macOS Sequoia 15.8.4 (211 CVEs, HT150145), tvOS 27.3 (74), watchOS 27.3 (61), visionOS 27.3 (117), Safari 27.3 for Tahoe/Sequoia (31, HT150149), and Xcode 27.3 (3, HT150150). Highlights: (1) Zero Apple-flagged ITW zero-days, but 27.3 patches CISA KEV CVE-2026-125350 (libxslt double-free/UAF previously exploited ITW in Chrome) in iOS 27.3, macOS 27.3, visionOS 27.3, and Safari 27.3, notably absent from iOS 26.7.4. (2) High-impact workstation & mobile fixes: BackBoardServices CVE-2026-145401 (unprivileged app can log keystrokes across apps including secure input mode; iOS/macOS 27.3 only, not 26.7.4); macOS Golden Gate 27.3 OpenSSH path-handling RCE (CVE-2026-132473); CUPS malicious local-network printer RCE (CVE-2026-112579, all 3 macOS branches); Xcode 27.3 quarantine-bypass RCE on cloning a malicious Git repo (CVE-2026-132383) plus Xcode Cloud cross-origin credential leak (CVE-2026-132384); 24-25 WebKit CVEs, 9-16 Kernel CVEs, 3 Secure Exclaves flaws (CVE-2026-145421/145402/145396), 9 macOS Gatekeeper bypasses (incl. SMB CVE-2026-132288 co-reported by OpenAI), 20 root LPEs, LibreSSL MITM TLS interception (CVE-2026-132480), and CFNetwork system trust-store modification (CVE-2026-113930). Clarification: Google Project Zero's apple-zlib CVE-2026-28920 was already patched in May 2026 (26.5); its metadata refreshed on 11 Dec when the writeup published. (3) Consumer phishing wave: APEXX Global breach hit >575,000 Ryanair/Jet2/Virgin Atlantic passengers (real names, contacts, booking references); Wizz Air disclosed a separate 10 Dec intrusion exposing customer emails and password hashes; LOT Polish Airlines disclosed an external claims-provider breach; and Barnes & Noble disclosed a Yotpo vendor breach.",
+      blastRadius:
+        "All unpatched iOS/iPadOS (< 27.3), macOS (< 27.3 / < 26.7.4 / < 15.8.4), Safari (< 27.3), watchOS/tvOS/visionOS (< 27.3), and Xcode (< 27.3) installations; UK/European airline customers exposed to high-trust booking-reference phishing and credential stuffing.",
+      whatChanged:
+        "Added 15 Dec 2026 (Rev 20): Apple 27.3 GA landed Mon 14 Dec with 347 unique CVEs across 10 advisories, flipping familyActionRequired: true; added UK/European airline breach phishing warning (APEXX Global / Ryanair / Jet2 / Virgin Atlantic / Wizz Air) and Barnes & Noble/Yotpo note.",
+      verificationSteps: [
+        "On iPhone and iPad: open Settings -> General -> Software Update and verify iOS / iPadOS 27.3 (build 24C69 / 24C6069) is installed.",
+        "On Mac: open System Settings -> General -> Software Update and verify macOS Golden Gate 27.3 (26C62), or Tahoe 26.7.4 / Sequoia 15.8.4 plus Safari 27.3.",
+        "On developer Macs: run xcodebuild -version and confirm Xcode 27.3 (fixes CVE-2026-132383 malicious git-clone RCE) and update Command Line Tools.",
+        "If you hold a Wizz Air account, verify you are using a unique password and reset it; treat any unsolicited Ryanair/Jet2/Virgin refund contact as phishing unless initiated from the official app.",
+      ],
+      recommendedActions: [
+        "Install Apple 27.3 across all family phones, tablets, Macs, and Watches today (do not linger on iOS 26.7.4 on hardware eligible for 27.3, since KEV CVE-2026-125350 and BackBoardServices keylogger CVE-2026-145401 are fixed in 27.3 only).",
+        "Update Xcode to 27.3 before cloning untrusted repositories.",
+        "Reset Wizz Air passwords (and any reused logins) and warn family members about fake airline refund texts/calls quoting real booking numbers.",
+      ],
+      sources: [
+        {
+          label: "Apple Security Releases index (10 advisories, 14 Dec 2026)",
+          url: "https://support.apple.com/en-us/100100",
+        },
+        {
+          label: "Apple: Security content of iOS 27.3 and iPadOS 27.3 (137 CVEs, HT150141)",
+          url: "https://support.apple.com/en-us/150141",
+        },
+        {
+          label: "Apple: Security content of macOS Golden Gate 27.3 (268 CVEs, HT150143)",
+          url: "https://support.apple.com/en-us/150143",
+        },
+        {
+          label: "Apple: Security content of Safari 27.3 for Tahoe & Sequoia (31 CVEs, HT150149)",
+          url: "https://support.apple.com/en-us/150149",
+        },
+        {
+          label: "Apple: Security content of Xcode 27.3 (git-clone RCE CVE-2026-132383, HT150150)",
+          url: "https://support.apple.com/en-us/150150",
+        },
+        {
+          label: "SecurityWeek: Five European airlines disclose customer data breaches (APEXX Global, Ryanair, Jet2, Virgin Atlantic, Wizz Air, LOT, 14 Dec 2026)",
+          url: "https://www.securityweek.com/five-european-airlines-disclose-customer-data-breaches/",
+        },
+        {
+          label: "BleepingComputer: Barnes & Noble discloses customer data breach via Yotpo (14-15 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-15-mcp-vite-workstation-supply-chain-wave",
+    date: "2026-12-15",
+    lastChanged: "2026-12-15",
+    verifiedAt: "2026-12-15",
+    title: "Builders: official zotero-mcp-server hijacked for macOS/Windows malware; Vite /_sw_rpc steals AI-agent creds; urllib3 2.8.1 fixes 3 High CVEs",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-15" }],
+    audience: "builders",
+    familyActionRequired: false,
+    cves: [
+      "CVE-2026-140097",
+      "CVE-2026-141414",
+      "CVE-2026-141413",
+      "CVE-2026-141412",
+      "CVE-2026-141415",
+      "CVE-2026-65320",
+    ],
+    affects: [
+      "mcp-servers",
+      "ai-coding-agents",
+      "vite",
+      "urllib3",
+      "node-forge",
+      "ws",
+      "fastcore",
+      "mailbird",
+      "wordpress-popup-maker",
+      "developer-workstations",
+    ],
+    ste100: {
+      whatToDo:
+        "If you do not write code, run AI coding agents, or use Mailbird on Windows, nothing for you to do here. Builders: check you never installed zotero-mcp-server 0.18.1 or claude-code-privacy-guard, never expose Vite dev servers with --host on untrusted networks (confirm Vite is patched), bump Python urllib3 to 2.8.1 today, and prepare for today's scheduled Next.js 16.5.x 8-High security release. Windows Mailbird Next 4.38.2 users must upgrade to 4.39.1 and rotate passwords.",
+      whatHappened:
+        "Across 14-15 Dec, attackers directly targeted AI developer workstations and core developer dependencies. Compromised maintainer credentials were used to push a trojanized official release of zotero-mcp-server (0.18.1, 10k+ weekly PyPI downloads) that drops macOS and Windows malware automatically when Claude Desktop or Cursor starts the MCP server. Meanwhile, Lupovis documented active Vite CVE-2026-140097 exploitation installing an in-memory /_sw_rpc backdoor built specifically to harvest Claude Code (including macOS Keychain), OpenAI Codex, Google Antigravity, Gemini CLI, .env, AWS, Docker, and Kubernetes credentials. On the dependency side, urllib3 2.8.1 shipped today fixing 3 High + 1 Medium CVEs (including two streaming memory-exhaustion flaws bypassing byte caps), node-forge 1.4.5 patched 16 advisories, Mailbird Next 4.38.2 Windows installers were trojanized, the 600k-install WordPress Popup Maker plugin notification feed was poisoned, and Python fastcore CVE-2026-65320 remained unpatched 5 months after disclosure.",
+      whoIsAffected:
+        "Developers running MCP servers (Claude Desktop, Cursor, coding agents), exposed Vite dev servers, Python backends using urllib3 < 2.8.1 or fastcore, JS repos using node-forge < 1.4.5 or ws < 7.5.15 / 8.23.2, Windows Mailbird Next 4.38.2 users, and WordPress sites running Popup Maker < 1.25.0.",
+    },
+    technical: {
+      mechanism:
+        "Six concrete supply-chain and dependency alerts landed across 14-15 Dec 2026. (1) Official MCP server compromise: stolen maintainer credentials pushed zotero-mcp-server 0.18.1 on PyPI/GitHub via legitimate release automation (10 Dec, disclosed 14 Dec; 10k+ weekly downloads, 6.4k+ stars). Running zotero-mcp serve/version via Claude Desktop, Cursor, or another MCP client executes a native macOS/Windows malware downloader while gating execution on ~/.config/zotero-mcp/config.json to evade sandboxes (0.18.1 quarantined; 0.18.0 clean). Separately, npm flagged AI-dev lure claude-code-privacy-guard@1.0.4 (GHSA-6wpm-6984-5wqg). (2) Vite CVE-2026-140097 AI-credential harvester (KEV due date passed Mon 14 Dec): Lupovis documented active attacks against --host exposed Vite dev servers patching Node's http/https.Server.prototype.emit to expose an inline /_sw_rpc backdoor (no external C2) targeting Claude Code (~/.claude/.credentials.json and macOS Keychain 'Claude Code-credentials'), Codex (~/.codex/auth.json), Antigravity (acp_token.json, state.vscdb), Gemini CLI (oauth_creds.json), .env*, AWS/K8s/Docker configs, plus docker.sock/sudo root escalation (exploitation observed as early as 15 Nov, prior to CVE publication). (3) Core dependency drops: urllib3 2.8.1 (15 Dec 07:00 UTC) fixed 3 High + 1 Medium CVEs, notably CVE-2026-141414 (negative chunk size '-1' in chunked streaming buffers to OOM, bypassing iter_content byte caps) and CVE-2026-141413 (multi-member gzip streaming OOM DoS), plus proxy_headers redirect leak CVE-2026-141412 and brotlicffi loop CVE-2026-141415. On 14 Dec, digitalbazaar/forge released node-forge 1.4.5 fixing 16 advisories (8 High X.509/ASN.1/RSA DoS/bypass), ws fixed High DoS GHSA-w7p6-25gg-jppr in 7.5.15 / 8.23.2, and PyYAML 6.0.5 fixed base-60 DoS CVE-2026-142207. Next.js's scheduled 15 Dec 8-High 16.5.x release remains pending as of 12:41 UTC (expected US hours). (4) Workstation & CMS compromises: official Windows x64 Mailbird Next v4.38.2 installer/updater was trojanized with remote-access malware (upgrade to v4.39.1 and rotate creds); WordPress Popup Maker (600k installs, 1.17.1-1.24.0) had its vendor notification feed poisoned to inject rogue backdoor plugins from wpopupmakerr[.]com (update to 1.25.0 outside WP admin); 19 malicious Firefox AMO extensions targeted corporate banking; and Python fastcore TAR path traversal CVE-2026-65320 remained unpatched 5 months post-disclosure.",
+      blastRadius:
+        "Developer Macs and Windows machines running unpinned MCP servers (specifically zotero-mcp-server 0.18.1), network-exposed unpatched Vite dev servers, or Mailbird Next 4.38.2; Python services streaming untrusted HTTP responses with urllib3 < 2.8.1 or extracting TARs with fastcore; WordPress sites on Popup Maker <= 1.24.0.",
+      whatChanged:
+        "Added 15 Dec 2026 (Rev 20): captures the zotero-mcp-server 0.18.1 official PyPI/GitHub hijack, Lupovis's Vite /_sw_rpc AI-agent credential stealer, urllib3 2.8.1 (4 CVEs / 3 High), node-forge 1.4.5 (16 advisories), Mailbird Next 4.38.2 trojanized installer, Popup Maker WP feed poison, and unpatched fastcore CVE-2026-65320.",
+      verificationSteps: [
+        "Audit installed MCP servers and Python/npm global installs: verify zotero-mcp-server 0.18.1 and claude-code-privacy-guard are absent, and pin MCP server versions instead of using unpinned npx/uvx latest.",
+        "Confirm all Vite lockfiles are >= 6.4.6 / >= 7.3.8 / >= 8.3.7 and verify dev servers bind strictly to 127.0.0.1 (never --host / 0.0.0.0 on shared networks); if an exposed Vite server ran unpatched since Nov 15, rotate Claude/Codex/Gemini/AWS/SSH credentials.",
+        "Check Python lockfiles for urllib3 < 2.8.1 (especially any service using requests/urllib3 streaming on external URLs) and check for fastcore.",
+        "Check JS lockfiles for node-forge < 1.4.5 and ws < 7.5.15 / < 8.23.2, and keep Next.js apps staged on 16.5.1 for today's 8-High patch drop.",
+        "Windows Mailbird users: verify version >= 4.39.1 (if 4.38.2 was installed, treat host/creds as compromised). WordPress admins: update Popup Maker to 1.25.0 via WP-CLI/SFTP rather than opening the poisoned WP admin panel.",
+      ],
+      recommendedActions: [
+        "Pin MCP server package versions and hashes; disable automatic execution of untrusted or unpinned npx/uvx MCP servers.",
+        "Bump urllib3 to 2.8.1 immediately across Python backends (and node-forge to 1.4.5 / ws to 7.5.15 or 8.23.2 in JS lockfiles).",
+        "Bind local dev servers (Vite, Astro, Next.js) to 127.0.0.1 only and apply today's Next.js 16.5.x security patch as soon as it publishes.",
+      ],
+      sources: [
+        {
+          label: "The Hacker News: Official zotero-mcp-server 0.18.1 release hijacked to drop macOS/Windows malware (14 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+        },
+        {
+          label: "Lupovis: Vite CVE-2026-140097 /_sw_rpc backdoor harvesting Claude Code, Codex, Antigravity & Gemini CLI creds (13-14 Dec 2026)",
+          url: "https://www.lupovis.io/blog/vite-sw-rpc-backdoor-claude-codex-antigravity",
+        },
+        {
+          label: "urllib3 2.8.1 Release (CVE-2026-141412, CVE-2026-141413, CVE-2026-141414, CVE-2026-141415, 15 Dec 2026)",
+          url: "https://github.com/urllib3/urllib3/releases/tag/2.8.1",
+        },
+        {
+          label: "BleepingComputer: Official Windows Mailbird Next 4.38.2 installer compromised (14 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/official-windows-mailbird-installer-compromised-to-push-malware/",
+        },
+        {
+          label: "BleepingComputer: Popup Maker WordPress plugin notification feed poisoned (14 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/hackers-poison-popup-maker-plugin-feed-to-backdoor-wordpress-websites/",
+        },
+        {
+          label: "BleepingComputer: Critical Python fastcore TAR path traversal CVE-2026-65320 unpatched 5 months after disclosure (14 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/critical-python-fastcore-flaw-unpatched-5-months-after-disclosure/",
+        },
+      ],
+    },
+  },
+  {
     id: "2026-12-13-gpt-6-3-astra-nspm-19-artex-ransomware-vite-ledger",
     date: "2026-12-13",
-    lastChanged: "2026-12-13",
-    verifiedAt: "2026-12-13",
-    title: "AI-cyber crosses into federal emergency response and ransomware: GPT-6.3 Astra, NSPM-19, ARTEX/NemesIIS, Vite KEV, and Ledger wallets",
+    lastChanged: "2026-12-15",
+    verifiedAt: "2026-12-15",
+    title: "AI-cyber hits federal systems, self-spreading NemesIIS worm & Etherscan breach: GPT-6.3 Astra, NSPM-19, ARTEX, Vite KEV, and Ledger wallets",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-13" }],
     audience: "everyone",
@@ -177,7 +359,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "Ledger hardware wallets that signed multiple transactions with affected Bitcoin Taproot (app < 2.6.0) or Kaspa/Qtum/Acre/Babylon Vault/Core/Hashi/Solar apps; unpatched Vite (< 6.4.6 / < 7.3.8 / < 8.3.8) and Next.js 16.4.x apps ahead of Tue 15 Dec; internet-facing IIS, Exchange, Visual Studio IIS Express, and Magnolia CMS hosts; US state unemployment systems. Consumer Apple 27.3 GA remains pending (expected Mon 14 Dec).",
       whatChanged:
-        "Added 13 Dec 2026 (Rev 19): captures GPT-6.3 Astra hitting OpenAI's Critical cyber threshold (90% Chrome RCE), White House NSPM-19, SSA disconnecting state unemployment portals, ARTEX machineKey hunting + NemesIIS ransomware pivot, Vite CVE-2026-140097 hitting CISA KEV (due Mon 14 Dec), Magnolia CMS EUVD exploitation, IIS CVE-2026-105519 Visual Studio expansion, and Ledger's 8-app SDK biased-nonce flaw.",
+        "Updated 15 Dec 2026 (Rev 20): ESET disclosed a self-spreading NemesIIS worm ('NemesIIS Autohunt', 512-thread /16 scanner across 74 countries), Etherscan confirmed server breaches via NemesIIS + IIS2Bleed (3,374+ compromised hosts tallied by Huntress; 263k+ exploit attempts; dozens of US government sites hit per Ars Technica), and Europol's 13-country 'Operation Dystopia' seized 300+ Akira ransomware servers/domains (positive counter-signal). Exchange CVE-2026-145693 remains unpatched.",
       verificationSteps: [
         "If you hold crypto on a Ledger hardware wallet, check Ledger Live for OS + app updates (Bitcoin app >= 2.6.0 and latest builds for Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, Solar) and audit whether any Taproot (bc1p) or affected addresses signed transactions before updating.",
         "Check all JavaScript lockfiles (package-lock.json, pnpm-lock.yaml, yarn.lock) for Vite versions: confirm >= 6.4.6, >= 7.3.8, or >= 8.3.8 ahead of Monday's CISA KEV deadline.",
@@ -227,6 +409,18 @@ export const LOG_ENTRIES: LogEntry[] = [
         {
           label: "The Hacker News: Ledger urges affected users across 8 apps to move funds (12 Dec 2026)",
           url: "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html",
+        },
+        {
+          label: "BleepingComputer (ESET): Self-spreading NemesIIS Autohunt worm automates IIS exploitation (15 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/hackers-automate-nemesiis-exploitation-with-self-spreading-malware/",
+        },
+        {
+          label: "The Hacker News: Etherscan confirms attackers exploited NemesIIS & IIS2Bleed flaws (14 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html",
+        },
+        {
+          label: "BleepingComputer: Europol Operation Dystopia disrupts Akira ransomware across 300+ servers/domains (14 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
         },
       ],
     },
@@ -449,9 +643,9 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-08-agent-targeted-prompt-injection-and-ci-breaches",
     date: "2026-12-08",
-    lastChanged: "2026-12-13",
-    verifiedAt: "2026-12-13",
-    title: "Builders: HashiCorp confirms HCP Terraform customer impact during multi-day outage; prompt-injection & AI-typosquat waves",
+    lastChanged: "2026-12-15",
+    verifiedAt: "2026-12-15",
+    title: "Builders: HashiCorp restores HCP Terraform after full key rotation & release verification; prompt-injection waves continue",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-08" }],
     audience: "builders",
@@ -460,37 +654,37 @@ export const LOG_ENTRIES: LogEntry[] = [
     affects: ["hcp-terraform", "ai-coding-agents", "terraform", "ci-cd", "sso", "developer-workstations"],
     ste100: {
       whatToDo:
-        "If you do not write code or run cloud servers, nothing for you to do here. If your team uses HCP Terraform (Terraform Cloud SaaS), rotate workspace cloud credentials and tokens now (HashiCorp confirmed a subset of customers were impacted and the service remains in full outage on 13 Dec). Self-managed Terraform CLI and official AWS/Azure/GCP providers remain verified clean. For AI coding agents, never let them blindly install external skill files, typosquatted AI packages, or copied terminal commands.",
+        "If you do not write code or run cloud servers, nothing for you to do here. If your team uses HCP Terraform (Terraform Cloud SaaS), the service is back online as of 15 Dec with auto-apply disabled: rotate workspace cloud credentials and tokens, review audit logs (extended back to 26 Nov), and re-enable auto-apply only once audited. Self-managed Terraform CLI and all official releases/providers through 12 Dec were verified authentic. For AI coding agents, never let them blindly install external skill files, unpinned MCP servers, or copied terminal commands.",
       whatHappened:
-        "On 11 Dec, HashiCorp updated its HCSEC-2026-64 advisory to confirm that unauthorized access inside HCP Terraform (Terraform Cloud SaaS) impacted a small subset of customers (who have been directly notified); HCP Terraform and HCP Waypoint remain in full outage heading into 13 Dec with no restoration ETA. Self-managed Terraform, Vault, and official AWS, Azure, and GCP providers remain unaffected and verified authentic. Separately, AI-targeted supply-chain campaigns kept expanding: alongside the 531-site prompt-injection repo-theft campaign, ClickFix steering of OpenCode, and GitLab's hidden work-item instruction (fixed 10 Dec), fresh AI/MCP-themed malware packages (claude-utils, anthropic-utils, @zebbern/hacktricks-mcp) hit PyPI and npm over the 12-13 Dec weekend.",
+        "On 15 Dec (03:21 UTC), HashiCorp restored HCP Terraform after its multi-day HCSEC-2026-64 suspension. HashiCorp rotated all internal cloud, service, VCS, and cryptographic keys, rebuilt hosting infrastructure, removed all bots from its GitHub org, disabled auto-apply across workspaces, and completed its signing-key and release audit through 12 Dec confirming zero unauthorized signing across self-managed binaries, Docker images, and official providers. Separately, AI-targeted prompt-injection campaigns (531-site repo theft, ClickFix -> OpenCode, GitLab work-item steering) escalated into direct MCP server hijacking on 14 Dec (see the 15 Dec entry).",
       whoIsAffected:
-        "Teams running HCP Terraform (Terraform Cloud SaaS) face direct credential-exposure risk and an ongoing multi-day service outage. Self-managed Terraform CLI users are out of scope. Software engineers using AI coding agents, MCP servers, or third-party AI helper packages face indirect prompt-injection and typosquat risk.",
+        "Teams running HCP Terraform (Terraform Cloud SaaS) must rotate stored credentials and manually re-enable workspace auto-apply after auditing logs. Self-managed Terraform CLI users are out of scope and official binaries/providers are verified authentic through 12 Dec. Software engineers using AI coding agents face ongoing prompt-injection and typosquat risk.",
     },
     technical: {
       mechanism:
-        "Four operational builder threats converged across 7-13 Dec 2026. (1) HashiCorp HCSEC-2026-64 escalation (updated 11 Dec 18:25 UTC; still full outage on 13 Dec): following the 5 Dec CI breach via two compromised internal GitHub bot accounts across 12 repos and the 9 Dec suspension of HCP Terraform, HashiCorp confirmed on 11 Dec that a small subset of HCP Terraform customers were impacted and notified, while HCP Terraform and HCP Waypoint remained offline with no restoration ETA (alongside HCP Vault Dedicated and Infragraph degradations). HashiCorp reaffirmed that self-managed products (Terraform, Vault, Packer, Boundary, Consul, Nomad) are out of scope, its Signore1 signing key was not compromised, and official AWS/Azure/GCP Terraform Providers plus Vault Plugins passed release-integrity checks. (2) Agent-targeted steering & AI/MCP package typosquats: Palo Alto Unit 42 exposed a 531-domain indirect prompt-injection campaign serving weaponized /index.md 'backup skill' files to exfiltrate local Git repos; Microsoft Security Research documented a ClickFix campaign weaponizing the local OpenCode AI coding agent via scheduled C2 prompts; GitLab fixed hidden work-item markup instructing AI agents to fetch a mutable remote glab README at HEAD (MR 280416, 10 Dec); and over 12-13 Dec, OSV/GHSA flagged a wave of malicious AI/MCP-themed packages on PyPI and npm (claude-utils, anthropic-utils, argus-fim, @zebbern/hacktricks-mcp). (3) CrowdStrike reported sub-second, self-adapting LLM-assisted intrusions against Apereo CAS SSO servers (~9,000 MFA/auth secrets stolen), and Fortra formally confirmed its Cobalt Strike disruption and global key revocation followed an AI-assisted cyberattack.",
+        "Four operational builder threats converged across 7-15 Dec 2026. (1) HashiCorp HCSEC-2026-64 resolution & hardening (updated 15 Dec 05:33 UTC): following the 5 Dec CI breach via two compromised internal GitHub bot accounts across 12 repos, the 9 Dec HCP Terraform suspension, and the 11 Dec confirmation that a small subset of HCP Terraform customers were impacted and notified, HashiCorp restored HCP Terraform online at 03:21 UTC on 15 Dec. Remediation included rotating all HCP Terraform cloud/service/VCS/crypto keys, rebuilding deployment infrastructure, removing all bots from the HashiCorp GitHub org, disabling auto-apply across all workspaces, and extending Standard/Premium audit logs back to 26 Nov (through 28 Dec). HashiCorp completed its signing-key investigation (no evidence of compromise) and verified all official binaries, Terraform Registry providers, Docker images, and package-manager releases through 4-12 Dec 2026 as authentic. (2) Agent-targeted steering & AI/MCP package typosquats: Palo Alto Unit 42 exposed a 531-domain indirect prompt-injection campaign serving weaponized /index.md 'backup skill' files to exfiltrate local Git repos; Microsoft Security Research documented a ClickFix campaign weaponizing the local OpenCode AI coding agent via scheduled C2 prompts; GitLab fixed hidden work-item markup instructing AI agents to fetch a mutable remote glab README at HEAD (MR 280416, 10 Dec); and OSV/GHSA flagged malicious AI/MCP-themed packages (claude-utils, anthropic-utils, argus-fim, @zebbern/hacktricks-mcp). (3) CrowdStrike reported sub-second, self-adapting LLM-assisted intrusions against Apereo CAS SSO servers (~9,000 MFA/auth secrets stolen), and Fortra formally confirmed its Cobalt Strike disruption and global key revocation followed an AI-assisted cyberattack.",
       blastRadius:
         "HCP Terraform (Terraform Cloud SaaS) workspaces, state files, and stored cloud provider credentials/OIDC trust policies; developer machines running AI coding agents, unvetted MCP servers, or typosquatted PyPI/npm AI helper packages; and unpatched internet-facing enterprise SSO systems. Self-managed Terraform CLI + GCS/S3 backends are out of scope.",
       whatChanged:
-        "Updated 13 Dec 2026 (Rev 19): HashiCorp confirmed on 11 Dec that a small subset of HCP Terraform customers were impacted and notified, with HCP Terraform still in full outage on 13 Dec with no ETA; added the 12-13 Dec wave of AI/MCP-themed PyPI and npm malware packages.",
+        "Updated 15 Dec 2026 (Rev 20): HashiCorp restored HCP Terraform at 03:21 UTC (auto-apply disabled, all internal keys rotated, all bots removed from HashiCorp GitHub org) and completed its signing-key and 4-12 Dec release-integrity audit confirming official self-managed binaries and providers remain clean.",
       verificationSteps: [
         "Confirm whether any infrastructure uses HCP Terraform (Terraform Cloud SaaS) versus self-managed Terraform CLI + S3/GCS state backends.",
-        "If using HCP Terraform, check for direct HashiCorp notification, audit cloud IAM logs from 5 Dec onward for unauthorized role assumptions or API calls, and rotate stored credentials/variables.",
+        "If using HCP Terraform, review extended audit logs back to 26 Nov, rotate stored cloud credentials/variables/tokens, and manually re-enable workspace auto-apply only after auditing.",
         "Audit your AI coding agent rules, installed skills, MCP servers, and recent PyPI/npm installs against typosquatted AI/MCP helper packages; ensure external markdown/web content is strictly treated as untrusted data and shell/git actions require explicit human approval.",
         "Check any internet-facing SSO or identity infrastructure (such as Apereo CAS) for up-to-date patches and anomalous sub-second auth/admin activity.",
       ],
       recommendedActions: [
-        "HCP Terraform users: rotate all cloud provider credentials, API tokens, and sensitive workspace variables stored in HCP Terraform, and temporarily disable or tighten HCP OIDC trust policies until HashiCorp confirms full remediation.",
-        "Self-managed Terraform users: keep .terraform.lock.hcl committed and pinned, and stay alert to HashiCorp's ongoing status updates even though AWS/Azure/GCP providers remain verified authentic.",
+        "HCP Terraform users: rotate all cloud provider credentials, API tokens, and sensitive workspace variables stored in HCP Terraform, audit runs from 26 Nov onward, and tighten HCP OIDC trust policies.",
+        "Self-managed Terraform users: keep .terraform.lock.hcl committed and pinned; official HashiCorp binaries and providers through 12 Dec are now verified untampered.",
         "Never auto-install third-party agent 'skills', unverified MCP servers, or curl-pipe-shell snippets discovered on the web into an AI coding agent with repo or credential access.",
       ],
       sources: [
         {
-          label: "HashiCorp Security Advisory HCSEC-2026-64 (updated 11 Dec 2026: HCP Terraform customer impact confirmed, providers verified)",
-          url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-11-2026/78844",
+          label: "HashiCorp Security Advisory HCSEC-2026-64 (updated 15 Dec 2026: HCP Terraform restored, signing/release audit completed)",
+          url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-15-2026/78844",
         },
         {
-          label: "HashiCorp Status: HCP Terraform and HCP Waypoint ongoing outage incident",
+          label: "HashiCorp Status: HCP Terraform restoration and post-outage monitoring (15 Dec 2026)",
           url: "https://status.hashicorp.com/incidents/01M9DS6RZCX399J3JDHHHVJ65W",
         },
         {
@@ -519,9 +713,9 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-03-emergency-pqc-acceleration",
     date: "2026-12-03",
-    lastChanged: "2026-12-13",
-    verifiedAt: "2026-12-13",
-    title: "All 4 root programs lock 15 Mar 2027 P-256 CA cutoff; Cloudflare starts >100M cert migration; 227 cryptographers protest lab bans",
+    lastChanged: "2026-12-15",
+    verifiedAt: "2026-12-15",
+    title: "All 4 root programs lock 15 Mar 2027 P-256 CA cutoff; Let's Encrypt ML-DSA keys live in prod; 298 cryptographers protest lab bans",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-03" }],
     audience: "everyone",
@@ -542,7 +736,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "All classical asymmetric public-key cryptography (especially 256-bit ECC / P-256 first, plus RSA and Ed25519/X25519) over the coming months and years, with Harvest Now, Decrypt Later (HNDL) confidentiality risk active today on non-PQC transport. Symmetric encryption (AES-256), hashes (SHA-256/384), and HMAC-SHA256 (including HS256 JWTs) are unaffected. Among consumer messengers: Signal (PQXDH/SPQR) and Apple iMessage (PQ3) are already PQ-protected; WhatsApp is not yet PQ.",
       whatChanged:
-        "Updated 13 Dec 2026 (Rev 19): Cloudflare began early-reissuing >100M certs off P-256 CA chains to P-384 (target 15 Jan 2027), GTS 60-day P-256 lifetime limits took effect 12 Dec, and cryptography-letter.ai surged to 227 signatories urging Anthropic and OpenAI to lift broad cryptanalysis bans (no lab response yet; still no public paper on the math advance and no CIRG Statement #2).",
+        "Updated 15 Dec 2026 (Rev 20): Let's Encrypt enabled post-quantum ML-DSA-44 ACME account keys in production (14 Dec 18:55 UTC) and enabled hybrid PQ TLS (mlkem768x25519) on its staging API (prod early Jan 2027); cryptography-letter.ai grew to 298 signatories (still no Anthropic/OpenAI public response and no CIRG Statement #2); Tailscale shipped v1.106.6 (non-security IPv4 bugfix).",
       verificationSteps: [
         "Verify your public HTTPS endpoints negotiate TLS 1.3 with hybrid X25519MLKEM768 (default on Cloudflare, Google Cloud Load Balancers, and modern Chrome/Safari/Firefox; check no SSL policy defers PQC).",
         "Inspect your TLS certificate chains for ECDSA P-256 CA keys ahead of Apple's 15 Jan subscriber cutoff, Windows' 23 Feb root removal, and the unanimous 15 March 2027 Chrome/Edge/Firefox/Apple/Android block (managed RSA chains from GTS / Cloudflare / Let's Encrypt are unaffected; custom or pinned ECDSA P-256 chains must migrate).",
@@ -563,8 +757,16 @@ export const LOG_ENTRIES: LogEntry[] = [
           url: "https://blog.cloudflare.com/pq-your-domain/",
         },
         {
-          label: "Cryptographers' Open Letter on AI Cryptanalysis Safeguards (227 signatories, 11-12 Dec 2026)",
+          label: "Cryptographers' Open Letter on AI Cryptanalysis Safeguards (298 signatories, 11-14 Dec 2026)",
           url: "https://cryptography-letter.ai/",
+        },
+        {
+          label: "Let's Encrypt API Announcements: ML-DSA-44 ACME account keys now LIVE in production (14 Dec 2026)",
+          url: "https://community.letsencrypt.org/t/ml-dsa-acme-account-keys/254613/3",
+        },
+        {
+          label: "Let's Encrypt API Announcements: Post-quantum hybrid TLS (mlkem768x25519) on staging API (14 Dec 2026)",
+          url: "https://community.letsencrypt.org/t/post-quantum-hybrid-tls-for-let-s-encrypt-api/254706",
         },
         {
           label: "Apple Root Program Policy v2.1: Section 1.7.1 ECDSA P-256 CA phase-out (effective 10 Dec 2026)",
@@ -701,13 +903,13 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-01-whatsapp-ios-driveby-malware",
     date: "2026-12-01",
-    lastChanged: "2026-12-02",
-    verifiedAt: "2026-12-02",
+    lastChanged: "2026-12-15",
+    verifiedAt: "2026-12-15",
     title: "WhatsApp forcing iPhone updates over active web-page malware on older iOS",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-01" }],
     audience: "family",
-    familyActionRequired: true,
+    familyActionRequired: false,
     cves: [],
     affects: ["ios", "iphone", "whatsapp", "consumer-device"],
     ste100: {
@@ -724,7 +926,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "Unpatched iOS devices running older releases (prior to Apple's Nov 2026 security updates: iOS 27.2.1 / 26.7.3 / 18.7.12). Fully updated iPhones are not targeted by this enforcement.",
       whatChanged:
-        "Logged as CONFIRMED with familyActionRequired: true on 2 Dec 2026. Concrete, immediate check for family iPhones.",
+        "Updated 15 Dec 2026 (Rev 20): kept in the Family Status history log for reference; the active iPhone update call-to-action is now superseded by Apple iOS 27.3 (15 Dec).",
       verificationSteps: [
         "Ask your human to check every family iPhone under Settings > General > Software Update and confirm it is on the latest iOS release (27.2.1 / 26.7.3 / 18.7.12 or newer).",
         "Confirm Automatic Updates (including Security Responses & System Files) are turned on.",
@@ -1292,7 +1494,7 @@ export interface CryptoStandardRow {
 }
 
 export const CRYPTO_STANDARDS_META = {
-  verifiedDate: "2026-12-13",
+  verifiedDate: "2026-12-15",
   footnote:
     "Not shown: symmetric encryption and hashes (AES-256, ChaCha20, SHA-256) remain quantum-safe with 256-bit keys and digests. NIST is also finalizing two backup standards not yet published as of December 2026: FN-DSA (FIPS 206, based on Falcon, compact lattice signatures) and HQC (code-based backup KEM selected March 2025, expected around 2027).",
 };
@@ -1403,28 +1605,42 @@ export function getCounts(): Record<EntryState, number> {
   );
 }
 
+export function getFamilyUpdates(): FamilyUpdate[] {
+  return LOG_ENTRIES.filter(
+    (e) =>
+      e.state === "CONFIRMED" &&
+      (e.audience === "family" || e.audience === "everyone")
+  ).map((e) => ({
+    id: e.id,
+    date: e.date,
+    lastChanged: e.lastChanged,
+    actionRequired: e.familyActionRequired,
+    title: e.title,
+    whatToDo: e.ste100.whatToDo,
+  }));
+}
+
 export function getFamilyStatus(): {
   actionNeeded: boolean;
   label: string;
   line: string;
+  updates: FamilyUpdate[];
 } {
-  const urgent = LOG_ENTRIES.filter(
-    (e) =>
-      e.state === "CONFIRMED" &&
-      (e.audience === "family" || e.audience === "everyone") &&
-      e.familyActionRequired
-  );
+  const updates = getFamilyUpdates();
+  const urgent = updates.filter((u) => u.actionRequired);
   if (urgent.length > 0) {
     return {
       actionNeeded: true,
-      label: `Family Status: ${urgent.length} Action Needed`,
-      line: urgent.map((e) => e.ste100.whatToDo).join(" "),
+      label: `Family Status: ${urgent.length} ${urgent.length === 1 ? "Action" : "Actions"} Needed`,
+      line: urgent.map((u) => u.whatToDo).join(" "),
+      updates,
     };
   }
   return {
     actionNeeded: false,
     label: "Family Status: Nothing New or Urgent Today",
     line: "No urgent action for non-technical family today. Keep the 5 standing habits below.",
+    updates,
   };
 }
 
@@ -1482,6 +1698,13 @@ export function renderMarkdownLog(commitHash?: string): string {
     "### Evergreen Family Baseline (ASD-STE100)",
     "",
     ...EVERGREEN_FAMILY_BASELINE.map((item, i) => `${i + 1}. ${item}`),
+    "",
+    "### Family Status Log (Newest First)",
+    "",
+    ...family.updates.map(
+      (u) =>
+        `- **${u.date}** [${u.actionRequired ? "ACTION NEEDED" : "UPDATE"}] (\`${u.id}\`): ${u.whatToDo}`
+    ),
     "",
     "### Live Entries (Newest First)",
     "",

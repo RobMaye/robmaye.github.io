@@ -27,6 +27,9 @@ const commitHash = getLogCommitHash();
 const rawMarkdown = renderMarkdownLog(commitHash);
 const counts = getCounts();
 const family = getFamilyStatus();
+const FAMILY_VISIBLE_COUNT = 3;
+const recentFamilyUpdates = family.updates.slice(0, FAMILY_VISIBLE_COUNT);
+const earlierFamilyUpdates = family.updates.slice(FAMILY_VISIBLE_COUNT);
 
 function safeJson(value: unknown): string {
   return JSON.stringify(value)
@@ -120,22 +123,134 @@ const builderCount = LOG_ENTRIES.filter(
         the responsibility falls on you to look after your loved ones.
       </p>
 
-      <!-- 3. Auto-Derived Family Status Banner (calm left-border callout, visible on all screens) -->
-      <div
+      <!-- 3. Auto-Derived Traversable Family Status Log (latest 3 shown, older expandable) -->
+      <section
+        aria-labelledby="family-status-heading"
         class:list={[
-          "rounded-r-lg border-l-4 px-4 py-3 mb-6 bg-(--dc-card)",
+          "rounded-r-lg border-l-4 px-4 py-3.5 mb-6 bg-(--dc-card)",
           family.actionNeeded
             ? "border-red-600 dark:border-red-400"
             : "border-emerald-600 dark:border-emerald-400",
         ]}
       >
-        <div class="text-xs font-mono uppercase tracking-wider text-stone-600 dark:text-stone-400 mb-0.5">
-          {family.label}
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-2">
+          <h2
+            id="family-status-heading"
+            class:list={[
+              "text-xs font-mono uppercase tracking-wider font-semibold",
+              family.actionNeeded
+                ? "text-red-700 dark:text-red-400"
+                : "text-emerald-700 dark:text-emerald-400",
+            ]}
+          >
+            {family.label}
+          </h2>
+          <span class="text-xs font-mono text-stone-500 dark:text-stone-400 tabular-nums">
+            Showing latest {recentFamilyUpdates.length} of {family.updates.length}
+          </span>
         </div>
-        <p class="text-sm text-stone-900 dark:text-stone-100 leading-snug">
-          {family.line}
-        </p>
-      </div>
+
+        {
+          !family.actionNeeded && (
+            <p class="text-sm text-stone-800 dark:text-stone-200 leading-snug mb-2.5">
+              {family.line}
+            </p>
+          )
+        }
+
+        <ul class="divide-y divide-(--dc-rule)">
+          {
+            recentFamilyUpdates.map((item) => (
+              <li class="py-2.5 first:pt-1 last:pb-0.5">
+                <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono mb-1">
+                  <span class="text-stone-700 dark:text-stone-300 font-medium tabular-nums">
+                    <FormattedDate date={new Date(item.date)} />
+                  </span>
+                  {item.lastChanged !== item.date && (
+                    <span class="text-stone-400 dark:text-stone-500">
+                      (updated <FormattedDate date={new Date(item.lastChanged)} />)
+                    </span>
+                  )}
+                  <span
+                    class:list={[
+                      "px-1.5 py-0.2 rounded text-[10px] uppercase tracking-wider font-medium border",
+                      item.actionRequired
+                        ? "border-red-600/50 text-red-700 dark:border-red-400/50 dark:text-red-300 bg-red-500/5"
+                        : "border-(--dc-rule-strong)/50 text-stone-500 dark:text-stone-400",
+                    ]}
+                  >
+                    {item.actionRequired ? "Action" : "Update"}
+                  </span>
+                  <a
+                    href={`#${item.id}`}
+                    class="ml-auto text-amber-700 dark:text-amber-400 hover:underline underline-offset-2"
+                  >
+                    details &darr;
+                  </a>
+                </div>
+                <p class="text-sm text-stone-900 dark:text-stone-100 leading-snug">
+                  {item.whatToDo}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+
+        {
+          earlierFamilyUpdates.length > 0 && (
+            <details class="mt-2.5 pt-2.5 border-t border-(--dc-rule) group">
+              <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-mono text-stone-600 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 select-none">
+                <span>
+                  <span class="inline-block mr-1.5 transition-transform group-open:rotate-90">
+                    &#9656;
+                  </span>
+                  Earlier family status updates ({earlierFamilyUpdates.length})
+                </span>
+                <span class="text-stone-400 dark:text-stone-500 tabular-nums">
+                  <FormattedDate date={new Date(earlierFamilyUpdates[earlierFamilyUpdates.length - 1].date)} />
+                  {" - "}
+                  <FormattedDate date={new Date(earlierFamilyUpdates[0].date)} />
+                </span>
+              </summary>
+              <ul class="mt-2 divide-y divide-(--dc-rule)">
+                {earlierFamilyUpdates.map((item) => (
+                  <li class="py-2.5 last:pb-0.5">
+                    <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono mb-1">
+                      <span class="text-stone-600 dark:text-stone-400 font-medium tabular-nums">
+                        <FormattedDate date={new Date(item.date)} />
+                      </span>
+                      {item.lastChanged !== item.date && (
+                        <span class="text-stone-400 dark:text-stone-500">
+                          (updated <FormattedDate date={new Date(item.lastChanged)} />)
+                        </span>
+                      )}
+                      <span
+                        class:list={[
+                          "px-1.5 py-0.2 rounded text-[10px] uppercase tracking-wider font-medium border",
+                          item.actionRequired
+                            ? "border-red-600/50 text-red-700 dark:border-red-400/50 dark:text-red-300 bg-red-500/5"
+                            : "border-(--dc-rule-strong)/50 text-stone-500 dark:text-stone-400",
+                        ]}
+                      >
+                        {item.actionRequired ? "Action" : "Update"}
+                      </span>
+                      <a
+                        href={`#${item.id}`}
+                        class="ml-auto text-amber-700 dark:text-amber-400 hover:underline underline-offset-2"
+                      >
+                        details &darr;
+                      </a>
+                    </div>
+                    <p class="text-sm text-stone-700 dark:text-stone-300 leading-snug">
+                      {item.whatToDo}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )
+        }
+      </section>
 
       <!-- 4. Evergreen Family Baseline (the sendable standing habits card) -->
       <section

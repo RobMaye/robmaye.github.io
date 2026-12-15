@@ -29,6 +29,7 @@ export const GET: APIRoute = () => {
     changelogUrl: `${REPO_URL}/commits/master/${DATA_FILE_PATH}`,
     familyActionNeeded: family.actionNeeded,
     familyStatusLine: family.line,
+    familyUpdates: family.updates,
     familyBaseline: EVERGREEN_FAMILY_BASELINE,
     counts: getCounts(),
     entries: LOG_ENTRIES.map((e) => ({
