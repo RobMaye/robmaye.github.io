@@ -65,13 +65,13 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 20,
+  revision: 21,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-15T13:30:00Z",
-  lastUpdatedDisplay: "2026-12-15",
+  lastUpdated: "2026-12-16T07:05:00Z",
+  lastUpdatedDisplay: "2026-12-16",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -144,10 +144,163 @@ export const REPUTABLE_TRACKERS: SourceLink[] = [
 
 export const LOG_ENTRIES: LogEntry[] = [
   {
+    id: "2026-12-16-chrome-159-236-fixes-firefox-162-0-1-redsys-cards",
+    date: "2026-12-16",
+    lastChanged: "2026-12-16",
+    verifiedAt: "2026-12-16",
+    title: "Chrome 159.0.8154.107/.108 patches 236 flaws (22 Critical; 738 Chrome fixes in 14 days), Firefox 162.0.1 ships, and Redsys exposes 500k payment cards",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-16" }],
+    audience: "everyone",
+    familyActionRequired: true,
+    cves: ["CVE-2026-151049"],
+    affects: ["chrome", "chromium", "firefox", "edge", "browser", "payment-cards"],
+    ste100: {
+      whatToDo:
+        "Relaunch Chrome today on every laptop and desktop so version 159.0.8154.107 or 159.0.8154.108 activates (open chrome://settings/help and click Relaunch), and update Chrome on Android and iOS. Firefox users should update to 162.0.1; Edge, Brave, and Arc users should relaunch as their matching updates arrive. If you typed card details into Spanish online shops in late November, check your bank statement closely and report any unfamiliar charge immediately.",
+      whatHappened:
+        "Late Tuesday night 15 Dec, Google shipped another massive Chrome security update fixing 236 flaws (22 Critical and 196 High), bringing Chrome to 738 security fixes in just 14 days as AI security tools uncover browser memory bugs at unprecedented speed (132 credited to Anthropic/Claude, 54 to Google/Big Sleep, and 12 to OpenAI). None are reported as actively exploited yet, so this is a calm, prompt relaunch rather than an emergency. Mozilla also shipped Firefox 162.0.1 for one High-severity Layout flaw. Separately, Spain's Redsys payment gateway disclosed a late-November breach exposing roughly 500,000 manually entered online payment cards.",
+      whoIsAffected:
+        "Everyone using Chrome, Chromium browsers (Edge, Brave, Arc), or Firefox on desktop or mobile. Shoppers who manually entered payment card details on Spanish online shops in late November (Redsys processes most online card payments in Spain).",
+    },
+    technical: {
+      mechanism:
+        "On Tue 15 Dec (21:49 UTC), Google shipped Chrome Stable 159.0.8154.107/.108 for Windows/macOS (159.0.8154.107 Linux/Android, Extended Stable 156.0.8078.157, iOS 160.0.8195.43) patching 236 security vulnerabilities: 22 Critical, 196 High, 11 Medium, and 7 Low, with 0 reported in-the-wild zero-days. Attribution highlights the defensive-coscaling pace of AI-assisted vulnerability discovery: 132 CVEs credited to Anthropic/Claude (including 15 of the 22 Critical use-after-free bugs reported by Xinyang Ge at Anthropic), 54 to Google/Big Sleep, and 12 to OpenAI. Combined with Chrome 158 (229 fixes on 2 Dec) and Chrome 159 GA (273 fixes on 8 Dec), Google has now shipped 738 Chrome security fixes in 14 days. Separately on 15 Dec, Mozilla shipped Firefox 162.0.1 (MFSA 2026-142) fixing High invalid-pointer flaw CVE-2026-151049 in Layout, and Microsoft acknowledged the 15 Dec Chromium fixes for Edge Desktop (currently 159.0.4402.55, update imminent). On the consumer payments side, Spanish payment processor Redsys disclosed a late-November compromise exposing roughly 500,000 manually entered e-commerce payment cards.",
+      blastRadius:
+        "Every un-relaunched Chrome / Chromium desktop and mobile session prior to 159.0.8154.107, Firefox prior to 162.0.1, headless Chromium/Playwright containers and Electron apps awaiting Chromium 159.0.8154.107, plus cardholders who manually typed card numbers into Redsys-backed Spanish merchants in late November.",
+      whatChanged:
+        "Added 16 Dec 2026 (Rev 21): Chrome 159.0.8154.107/.108 shipped late 15 Dec with 236 fixes (22 Critical / 196 High; 738 fixes in 14 days) alongside Firefox 162.0.1 and the Redsys 500k payment-card breach, setting familyActionRequired: true alongside Apple 27.3.",
+      verificationSteps: [
+        "Open chrome://settings/help on every Mac, Windows, or Linux machine and verify version >= 159.0.8154.107 (or 159.0.8154.108 on macOS/Windows) after relaunching.",
+        "Check Android (Play Store) for Chrome 159.0.8154.107 and iOS (App Store) for Chrome 160.0.8195.43.",
+        "If you use Firefox, open About Firefox and verify version >= 162.0.1 (MFSA 2026-142); on Edge, Brave, or Arc, check for Chromium 159.0.8154.107 parity updates today.",
+        "If you shopped on Spanish e-commerce sites in late November without Apple Pay/Google Pay (entering card details manually), review card statements and enable real-time transaction alerts.",
+      ],
+      recommendedActions: [
+        "Relaunch Chrome today across all desktop and mobile devices so the 236 security fixes take effect (pending updates stay inactive until Chrome restarts).",
+        "Update Firefox to 162.0.1 and apply matching Edge/Brave/Arc updates as soon as they drop.",
+        "Where available, prefer tokenized wallets (Apple Pay, Google Pay) or virtual cards over manually typing primary card numbers into web checkout forms.",
+      ],
+      sources: [
+        {
+          label: "Google Chrome Releases: Stable Channel Update for Desktop 159.0.8154.107/.108 (236 fixes, 15 Dec 2026)",
+          url: "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html",
+        },
+        {
+          label: "Mozilla Foundation Security Advisory MFSA 2026-142: Firefox 162.0.1 (CVE-2026-151049, 15 Dec 2026)",
+          url: "https://www.mozilla.org/en-US/security/advisories/mfsa2026-142/",
+        },
+        {
+          label: "Microsoft Edge Security Release Notes (Chromium 159.0.8154.107/.108 tracking)",
+          url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security",
+        },
+        {
+          label: "BleepingComputer: Hackers breach Redsys payment gateway, ~500,000 credit cards exposed (15 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/hackers-breach-redsys-payment-gateway-500-000-credit-cards-exposed/",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-16-nextjs-16-5-2-bod-26-04-kevs-agentic-citrix-deutz-bex",
+    date: "2026-12-16",
+    lastChanged: "2026-12-16",
+    verifiedAt: "2026-12-16",
+    title: "Builders: Next.js 16.5.2 drops 8 fixes + Proxy policy shift; 2 BOD 26-04 KEVs; agentic Citrix/DEUTZ/NemesIIS breaches; Bex CI leak & unpatched pdfminer.six",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-16" }],
+    audience: "builders",
+    familyActionRequired: false,
+    cves: [
+      "CVE-2026-123903",
+      "CVE-2026-142119",
+      "CVE-2026-141110",
+      "CVE-2026-142748",
+      "CVE-2026-78662",
+      "CVE-2026-152863",
+      "CVE-2026-152864",
+      "CVE-2026-137201",
+    ],
+    affects: [
+      "nextjs",
+      "vmware-vcenter",
+      "onlyoffice",
+      "citrix-netscaler",
+      "iis",
+      "github-actions",
+      "oracle",
+      "pdfminer-six",
+      "semver",
+    ],
+    ste100: {
+      whatToDo:
+        "If you do not run servers or write code, nothing for you to do here. Builders: upgrade Next.js apps to 16.5.2 (or 15.5.31) today and never rely on Next.js middleware/Proxy as your only auth check; patch VMware vCenter, ONLYOFFICE Workspace, Citrix NetScaler, and Oracle immediately; audit CI scripts for log-redaction tampering; guard any Python service parsing untrusted PDFs with pdfminer.six (unpatched CPU DoS); and pin npm semver to >= 6.3.2 / >= 7.8.6.",
+      whatHappened:
+        "Late Tuesday night 15 Dec, Next.js shipped its scheduled security release (16.5.2 and 15.5.31) fixing 5 High and 3 Medium flaws while announcing that middleware/Proxy bypasses will no longer be treated as security advisories, pushing auth enforcement firmly to the data layer. Elsewhere, AI-assisted attacks widened sharply: CISA added two CVSS 9.8 flaws (VMware vCenter and ONLYOFFICE) under its 3-day BOD 26-04 forensic-triage mandate; researchers flagged suspected AI-agent exploitation of Citrix NetScaler; Microsoft reported an ARTEX-derived agentic framework hijacked DEUTZ AG's Windows software updater to hit over 1,000 enterprise devices; Trend Micro disclosed a NemesIIS breach of a Japan resource server; a supply-chain compromise of Bex silently disabled CI log redaction to leak production secrets into public GitHub Actions logs; Oracle shipped 305 patches led by a CVSS 10.0 flaw; and two unpatched High CPU DoS bugs landed in Python's pdfminer.six alongside a semver ReDoS.",
+      whoIsAffected:
+        "Engineering and ops teams running Next.js, VMware vCenter, ONLYOFFICE Workspace, Citrix NetScaler, Windows IIS, Oracle, public GitHub Actions CI pipelines, Node/npm lockfiles with old semver, or Python services using pdfminer.six / pdfplumber on untrusted PDFs.",
+    },
+    technical: {
+      mechanism:
+        "Four high-priority builder waves landed across 15-16 Dec 2026. (1) Next.js 16.5.2 & 15.5.31 (15 Dec 21:23 UTC): ships 8 GHSAs (5 High + 3 Medium) plus an architectural security policy shift reclassifying Proxy (formerly middleware) bypasses as regular bugs rather than security advisories, reinforcing that auth must live at the Data Access Layer. The 5 High fixes cover Server Action redirect credential disclosure (GHSA-4f2j-f7g9-g3gf), distDir overlapping static root (GHSA-rq6j-fh97-5944), auto-HEAD streaming Route Handler OOM DoS (GHSA-88fg-wmqf-r2vf), Image Optimization TIFF OOM DoS (GHSA-8887-pcm3-cj28), and self-hosted Image Optimization extreme-aspect PNG OOM DoS (GHSA-7v27-pfr2-q832); the 3 Medium fixes cover zero-click XSS via cross-origin <Link> prefetch (GHSA-v7pf-f7p7-pj9g), duplicate query param Proxy auth bypass (GHSA-v3w4-h9c5-whmh), and Turbopack next/font/google trusting compromised eMudhra CAs (GHSA-ccxq-p9j9-rxm5). (2) Two BOD 26-04 CISA KEV additions (catalog 2026.12.15, count 1828, both forensicTriage: Yes, 3-day due date 18 Dec): Broadcom VMware vCenter Server vmdir unauthenticated auth bypass CVE-2026-123903 (CVSS 9.8) and ONLYOFFICE Workspace <= 12.8 missing ViewState MAC unauthenticated RCE CVE-2026-142119 (CVSS 9.8, fixed in 12.9). (3) Agentic exploitation & CI/supply-chain escalations: suspected AI-agent active exploitation of Citrix NetScaler SVM Management auth bypass CVE-2026-141110 (CVSS 9.4); Microsoft Threat Intelligence report detailing an ARTEX-derived agentic framework that breached DEUTZ AG's SerDia diagnostic updater to push an infostealer to >1,000 devices across hundreds of enterprises; Trend Micro disclosing a NemesIIS (CVE-2026-142748) breach of a Japan IIS resource server during remediation across >50,000 assets (customer/partner portal credentials stolen); and Socket documenting the Bex (bex-co/bex) CI/CD supply-chain attack, where poisoned CI scripts disabled log masking to print production credentials and kubeconfig directly into public GitHub Actions logs with zero outbound network traffic. (4) Oracle Dec 2026 CSPU & library DoS drops: Oracle released 305 security fixes led by CVSS 10.0 CVE-2026-78662; two unpatched High CPU DoS CVEs published for Python's pdfminer.six (and downstream pdfplumber): CVE-2026-152863 (ascii85decode regex backtracking ReDoS) and CVE-2026-152864 (LZWDecoder.run O(N^2) table-slice loop), requiring in-process parser guards until upstream ships a fix; and npm semver ReDoS CVE-2026-137201 / GHSA-rfgr-cjwv-66j6 was patched in 6.3.2 and 7.8.6.",
+      blastRadius:
+        "All Next.js apps below 16.5.2 / 15.5.31 (and any app relying solely on middleware/Proxy for auth); exposed VMware vCenter, ONLYOFFICE Workspace <= 12.8, Citrix NetScaler, Windows IIS, and unpatched Oracle deployments; public GitHub Actions workflows consuming unpinned third-party build scripts; Python backends parsing untrusted PDFs with unguarded pdfminer.six / pdfplumber; and Node/JS apps passing untrusted strings into semver < 6.3.2 / < 7.8.6.",
+      whatChanged:
+        "Added 16 Dec 2026 (Rev 21): captures the Next.js 16.5.2 / 15.5.31 8-GHSA drop and Proxy policy change, 2 BOD 26-04 CISA KEVs (VMware vCenter & ONLYOFFICE), agentic Citrix/DEUTZ/Trend Micro breaches, Bex CI log-redaction sabotage, Oracle's 305-patch CSPU, and unpatched pdfminer.six DoS + semver ReDoS.",
+      verificationSteps: [
+        "Check all JS lockfiles for next < 16.5.2 (or < 15.5.31 on the 15.x branch) and audit route handlers/Server Actions to confirm authentication is enforced at the data layer, not only in middleware/Proxy.",
+        "Confirm no internet-exposed VMware vCenter (CVE-2026-123903), ONLYOFFICE Workspace <= 12.8 (CVE-2026-142119), Citrix NetScaler management interfaces (CVE-2026-141110), or unpatched Oracle systems exist in your fleet.",
+        "Audit GitHub Actions workflows for unpinned actions or third-party scripts that could print secrets or alter log masking (especially in public repositories).",
+        "Check Python lockfiles for pdfminer.six / pdfplumber: if parsing untrusted PDFs, verify linear-time ascii85decode and bounded LZW decoding guards are applied alongside cycle protection until an upstream release ships.",
+        "Check JS lockfiles for semver < 6.3.2 (6.x) or < 7.8.6 (7.x) and add lockfile overrides where transitive packages pin vulnerable ranges.",
+      ],
+      recommendedActions: [
+        "Upgrade Next.js to 16.5.2 (or 15.5.31) today and treat middleware/Proxy strictly as routing/optimistic redirects, never as a security boundary.",
+        "Patch VMware vCenter, ONLYOFFICE Workspace (12.9+), Citrix NetScaler, and Oracle Dec CSPU immediately; run forensic triage on any host exposed before patching.",
+        "Pin GitHub Actions to full commit SHAs, set minimal workflow permissions, and restrict secret exposure on untrusted PR/build steps.",
+        "Guard pdfminer.six ascii85decode and LZWDecoder in-process if ingesting untrusted PDFs, and pin semver >= 6.3.2 / >= 7.8.6 across JS workspaces.",
+      ],
+      sources: [
+        {
+          label: "Next.js Security Blog: December 2026 Security Release (v16.5.2 / v15.5.31, 8 GHSAs & Proxy policy change, 15 Dec 2026)",
+          url: "https://nextjs.org/blog/december-2026-security-release",
+        },
+        {
+          label: "GitHub: Next.js v16.5.2 Release Notes (15 Dec 2026)",
+          url: "https://github.com/vercel/next.js/releases/tag/v16.5.2",
+        },
+        {
+          label: "CISA Alert: Two Known Exploited Vulnerabilities Added to KEV (VMware vCenter CVE-2026-123903 & ONLYOFFICE CVE-2026-142119, 15 Dec 2026)",
+          url: "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+        },
+        {
+          label: "Microsoft Security Blog: Agentic offensive framework used in DEUTZ software supply-chain attack affecting hundreds (14-15 Dec 2026)",
+          url: "https://www.microsoft.com/en-us/security/blog/2026/12/14/agentic-offensive-framework-used-software-supply-chain-attack-affecting-hundreds/",
+        },
+        {
+          label: "The Hacker News: Suspected AI agent exploits critical Citrix NetScaler flaw CVE-2026-141110 (15 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html",
+        },
+        {
+          label: "BleepingComputer: Trend Micro discloses data breach after NemesIIS attacks (15 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/trend-micro-discloses-data-breach-after-nemesiis-attacks/",
+        },
+        {
+          label: "Socket: Bex CI/CD compromise disabled GitHub Actions log redaction to leak prod secrets (15 Dec 2026)",
+          url: "https://socket.dev/blog/bex-compromise",
+        },
+        {
+          label: "Oracle Critical Security Patch Update Advisory - December 2026 (305 fixes, CVSS 10.0 CVE-2026-78662)",
+          url: "https://www.oracle.com/security-alerts/cspudec2026.html",
+        },
+      ],
+    },
+  },
+  {
     id: "2026-12-15-apple-27-3-ga-347-cves-and-european-airline-phishing",
     date: "2026-12-15",
-    lastChanged: "2026-12-15",
-    verifiedAt: "2026-12-15",
+    lastChanged: "2026-12-16",
+    verifiedAt: "2026-12-16",
     title: "Apple ships 27.3 updates fixing 347 flaws across iPhone, iPad, Mac, and Xcode; European airline breaches spark phishing risk",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-15" }],
@@ -161,6 +314,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       "CVE-2026-132383",
       "CVE-2026-132480",
       "CVE-2026-113930",
+      "CVE-2026-65352",
     ],
     affects: [
       "ios",
@@ -187,7 +341,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "All unpatched iOS/iPadOS (< 27.3), macOS (< 27.3 / < 26.7.4 / < 15.8.4), Safari (< 27.3), watchOS/tvOS/visionOS (< 27.3), and Xcode (< 27.3) installations; UK/European airline customers exposed to high-trust booking-reference phishing and credential stuffing.",
       whatChanged:
-        "Added 15 Dec 2026 (Rev 20): Apple 27.3 GA landed Mon 14 Dec with 347 unique CVEs across 10 advisories, flipping familyActionRequired: true; added UK/European airline breach phishing warning (APEXX Global / Ryanair / Jet2 / Virgin Atlantic / Wizz Air) and Barnes & Noble/Yotpo note.",
+        "Added 15 Dec 2026 (Rev 20): Apple 27.3 GA landed Mon 14 Dec with 347 unique CVEs across 10 advisories, flipping familyActionRequired: true; added UK/European airline breach phishing warning (APEXX Global / Ryanair / Jet2 / Virgin Atlantic / Wizz Air) and Barnes & Noble/Yotpo note. Updated 16 Dec 2026 (Rev 21): researchers noted iOS 27.3 reintroduced a privacy regression (CVE-2026-65352) where WebTransport can leak a device's real IP address even with iCloud Private Relay turned on (Lockdown Mode mitigates; still upgrade immediately for the 347 security fixes).",
       verificationSteps: [
         "On iPhone and iPad: open Settings -> General -> Software Update and verify iOS / iPadOS 27.3 (build 24C69 / 24C6069) is installed.",
         "On Mac: open System Settings -> General -> Software Update and verify macOS Golden Gate 27.3 (26C62), or Tahoe 26.7.4 / Sequoia 15.8.4 plus Safari 27.3.",
@@ -228,6 +382,10 @@ export const LOG_ENTRIES: LogEntry[] = [
           label: "BleepingComputer: Barnes & Noble discloses customer data breach via Yotpo (14-15 Dec 2026)",
           url: "https://www.bleepingcomputer.com/news/security/barnes-and-noble-discloses-data-breach-exposing-customer-info/",
         },
+        {
+          label: "The Hacker News: Apple iOS 27.3 reintroduces iCloud Private Relay WebTransport IP leak (CVE-2026-65352, 15 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+        },
       ],
     },
   },
@@ -263,7 +421,7 @@ export const LOG_ENTRIES: LogEntry[] = [
     ],
     ste100: {
       whatToDo:
-        "If you do not write code, run AI coding agents, or use Mailbird on Windows, nothing for you to do here. Builders: check you never installed zotero-mcp-server 0.18.1 or claude-code-privacy-guard, never expose Vite dev servers with --host on untrusted networks (confirm Vite is patched), bump Python urllib3 to 2.8.1 today, and prepare for today's scheduled Next.js 16.5.x 8-High security release. Windows Mailbird Next 4.38.2 users must upgrade to 4.39.1 and rotate passwords.",
+        "If you do not write code, run AI coding agents, or use Mailbird on Windows, nothing for you to do here. Builders: check you never installed zotero-mcp-server 0.18.1 or claude-code-privacy-guard, never expose Vite dev servers with --host on untrusted networks (confirm Vite is patched), bump Python urllib3 to 2.8.1 today, and upgrade Next.js to 16.5.2 (see 16 Dec entry above). Windows Mailbird Next 4.38.2 users must upgrade to 4.39.1 and rotate passwords.",
       whatHappened:
         "Across 14-15 Dec, attackers directly targeted AI developer workstations and core developer dependencies. Compromised maintainer credentials were used to push a trojanized official release of zotero-mcp-server (0.18.1, 10k+ weekly PyPI downloads) that drops macOS and Windows malware automatically when Claude Desktop or Cursor starts the MCP server. Meanwhile, Lupovis documented active Vite CVE-2026-140097 exploitation installing an in-memory /_sw_rpc backdoor built specifically to harvest Claude Code (including macOS Keychain), OpenAI Codex, Google Antigravity, Gemini CLI, .env, AWS, Docker, and Kubernetes credentials. On the dependency side, urllib3 2.8.1 shipped today fixing 3 High + 1 Medium CVEs (including two streaming memory-exhaustion flaws bypassing byte caps), node-forge 1.4.5 patched 16 advisories, Mailbird Next 4.38.2 Windows installers were trojanized, the 600k-install WordPress Popup Maker plugin notification feed was poisoned, and Python fastcore CVE-2026-65320 remained unpatched 5 months after disclosure.",
       whoIsAffected:
@@ -275,7 +433,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "Developer Macs and Windows machines running unpinned MCP servers (specifically zotero-mcp-server 0.18.1), network-exposed unpatched Vite dev servers, or Mailbird Next 4.38.2; Python services streaming untrusted HTTP responses with urllib3 < 2.8.1 or extracting TARs with fastcore; WordPress sites on Popup Maker <= 1.24.0.",
       whatChanged:
-        "Added 15 Dec 2026 (Rev 20): captures the zotero-mcp-server 0.18.1 official PyPI/GitHub hijack, Lupovis's Vite /_sw_rpc AI-agent credential stealer, urllib3 2.8.1 (4 CVEs / 3 High), node-forge 1.4.5 (16 advisories), Mailbird Next 4.38.2 trojanized installer, Popup Maker WP feed poison, and unpatched fastcore CVE-2026-65320.",
+        "Added 15 Dec 2026 (Rev 20): captures the zotero-mcp-server 0.18.1 official PyPI/GitHub hijack, Lupovis's Vite /_sw_rpc AI-agent credential stealer, urllib3 2.8.1 (4 CVEs / 3 High), node-forge 1.4.5 (16 advisories), Mailbird Next 4.38.2 trojanized installer, Popup Maker WP feed poison, and unpatched fastcore CVE-2026-65320. Updated 16 Dec 2026 (Rev 21): Next.js 16.5.2 / 15.5.31 has now shipped (see 16 Dec Builders entry above).",
       verificationSteps: [
         "Audit installed MCP servers and Python/npm global installs: verify zotero-mcp-server 0.18.1 and claude-code-privacy-guard are absent, and pin MCP server versions instead of using unpinned npx/uvx latest.",
         "Confirm all Vite lockfiles are >= 6.4.6 / >= 7.3.8 / >= 8.3.7 and verify dev servers bind strictly to 127.0.0.1 (never --host / 0.0.0.0 on shared networks); if an exposed Vite server ran unpatched since Nov 15, rotate Claude/Codex/Gemini/AWS/SSH credentials.",
@@ -319,8 +477,8 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-13-gpt-6-3-astra-nspm-19-artex-ransomware-vite-ledger",
     date: "2026-12-13",
-    lastChanged: "2026-12-15",
-    verifiedAt: "2026-12-15",
+    lastChanged: "2026-12-16",
+    verifiedAt: "2026-12-16",
     title: "AI-cyber hits federal systems, self-spreading NemesIIS worm & Etherscan breach: GPT-6.3 Astra, NSPM-19, ARTEX, Vite KEV, and Ledger wallets",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-13" }],
@@ -359,7 +517,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "Ledger hardware wallets that signed multiple transactions with affected Bitcoin Taproot (app < 2.6.0) or Kaspa/Qtum/Acre/Babylon Vault/Core/Hashi/Solar apps; unpatched Vite (< 6.4.6 / < 7.3.8 / < 8.3.8) and Next.js 16.4.x apps ahead of Tue 15 Dec; internet-facing IIS, Exchange, Visual Studio IIS Express, and Magnolia CMS hosts; US state unemployment systems. Consumer Apple 27.3 GA remains pending (expected Mon 14 Dec).",
       whatChanged:
-        "Updated 15 Dec 2026 (Rev 20): ESET disclosed a self-spreading NemesIIS worm ('NemesIIS Autohunt', 512-thread /16 scanner across 74 countries), Etherscan confirmed server breaches via NemesIIS + IIS2Bleed (3,374+ compromised hosts tallied by Huntress; 263k+ exploit attempts; dozens of US government sites hit per Ars Technica), and Europol's 13-country 'Operation Dystopia' seized 300+ Akira ransomware servers/domains (positive counter-signal). Exchange CVE-2026-145693 remains unpatched.",
+        "Updated 15 Dec 2026 (Rev 20): ESET disclosed a self-spreading NemesIIS worm ('NemesIIS Autohunt', 512-thread /16 scanner across 74 countries), Etherscan confirmed server breaches via NemesIIS + IIS2Bleed (3,374+ compromised hosts tallied by Huntress; 263k+ exploit attempts; dozens of US government sites hit per Ars Technica), and Europol's 13-country 'Operation Dystopia' seized 300+ Akira ransomware servers/domains (positive counter-signal). Exchange CVE-2026-145693 remains unpatched. Updated 16 Dec 2026 (Rev 21): Ledger published its technical postmortem attributing the Taproot signing flaw to biased lower nonce bits in cx_bn_rng(), while a separate Fraunhofer SIT / Ruhr University Bochum study (arXiv:2612.18307) recovered 678 Bitcoin Taproot keys holding 102.83 BTC from biased BIP340 nonces; Trend Micro also disclosed a NemesIIS breach (see 16 Dec Builders entry).",
       verificationSteps: [
         "If you hold crypto on a Ledger hardware wallet, check Ledger Live for OS + app updates (Bitcoin app >= 2.6.0 and latest builds for Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, Solar) and audit whether any Taproot (bc1p) or affected addresses signed transactions before updating.",
         "Check all JavaScript lockfiles (package-lock.json, pnpm-lock.yaml, yarn.lock) for Vite versions: confirm >= 6.4.6, >= 7.3.8, or >= 8.3.8 ahead of Monday's CISA KEV deadline.",
@@ -421,6 +579,14 @@ export const LOG_ENTRIES: LogEntry[] = [
         {
           label: "BleepingComputer: Europol Operation Dystopia disrupts Akira ransomware across 300+ servers/domains (14 Dec 2026)",
           url: "https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/",
+        },
+        {
+          label: "Ledger: OS Randomness & Signatures Technical Report (cx_bn_rng nonce bias postmortem, 15 Dec 2026)",
+          url: "https://www.ledger.com/blog-os-randomness-signatures-technical-report",
+        },
+        {
+          label: "arXiv:2612.18307 (Fraunhofer SIT / RUB): Recovering 678 Bitcoin Taproot keys (102.83 BTC) from biased BIP340 nonces (Dec 2026)",
+          url: "https://arxiv.org/abs/2612.18307",
         },
       ],
     },
@@ -713,9 +879,9 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-03-emergency-pqc-acceleration",
     date: "2026-12-03",
-    lastChanged: "2026-12-15",
-    verifiedAt: "2026-12-15",
-    title: "All 4 root programs lock 15 Mar 2027 P-256 CA cutoff; Let's Encrypt ML-DSA keys live in prod; 298 cryptographers protest lab bans",
+    lastChanged: "2026-12-16",
+    verifiedAt: "2026-12-16",
+    title: "All 4 root programs lock 15 Mar 2027 P-256 CA cutoff; Let's Encrypt ML-DSA keys live in prod; 305 cryptographers protest lab bans",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-03" }],
     audience: "everyone",
@@ -736,7 +902,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "All classical asymmetric public-key cryptography (especially 256-bit ECC / P-256 first, plus RSA and Ed25519/X25519) over the coming months and years, with Harvest Now, Decrypt Later (HNDL) confidentiality risk active today on non-PQC transport. Symmetric encryption (AES-256), hashes (SHA-256/384), and HMAC-SHA256 (including HS256 JWTs) are unaffected. Among consumer messengers: Signal (PQXDH/SPQR) and Apple iMessage (PQ3) are already PQ-protected; WhatsApp is not yet PQ.",
       whatChanged:
-        "Updated 15 Dec 2026 (Rev 20): Let's Encrypt enabled post-quantum ML-DSA-44 ACME account keys in production (14 Dec 18:55 UTC) and enabled hybrid PQ TLS (mlkem768x25519) on its staging API (prod early Jan 2027); cryptography-letter.ai grew to 298 signatories (still no Anthropic/OpenAI public response and no CIRG Statement #2); Tailscale shipped v1.106.6 (non-security IPv4 bugfix).",
+        "Updated 15 Dec 2026 (Rev 20): Let's Encrypt enabled post-quantum ML-DSA-44 ACME account keys in production (14 Dec 18:55 UTC) and enabled hybrid PQ TLS (mlkem768x25519) on its staging API (prod early Jan 2027); Tailscale shipped v1.106.6 (non-security IPv4 bugfix). Updated 16 Dec 2026 (Rev 21): cryptography-letter.ai reached 305 signatories (still no public response from Anthropic or OpenAI, and no CIRG Statement #2).",
       verificationSteps: [
         "Verify your public HTTPS endpoints negotiate TLS 1.3 with hybrid X25519MLKEM768 (default on Cloudflare, Google Cloud Load Balancers, and modern Chrome/Safari/Firefox; check no SSL policy defers PQC).",
         "Inspect your TLS certificate chains for ECDSA P-256 CA keys ahead of Apple's 15 Jan subscriber cutoff, Windows' 23 Feb root removal, and the unanimous 15 March 2027 Chrome/Edge/Firefox/Apple/Android block (managed RSA chains from GTS / Cloudflare / Let's Encrypt are unaffected; custom or pinned ECDSA P-256 chains must migrate).",
@@ -757,7 +923,7 @@ export const LOG_ENTRIES: LogEntry[] = [
           url: "https://blog.cloudflare.com/pq-your-domain/",
         },
         {
-          label: "Cryptographers' Open Letter on AI Cryptanalysis Safeguards (298 signatories, 11-14 Dec 2026)",
+          label: "Cryptographers' Open Letter on AI Cryptanalysis Safeguards (305 signatories, 11-16 Dec 2026)",
           url: "https://cryptography-letter.ai/",
         },
         {
@@ -1494,7 +1660,7 @@ export interface CryptoStandardRow {
 }
 
 export const CRYPTO_STANDARDS_META = {
-  verifiedDate: "2026-12-15",
+  verifiedDate: "2026-12-16",
   footnote:
     "Not shown: symmetric encryption and hashes (AES-256, ChaCha20, SHA-256) remain quantum-safe with 256-bit keys and digests. NIST is also finalizing two backup standards not yet published as of December 2026: FN-DSA (FIPS 206, based on Falcon, compact lattice signatures) and HQC (code-based backup KEM selected March 2025, expected around 2027).",
 };
