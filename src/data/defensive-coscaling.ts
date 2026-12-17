@@ -65,13 +65,13 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 21,
+  revision: 22,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-16T07:05:00Z",
-  lastUpdatedDisplay: "2026-12-16",
+  lastUpdated: "2026-12-17T09:40:00Z",
+  lastUpdatedDisplay: "2026-12-17",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -144,10 +144,198 @@ export const REPUTABLE_TRACKERS: SourceLink[] = [
 
 export const LOG_ENTRIES: LogEntry[] = [
   {
+    id: "2026-12-17-arc-shutdown-browser-parity-bsi-keenadu-resy",
+    date: "2026-12-17",
+    lastChanged: "2026-12-17",
+    verifiedAt: "2026-12-17",
+    title: "Arc browser shuts down 22 Dec (stuck unpatched); Brave ships Chromium parity while Edge & Opera lag; Germany BSI pushes Keenadu tablet alerts; Resy outage",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-17" }],
+    audience: "everyone",
+    familyActionRequired: false,
+    cves: [],
+    affects: ["arc", "edge", "opera", "brave", "chrome", "android-tablets", "consumer-phishing"],
+    ste100: {
+      whatToDo:
+        "If you already relaunched Chrome (159.0.8154.107/.108) and installed Apple 27.3, you are in good shape. If anyone in the family still uses the Arc browser, export bookmarks and passwords and switch browsers before 22 December. Brave users should update to v1.101.66 today; Edge and Opera desktop users are still waiting on Chromium patches and can use Chrome, Brave, or Firefox in the meantime. Avoid cheap uncertified off-brand Android tablets (if a tablet shows a German BSI / Keenadu warning, disconnect Wi-Fi and stop signing into accounts on it). Watch out for fake Resy restaurant reservation emails or texts after yesterday's outage.",
+      whatHappened:
+        "Browser patch gaps widened on 16-17 Dec after Google's 236-flaw Chrome update. Brave shipped full Chromium 159.0.8154.107 parity in v1.101.66, but Microsoft Edge Desktop (159.0.4402.55) and Opera Desktop (still on Chromium .59 despite a UI release) have not yet shipped the fixes, and Arc (also stuck on .59) is shutting down permanently on 22 December. Separately, Germany's cyber agency (BSI) disrupted the 'Keenadu' botnet and pushed direct on-screen compromise warnings onto infected low-cost Android tablets whose factory firmware contains a backdoor that survives factory resets. American Express's dining platform Resy was also taken offline for over 7 hours on 16 Dec after 'suspicious activity', creating holiday phishing risk.",
+      whoIsAffected:
+        "Anyone still browsing with Arc (shutting down 22 Dec), Microsoft Edge Desktop, Opera Desktop, or un-updated Brave; households with cheap uncertified off-brand Android tablets; and diners with Resy accounts.",
+    },
+    technical: {
+      mechanism:
+        "Four consumer-facing updates landed across 16-17 Dec 2026. (1) Chromium 159.0.8154.107/.108 parity tracker: Brave Desktop v1.101.66 (16 Dec 06:05 UTC) shipped full Chromium 159.0.8154.107 parity plus DBSC cross-site iframe partitioning, .onion Origin header leak, and Leo AI tab-leak fixes. Microsoft Edge Desktop remains on 159.0.4402.55 (security fix still in progress per Edge release notes; Edge mobile 159.0.4402.56 predates .107). Opera Desktop 142.0.6098.45 (16 Dec) shipped UI fixes only with no Chromium bump (still 159.0.8154.59). Arc (macOS v1.177.0 / Windows, 10 Dec) remains stuck on 159.0.8154.59 and The Browser Company is shutting Arc down on 22 Dec 2026. Meanwhile Google started Early Stable rollout of Chrome 160 (160.0.8195.44/.45 Win/Mac, 160.0.8195.60 Android) for a small percentage of users. (2) Germany BSI Keenadu direct-to-device alert (16 Dec): BSI disrupted Keenadu C2 infrastructure and used the backdoor's own channel to display on-screen compromise notifications on infected low-cost Android tablets. Because Keenadu is embedded in the read-only system partition during factory/supply-chain assembly, antivirus apps and factory resets cannot remove it. (3) Resy outage (16 Dec): American Express-owned Resy took resy.com, its consumer app, and ResyOS offline for >7 hours as a precaution after detecting suspicious activity (Tock unaffected; no customer breach confirmed yet). (4) Apple follow-up: no iOS 27.3.1 or Rapid Security Response has shipped yet for the iOS 27.3 iCloud Private Relay WebTransport IP-leak regression (CVE-2026-65352).",
+      blastRadius:
+        "Arc users losing browser support on 22 Dec while already 236 Chromium CVEs behind; Edge Desktop and Opera Desktop users browsing untrusted sites prior to .107 parity; buyers of low-cost uncertified Android tablets infected with firmware-level Keenadu malware; Resy diners targeted by holiday reservation-reconfirmation phishing.",
+      whatChanged:
+        "Added 17 Dec 2026 (Rev 22): documents Arc's 22 Dec shutdown and Chromium parity status across Brave (patched), Edge and Opera (still pending), Germany BSI's direct-to-device Keenadu Android tablet firmware warnings, and the Resy outage phishing watch.",
+      verificationSteps: [
+        "If anyone in the household uses Arc, export bookmarks/passwords and switch to Chrome, Safari, Firefox, Brave, or Dia before 22 Dec 2026.",
+        "On Brave Desktop, verify version >= v1.101.66 (Chromium 159.0.8154.107). On Edge Desktop or Opera Desktop, check for an update past 159.0.4402.55 / Chromium 159.0.8154.59.",
+        "Check any off-brand Android tablets in the house for unexpected BSI/Keenadu warnings or uncertified Play Protect status (Play Store -> Settings -> About -> Play Protect certification).",
+        "Treat any unexpected Resy reservation-reconfirmation email, SMS, or card-update link as phishing; check bookings only inside the official Resy app.",
+      ],
+      recommendedActions: [
+        "Migrate completely off Arc before 22 Dec 2026 so you are not browsing on an abandoned engine.",
+        "Update Brave to v1.101.66 today, and prefer Chrome (>= 159.0.8154.107), Brave, Safari 27.3, or Firefox (>= 162.0.1) until Edge and Opera ship Chromium .107 parity.",
+        "Do not enter primary email or banking credentials on uncertified budget Android tablets; if a Keenadu alert appears, disconnect Wi-Fi and replace or reflash from a verified manufacturer image.",
+      ],
+      sources: [
+        {
+          label: "Brave Browser Release v1.101.66 (Chromium 159.0.8154.107 parity, 16 Dec 2026)",
+          url: "https://github.com/brave/brave-browser/releases/tag/v1.101.66",
+        },
+        {
+          label: "Arc Release Notes (22 Dec 2026 shutdown & Chromium 159.0.8154.59 status)",
+          url: "https://resources.arc.net/hc/en-us/articles/20498293324823-Arc-for-macOS-2024-2026-Release-Notes",
+        },
+        {
+          label: "Microsoft Edge Security Release Notes (Desktop 159.0.4402.55 parity pending)",
+          url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security",
+        },
+        {
+          label: "Germany BSI Advisory: Keenadu Android Tablet Firmware Backdoor (16 Dec 2026)",
+          url: "https://www.bsi.bund.de/DE/Themen/Verbraucherinnen-und-Verbraucher/Cyber-Sicherheitslage/Methoden-der-Cyber-Kriminalitaet/Botnetze/Steckbriefe-aktueller-Botnetze/Steckbriefe/Keenadu/keenadu_node.html",
+        },
+        {
+          label: "The Hacker News: Germany sends on-screen security alerts to Keenadu-infected Android tablets (16 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html",
+        },
+        {
+          label: "BleepingComputer: Resy dining reservation service taken offline after security incident (16 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/resy-dining-reservation-service-taken-offline-after-security-incident/",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-17-22-cisa-kevs-dirty-wrap-redis-ci-deepmind-titanium",
+    date: "2026-12-17",
+    lastChanged: "2026-12-17",
+    verifiedAt: "2026-12-17",
+    title: "Builders: CISA adds 22 KEVs in one day; Linux 'Dirty Wrap' local root; Redis & Julia CI breaches; Barracuda/Drupal zero-days; PHP critical drop today; DOJ ARTEX breach & DeepMind Gemini Titanium",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-17" }],
+    audience: "builders",
+    familyActionRequired: false,
+    cves: [
+      "CVE-2026-131524",
+      "CVE-2026-142383",
+      "CVE-2026-145705",
+      "CVE-2026-120017",
+      "CVE-2026-41225",
+      "CVE-2026-58072",
+      "CVE-2026-58073",
+      "CVE-2026-86934",
+      "CVE-2025-29927",
+      "CVE-2026-145930",
+      "CVE-2026-151754",
+      "CVE-2026-154269",
+      "CVE-2026-149228",
+      "CVE-2026-145683",
+    ],
+    affects: [
+      "cisco-asa-ftd",
+      "fortinet-fortiweb",
+      "iis",
+      "sap-netweaver",
+      "veeam",
+      "f5-big-ip",
+      "nextjs",
+      "linux-kernel",
+      "redis",
+      "barracuda-esg",
+      "drupal",
+      "php",
+      "pgbouncer",
+      "fastapi",
+    ],
+    ste100: {
+      whatToDo:
+        "If you do not run servers or write code, nothing for you to do here. Builders: check the 22-CVE CISA KEV surge immediately (especially Cisco ASA/FTD, FortiWeb, Windows IIS2Bleed, SAP NetWeaver, Veeam, F5, and Next.js), patch Linux hosts against the 'Dirty Wrap' local root exploit (or blacklist the kTLS tls module), rotate packages.redis.io APT/RPM signing keys if you install Redis from Redis's Linux repos, patch Barracuda ESG / Drupal / PgBouncer / FastAPI python-multipart (0.0.35), and watch for today's 14:00-14:30 UTC Critical PHP security release.",
+      whatHappened:
+        "Across 16-17 Dec, active exploitation and offensive/defensive AI capability both surged again. CISA added 22 vulnerabilities to its Known Exploited list in a single day (18 due in 3 days under BOD 26-04), including CVSS 10.0 flaws in Cisco firewalls and SAP NetWeaver, FortiWeb persistent backdoors, Windows IIS2Bleed, and Next.js's middleware bypass. Researchers also publicly disclosed 'Dirty Wrap', an LLM-discovered Linux kernel bug affecting every kernel since 2018 (v4.20 through v7.4-rc6) that lets local users overwrite read-only files for root and container escape. On the supply-chain side, Redis disclosed a GitHub account hijack that exposed its packages.redis.io Linux package-signing key (rotated to AWS KMS; no tampered packages confirmed), and Julia disclosed an AI-assisted CI secrets breach. Active zero-days hit Barracuda ESG and Drupal JSON:API, PHP pre-announced a Critical release for 14:00 UTC today, PgBouncer fixed 10 flaws up to CVSS 9.9, FastAPI's python-multipart patched a CPU DoS, US DOJ confirmed an ARTEX/NemesIIS breach of a legacy alert system, and Google DeepMind unveiled Gemini Titanium (100+ zero-days found by early testers, gated via Fairwind Beacon).",
+      whoIsAffected:
+        "Ops teams and developers running Cisco ASA/FTD, FortiWeb, Windows IIS, SAP NetWeaver, Veeam, F5 BIG-IP, Next.js, Linux servers/containers (kernels 4.20 to 7.4-rc6), Linux hosts pulling from packages.redis.io, Barracuda ESG, Drupal with JSON:API, PHP 8.2-8.6, self-hosted PgBouncer < 1.26.2, or FastAPI/Starlette backends with python-multipart < 0.0.35.",
+    },
+    technical: {
+      mechanism:
+        "Five high-signal builder waves hit across 16-17 Dec 2026. (1) CISA KEV +22 single-day surge (16 Dec 20:17 UTC, catalog 2026.12.16, count 1,850; 18 due 19 Dec under BOD 26-04 with mandatory forensic triage, 4 due 30 Dec): 8 new-2026 CVEs led by Cisco Secure Firewall ASA & FTD CVSS 10.0 unauth VPN RCE CVE-2026-131524 (advisory published 16 Dec), SAP NetWeaver AS ABAP CVSS 10.0 SAML 2.0 signature bypass CVE-2026-120017 (automated exploitation disclosed by Onapsis 16 Dec), Fortinet FortiWeb CVSS 9.8 GUI path traversal CVE-2026-142383 (active exploitation planting persistent admin backdoors that survive patching), Microsoft Windows HTTP.sys IIS2Bleed CVE-2026-145705 (MSRC Rev 1.1 confirmed active exploitation 16 Dec), Veeam Service Provider Console CVE-2026-58072 (9.0) & CVE-2026-58073 (9.5), F5 BIG-IP CVE-2026-41225, and Claris FileMaker Server CVE-2026-86934 (9.1) - plus 14 legacy 2022-2025 CVEs newly confirmed exploited, notably Vercel Next.js middleware bypass CVE-2025-29927 (added 24h after Vercel reclassified middleware/Proxy bypasses as non-security bugs), Argo CD, Apache HTTP Server, Tomcat, Grafana, Zyxel, Apple, and Chromium. (2) Linux Kernel 'Dirty Wrap' (CVE-2026-145930, CVSS 7.8, disclosed 16 Dec): LLM-discovered kTLS (net/tls/tls_sw.c) page-cache overwrite allowing unprivileged local users to overwrite read-only binaries in RAM for host root (and container escape on AWS Ubuntu 22.04/24.04 & SLES 16.1). Affects all kernels v4.20 (2018) through v7.4-rc6 across 6 major distros in default config; fixed upstream 14 Dec (6.1.195, 6.6.165, 6.12.122, 6.18.68, 7.3.9) and Debian Trixie DSA-6716-1 (6.12.122-1, 16 Dec); interim mitigation: blacklist/unload the tls kernel module. (3) CI/CD compromises: Redis (disclosed 16 Dec) reported two hijacked engineer GitHub accounts (13-14 Dec) pushed 27 secret-dumping workflows across 9 public repos (RediSearch, RedisJSON, memtier_benchmark, etc.), exposing 8.4 MB from 26 managed DB backups and the packages.redis.io APT/RPM signing key (now rotated to AWS KMS; no tampered packages confirmed, Docker Hub images and PyPI/npm clients untouched). Julia Language (16 Dec) disclosed a suspected AI-assisted breach of legacy CI secrets hunting AWS Bedrock inference (revoked; artifacts verified untouched). (4) Active zero-days & stack drops: Barracuda ESG zero-day unauth OS command injection RCE CVE-2026-151754 (CVSS 9.2; actively exploited with persistence surviving patching; fix BNSF-40690 / 9.4.0.033); Drupal Core JSON:API actively exploited restricted-data leak CVE-2026-154269 / SA-CORE-2026-020 (fix 12.0.1 / 11.5.1 / 11.4.15 / 10.6.24); PHP 8.2-8.6 Critical security release pre-announced 16 Dec for today 17 Dec 14:00-14:30 UTC; PgBouncer 10 CVEs up to CVSS 9.9 (cross-client SQL injection CVE-2026-145683, SCRAM/LDAP/md5 auth bypasses; fixed 1.26.2; self-hosted PgBouncer only); FastAPI/Starlette python-multipart linear CPU DoS CVE-2026-149228 / GHSA-qj86-fwff-p8c8 bypassing MAX_FIELDS (fixed 0.0.35, 17 Dec 07:51 UTC) alongside new FastAPI-themed PyPI infostealers (httpx-retry-kit, request-id-logging, ttl-cache-py) and npm malware (@reachdog/mcp, codegoblin-darwin-arm64). Note: pdfminer.six (CVE-2026-152863/152864), axios (PR #11538), fastcore (2.3.24), and Exchange OWA zero-day CVE-2026-145693 all remain unpatched upstream. (5) AI offense & defense inflection: Forbes / Gambit Security / DOJ confirmed attackers using the ARTEX agentic AI framework exploited NemesIIS (CVE-2026-142748) to breach a legacy US DOJ emergency alert system as part of an 80-100+ federal server wave (DOJ, NASA, DOE, USPTO). On defense, Google DeepMind unveiled Gemini Titanium (16 Dec; early testers found 100+ zero-days including in Chromium), gated exclusively through Fairwind Beacon for vetted critical-infrastructure defenders and allied governments.",
+      blastRadius:
+        "Internet-exposed Cisco ASA/FTD, FortiWeb, Windows IIS, SAP NetWeaver, Veeam, F5 BIG-IP, Barracuda ESG, Drupal JSON:API, PHP 8.2-8.6, and legacy Next.js hosts; multi-tenant or container Linux hosts on unpatched kernels (v4.20 to v7.4-rc6) with kTLS enabled; Linux servers pulling from packages.redis.io; self-hosted PgBouncer < 1.26.2; and FastAPI/Starlette services on python-multipart < 0.0.35.",
+      whatChanged:
+        "Added 17 Dec 2026 (Rev 22): captures CISA's 22-CVE single-day KEV surge, Linux Dirty Wrap (CVE-2026-145930), Redis and Julia CI compromises, Barracuda ESG and Drupal zero-days, today's 14:00 UTC Critical PHP drop, PgBouncer 1.26.2, python-multipart 0.0.35, the US DOJ ARTEX/NemesIIS breach, and DeepMind's Gemini Titanium launch.",
+      verificationSteps: [
+        "Audit edge and enterprise infrastructure against CISA's 16 Dec 22-CVE KEV batch (especially Cisco ASA/FTD CVE-2026-131524, FortiWeb CVE-2026-142383, Windows IIS2Bleed CVE-2026-145705, SAP NetWeaver CVE-2026-120017, Veeam, F5, and Next.js CVE-2025-29927).",
+        "Check Linux host kernels (uname -r) against Dirty Wrap fixes (6.1.195 / 6.6.165 / 6.12.122 / 6.18.68 / 7.3.9 or Debian DSA-6716-1); if a reboot must wait, check whether the tls kernel module is loaded.",
+        "Check Dockerfiles and Linux servers for packages.redis.io APT/RPM repo configs and rotate to Redis's new AWS KMS signing key if present.",
+        "Check Python lockfiles for python-multipart < 0.0.35 (FastAPI/Starlette) and verify no developer installed lookalike PyPI packages (httpx-retry-kit, request-id-logging, ttl-cache-py) or malicious npm @reachdog/mcp.",
+        "If running Barracuda ESG, Drupal with JSON:API, self-hosted PgBouncer (< 1.26.2), or PHP 8.2-8.6, verify patches today (and watch php.net at 14:00-14:30 UTC).",
+      ],
+      recommendedActions: [
+        "Patch and run forensic triage on any exposed Cisco ASA/FTD, FortiWeb, Barracuda ESG, Windows IIS, SAP NetWeaver, or Veeam host (FortiWeb, Barracuda, and NemesIIS/IIS2Bleed persistence survives patching alone).",
+        "Patch Linux host kernels for Dirty Wrap (CVE-2026-145930) or blacklist the tls module as an interim mitigation on multi-tenant/container hosts.",
+        "Rotate packages.redis.io repo signing keys on Linux hosts using Redis's official APT/RPM repos.",
+        "Bump python-multipart to >= 0.0.35 on FastAPI/Starlette backends, upgrade PgBouncer to 1.26.2 if self-hosted, and patch Drupal/PHP promptly today.",
+      ],
+      sources: [
+        {
+          label: "CISA Alert: 22 Known Exploited Vulnerabilities Added to KEV (16 Dec 2026, BOD 26-04 due 19/30 Dec)",
+          url: "https://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds-22-known-exploited-vulnerabilities-catalog",
+        },
+        {
+          label: "Cisco Security Advisory: ASA & FTD VPN RCE CVE-2026-131524 (CVSS 10.0, 16 Dec 2026)",
+          url: "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV",
+        },
+        {
+          label: "oss-security: Linux Kernel 'Dirty Wrap' kTLS local root CVE-2026-145930 (16 Dec 2026)",
+          url: "https://www.openwall.com/lists/oss-security/2026/12/16/3",
+        },
+        {
+          label: "Debian DSA-6716-1: Linux kernel 6.12.122-1 fixing Dirty Wrap & 121 CVEs (16 Dec 2026)",
+          url: "https://security-tracker.debian.org/tracker/DSA-6716-1",
+        },
+        {
+          label: "Redis Blog: Security incident in Redis development systems & signing-key rotation (16 Dec 2026)",
+          url: "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+        },
+        {
+          label: "Barracuda Trust: ESG Zero-Day RCE CVE-2026-151754 (CVSS 9.2, 16 Dec 2026)",
+          url: "https://trust.barracuda.com/security/cve-2026-151754",
+        },
+        {
+          label: "Drupal SA-CORE-2026-020: JSON:API actively exploited flaw CVE-2026-154269 (16 Dec 2026)",
+          url: "https://www.drupal.org/sa-core-2026-020",
+        },
+        {
+          label: "php.announce #520: Critical PHP 8.2-8.6 security release scheduled 17 Dec 2026 14:00-14:30 UTC",
+          url: "https://news-web.php.net/php.announce/520",
+        },
+        {
+          label: "GHSA-qj86-fwff-p8c8: python-multipart CPU DoS CVE-2026-149228 (fixed 0.0.35, 17 Dec 2026)",
+          url: "https://github.com/Kludex/python-multipart/security/advisories/GHSA-qj86-fwff-p8c8",
+        },
+        {
+          label: "PgBouncer 1.26.2 Changelog (10 CVEs up to CVSS 9.9, published 15-16 Dec 2026)",
+          url: "https://www.pgbouncer.org/changelog.html#pgbouncer-126x",
+        },
+        {
+          label: "The Hacker News: Hackers breach US Justice Department alert system via ARTEX + NemesIIS (17 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html",
+        },
+        {
+          label: "Google DeepMind: Fairwind Program & Gemini Titanium for critical-infrastructure defenders (16 Dec 2026)",
+          url: "https://deepmind.google/fairwind-program/",
+        },
+      ],
+    },
+  },
+  {
     id: "2026-12-16-chrome-159-236-fixes-firefox-162-0-1-redsys-cards",
     date: "2026-12-16",
-    lastChanged: "2026-12-16",
-    verifiedAt: "2026-12-16",
+    lastChanged: "2026-12-17",
+    verifiedAt: "2026-12-17",
     title: "Chrome 159.0.8154.107/.108 patches 236 flaws (22 Critical; 738 Chrome fixes in 14 days), Firefox 162.0.1 ships, and Redsys exposes 500k payment cards",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-16" }],
@@ -169,7 +357,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "Every un-relaunched Chrome / Chromium desktop and mobile session prior to 159.0.8154.107, Firefox prior to 162.0.1, headless Chromium/Playwright containers and Electron apps awaiting Chromium 159.0.8154.107, plus cardholders who manually typed card numbers into Redsys-backed Spanish merchants in late November.",
       whatChanged:
-        "Added 16 Dec 2026 (Rev 21): Chrome 159.0.8154.107/.108 shipped late 15 Dec with 236 fixes (22 Critical / 196 High; 738 fixes in 14 days) alongside Firefox 162.0.1 and the Redsys 500k payment-card breach, setting familyActionRequired: true alongside Apple 27.3.",
+        "Added 16 Dec 2026 (Rev 21): Chrome 159.0.8154.107/.108 shipped late 15 Dec with 236 fixes (22 Critical / 196 High; 738 fixes in 14 days) alongside Firefox 162.0.1 and the Redsys 500k payment-card breach, setting familyActionRequired: true alongside Apple 27.3. Updated 17 Dec 2026 (Rev 22): Brave v1.101.66 shipped Chromium .107 parity, Chrome 160 Early Stable (160.0.8195.44/.45) began rolling out, while Edge Desktop (159.0.4402.55) and Opera (.59) remain unpatched and Arc shuts down 22 Dec (see 17 Dec entry above).",
       verificationSteps: [
         "Open chrome://settings/help on every Mac, Windows, or Linux machine and verify version >= 159.0.8154.107 (or 159.0.8154.108 on macOS/Windows) after relaunching.",
         "Check Android (Play Store) for Chrome 159.0.8154.107 and iOS (App Store) for Chrome 160.0.8195.43.",
@@ -300,7 +488,7 @@ export const LOG_ENTRIES: LogEntry[] = [
     id: "2026-12-15-apple-27-3-ga-347-cves-and-european-airline-phishing",
     date: "2026-12-15",
     lastChanged: "2026-12-16",
-    verifiedAt: "2026-12-16",
+    verifiedAt: "2026-12-17",
     title: "Apple ships 27.3 updates fixing 347 flaws across iPhone, iPad, Mac, and Xcode; European airline breaches spark phishing risk",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-15" }],
@@ -879,9 +1067,9 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-03-emergency-pqc-acceleration",
     date: "2026-12-03",
-    lastChanged: "2026-12-16",
-    verifiedAt: "2026-12-16",
-    title: "All 4 root programs lock 15 Mar 2027 P-256 CA cutoff; Let's Encrypt ML-DSA keys live in prod; 305 cryptographers protest lab bans",
+    lastChanged: "2026-12-17",
+    verifiedAt: "2026-12-17",
+    title: "All 4 root programs lock 15 Mar 2027 P-256 CA cutoff; Let's Encrypt ML-DSA MTCs hit staging; 324 cryptographers protest lab bans",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-03" }],
     audience: "everyone",
@@ -902,7 +1090,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "All classical asymmetric public-key cryptography (especially 256-bit ECC / P-256 first, plus RSA and Ed25519/X25519) over the coming months and years, with Harvest Now, Decrypt Later (HNDL) confidentiality risk active today on non-PQC transport. Symmetric encryption (AES-256), hashes (SHA-256/384), and HMAC-SHA256 (including HS256 JWTs) are unaffected. Among consumer messengers: Signal (PQXDH/SPQR) and Apple iMessage (PQ3) are already PQ-protected; WhatsApp is not yet PQ.",
       whatChanged:
-        "Updated 15 Dec 2026 (Rev 20): Let's Encrypt enabled post-quantum ML-DSA-44 ACME account keys in production (14 Dec 18:55 UTC) and enabled hybrid PQ TLS (mlkem768x25519) on its staging API (prod early Jan 2027); Tailscale shipped v1.106.6 (non-security IPv4 bugfix). Updated 16 Dec 2026 (Rev 21): cryptography-letter.ai reached 305 signatories (still no public response from Anthropic or OpenAI, and no CIRG Statement #2).",
+        "Updated 15 Dec 2026 (Rev 20): Let's Encrypt enabled post-quantum ML-DSA-44 ACME account keys in production (14 Dec 18:55 UTC) and enabled hybrid PQ TLS (mlkem768x25519) on its staging API (prod early Jan 2027); Tailscale shipped v1.106.6 (non-security IPv4 bugfix). Updated 17 Dec 2026 (Rev 22): Let's Encrypt launched post-quantum ML-DSA-44 Merkle Tree Certificates (MTCs) in staging via ACME profile mtcshortlived (16 Dec 18:14 UTC); UK NCSC published its 16 Dec PQC roadmap reaffirming the 1 Jan 2031 target for high-priority systems with Feb 2027 IPsec/PKI/TLS technical updates; Tailscale shipped v1.106.7 (Android startup bugfix); and cryptography-letter.ai climbed to 324 signatories (still no public response from Anthropic or OpenAI, and no CIRG Statement #2).",
       verificationSteps: [
         "Verify your public HTTPS endpoints negotiate TLS 1.3 with hybrid X25519MLKEM768 (default on Cloudflare, Google Cloud Load Balancers, and modern Chrome/Safari/Firefox; check no SSL policy defers PQC).",
         "Inspect your TLS certificate chains for ECDSA P-256 CA keys ahead of Apple's 15 Jan subscriber cutoff, Windows' 23 Feb root removal, and the unanimous 15 March 2027 Chrome/Edge/Firefox/Apple/Android block (managed RSA chains from GTS / Cloudflare / Let's Encrypt are unaffected; custom or pinned ECDSA P-256 chains must migrate).",
@@ -923,7 +1111,15 @@ export const LOG_ENTRIES: LogEntry[] = [
           url: "https://blog.cloudflare.com/pq-your-domain/",
         },
         {
-          label: "Cryptographers' Open Letter on AI Cryptanalysis Safeguards (305 signatories, 11-16 Dec 2026)",
+          label: "Let's Encrypt API Announcements: Merkle Tree Certificates (MTCs, ML-DSA-44) live in staging (16 Dec 2026)",
+          url: "https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759",
+        },
+        {
+          label: "UK NCSC: Supporting the UK through the migration to post-quantum cryptography (16 Dec 2026)",
+          url: "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography",
+        },
+        {
+          label: "Cryptographers' Open Letter on AI Cryptanalysis Safeguards (324 signatories, 11-17 Dec 2026)",
           url: "https://cryptography-letter.ai/",
         },
         {
@@ -1660,7 +1856,7 @@ export interface CryptoStandardRow {
 }
 
 export const CRYPTO_STANDARDS_META = {
-  verifiedDate: "2026-12-16",
+  verifiedDate: "2026-12-17",
   footnote:
     "Not shown: symmetric encryption and hashes (AES-256, ChaCha20, SHA-256) remain quantum-safe with 256-bit keys and digests. NIST is also finalizing two backup standards not yet published as of December 2026: FN-DSA (FIPS 206, based on Falcon, compact lattice signatures) and HQC (code-based backup KEM selected March 2025, expected around 2027).",
 };
@@ -1693,7 +1889,7 @@ export const CRYPTO_STANDARDS_ROWS: CryptoStandardRow[] = [
     ec: { status: "used", note: "ECDSA P-256 (all 4 root programs block Mar 2027) / P-384" },
     ed25519: { status: "none" },
     mlKem: { status: "none" },
-    mlDsa: { status: "early", note: "RFC 9881; WebPKI via MTCs (2027)" },
+    mlDsa: { status: "early", note: "RFC 9881; Let's Encrypt MTCs in staging (Dec 2026)" },
     slhDsa: { status: "early", note: "RFC 9909; too large for WebPKI" },
   },
   {
