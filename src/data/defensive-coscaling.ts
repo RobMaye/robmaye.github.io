@@ -65,13 +65,13 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 22,
+  revision: 23,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-17T09:40:00Z",
-  lastUpdatedDisplay: "2026-12-17",
+  lastUpdated: "2026-12-18T21:45:00Z",
+  lastUpdatedDisplay: "2026-12-18",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -143,6 +143,204 @@ export const REPUTABLE_TRACKERS: SourceLink[] = [
 ];
 
 export const LOG_ENTRIES: LogEntry[] = [
+  {
+    id: "2026-12-18-chrome-113-edge-72-1password-uk-hmrc-booking-breaches",
+    date: "2026-12-18",
+    lastChanged: "2026-12-18",
+    verifiedAt: "2026-12-18",
+    title: "Chrome 159.0.8154.112/.113 (754 fixes in 16 days) & Edge 159.0.4402.72 ship; 1Password extension leak; HMRC 8.5M & Booking.com passport breaches; Arc shuts down in 4 days",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-18" }],
+    audience: "everyone",
+    familyActionRequired: true,
+    cves: ["CVE-2026-155242", "CVE-2026-155243"],
+    affects: [
+      "chrome",
+      "edge",
+      "brave",
+      "opera",
+      "arc",
+      "1password",
+      "uk-consumers",
+      "booking-com",
+      "govee-iot",
+    ],
+    ste100: {
+      whatToDo:
+        "Relaunch Chrome today for version 159.0.8154.112 or .113 (and update Chrome on Android), update Microsoft Edge Desktop to 159.0.4402.72, update Brave to v1.101.67, and move off Arc before it shuts down permanently on Tuesday 22 December. If you use the 1Password browser extension, update to v8.12.50.20+ and tighten auto-lock / disable email autofill matching. In the UK, treat any unsolicited HMRC tax, bank, Booking.com, or retailer refund call/text as a scam (hang up and dial the number on your card or open the official app). If you own Govee smart lights or home gadgets, update the Govee app and firmware.",
+      whatHappened:
+        "Late Thursday 17 Dec, Google shipped another 16 Chrome security fixes (1 Critical, 13 High; 10 credited to Anthropic/Claude), bringing Chrome to 754 security fixes in 16 days with no active zero-days reported. Microsoft Edge Desktop finally caught up with two back-to-back updates to 159.0.4402.72, Brave (v1.101.67) and Vivaldi also patched, Opera remains two drops behind on Chromium .59, and Arc shuts down permanently in 4 days (22 Dec). Separately, researchers disclosed a 1Password browser-extension side-channel leak letting websites infer vault details while unlocked (cards and names patched in v8.12.50.20, but email addresses still leak under default settings), while 1Password published the root cause of its November corporate breach (US customer metadata exposed via a fake LinkedIn coding test; encrypted vaults unaffected). In the UK, the ICO reprimanded HMRC over an unnotified 2023 breach exposing names and addresses for 8.5 million people, warned 2026 is on track to be a record breach year amid a Christmas wave across 22+ UK brands, Booking.com warned users of a third-party ID-verification breach (AU10TIX) exposing passports and selfies, and researchers exposed a hardcoded master key ('GoveeHome') affecting 37 million Govee smart-home devices.",
+      whoIsAffected:
+        "Everyone using Chrome, Edge, Brave, Opera, or Arc; 1Password browser extension users; UK taxpayers and holiday shoppers targeted by HMRC/bank/retailer impersonation; Booking.com travellers who completed ID verification; and households with Govee smart-home devices.",
+    },
+    technical: {
+      mechanism:
+        "Five consumer-relevant developments landed across 17-18 Dec 2026. (1) Browser wave: Google shipped Chrome Stable 159.0.8154.112/.113 (Win/Mac/Linux/Android, 17-18 Dec; Extended Stable 156.0.8078.159) with 16 fixes (1 Critical CVE-2026-155242 FileAPI UAF CVSS 9.6, 13 High, 1 Medium, 1 Low; 0 ITW zero-days; 10 of 16 credited to Xinyang Ge / Anthropic, bringing Chrome to 754 fixes in 16 days; Chrome 160 GA stays scheduled 5 Jan 2027). Microsoft Edge Desktop shipped two consecutive updates off 159.0.4402.55: 159.0.4402.70 (17-18 Dec) and 159.0.4402.72 (18 Dec 18:39 UTC). Brave v1.101.67 (18 Dec 07:25 UTC) and Vivaldi 8.3 Minor Update 10 (18 Dec) both shipped .112/.113 parity. Opera Desktop 142.0.6098.45 remains stuck two security drops behind on Chromium 159.0.8154.59, and Arc's live countdown confirms permanent desktop shutdown on Tue 22 Dec 2026. Apple has not yet released iOS/macOS 27.3.1 (spotted in internal testing 17 Dec; Private Relay regression CVE-2026-65352 and local sandbox escape hotd0g remain unpatched publicly). (2) 1Password double disclosure (17-18 Dec): Terra researcher Oren Yomtov disclosed that an unlocked 1Password Chromium extension lets any visited webpage infer vault contents in 15-30s via autofill popup height side-channels (card digits fixed in v8.12.48.25, names fixed in v8.12.50.20 with an opt-in toggle for email/username matching, though emails remain exposed by default). Separately on 17 Dec, 1Password published its Nov 2026 breach RCA: a fake LinkedIn coding interview compromised a developer's personal machine, pivoted via SSH to corporate GitHub, and deployed a rogue release workflow for 24 minutes exposing US-region (1Password.com) account metadata only (encrypted vaults, master passwords, secret keys, and .eu/.ca regions unaffected). (3) UK breach wave & HMRC reprimand (18 Dec): UK ICO reprimanded HMRC over an unpatched 2017 WebLogic flaw (CVE-2017-10271) exploited in late 2023 that exposed names, addresses, and contact dates for 8.5M UK individuals who were never notified; ICO also reported 3,270 cyber personal-data breaches in Q1-Q3 2026 (Q3 up 80% YoY) amid a December wave across 22+ UK brands (including Yotpo vendor compromises such as TM Lewin, plus Gatherwell). (4) Travel, payments & smart-home: Booking.com notified customers that an external identity-verification vendor (linked to AU10TIX) exposed passport/national ID data and verification selfies (passwords and payment cards unaffected); Resy restored services on 17 Dec with no confirmed data breach yet; Poland's Orlen suffered ransomware disrupting fuel-station card payments; and researcher Sammy Azdoufal disclosed Govee's hardcoded symmetric key ('GoveeHome') affecting ~37M smart-home devices (major flaws patched by Govee, no ITW exploitation noted).",
+      blastRadius:
+        "Un-relaunched Chrome (< 159.0.8154.112), Edge (< 159.0.4402.72), Brave (< v1.101.67), Opera (stuck on .59), and Arc (shutting down 22 Dec); 1Password extension users with unlocked vaults and default email autofill; UK consumers facing record impersonation phishing (HMRC/bank/retailer); Booking.com users with exposed ID docs; un-updated Govee smart-home setups.",
+      whatChanged:
+        "Added 18 Dec 2026 (Rev 23): replaces the 16 Dec Chrome family action with Chrome 159.0.8154.112/.113 + Edge 159.0.4402.72 + Brave v1.101.67 parity, adds 1Password's extension side-channel and breach RCA, HMRC's 8.5M ICO reprimand, UK's record breach wave, Booking.com/AU10TIX ID leak, Govee IoT key, and Resy's restoration.",
+      verificationSteps: [
+        "Open chrome://settings/help and confirm Chrome >= 159.0.8154.112 (.113 on macOS/Windows), Edge >= 159.0.4402.72, or Brave >= v1.101.67.",
+        "If anyone uses Arc, finish exporting bookmarks/passwords before Tuesday 22 Dec 2026.",
+        "If using the 1Password browser extension, check extension version >= 8.12.50.20, enable aggressive auto-lock, and review autofill email/username matching settings.",
+        "Update the Govee app and device firmware if you have Govee smart lights or appliances; warn family about fake HMRC, Booking.com, and spoofed-caller-ID bank calls over Christmas.",
+      ],
+      recommendedActions: [
+        "Relaunch Chrome / Edge / Brave today so all December browser fixes (754 Chrome CVEs in 16 days) are active, and migrate off Arc before 22 Dec.",
+        "Update the 1Password browser extension to >= 8.12.50.20 and tighten autofill/auto-lock settings.",
+        "Follow the Family Baseline for any HMRC, Booking.com, airline, or bank contact: hang up and call back via official apps or card numbers, and never share one-time codes.",
+      ],
+      sources: [
+        {
+          label: "Google Chrome Releases: Desktop 159.0.8154.112/.113 (16 fixes, Critical CVE-2026-155242, 17 Dec 2026)",
+          url: "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html",
+        },
+        {
+          label: "Microsoft Edge Security Release Notes: Desktop 159.0.4402.70 & 159.0.4402.72 (17-18 Dec 2026)",
+          url: "https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security",
+        },
+        {
+          label: "Brave Browser Release v1.101.67 (Chromium 159.0.8154.113 parity, 18 Dec 2026)",
+          url: "https://github.com/brave/brave-browser/releases/tag/v1.101.67",
+        },
+        {
+          label: "BleepingComputer: Side-channel attack could leak 1Password browser-extension vault data (18 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/",
+        },
+        {
+          label: "1Password: Technical Analysis of November 2026 Corporate Security Incident (17 Dec 2026)",
+          url: "https://1password.com/blog/security-incident-technical-analysis-nov-2026",
+        },
+        {
+          label: "The Record: UK ICO reprimands HMRC over unnotified breach of 8.5M people (18 Dec 2026)",
+          url: "https://therecord.media/british-tax-agency-hacked-and-never-told-victims",
+        },
+        {
+          label: "UK ICO: 2026 set to be record year for cyber-attacks involving personal data (18 Dec 2026)",
+          url: "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/12/2026-set-to-be-record-year-for-cyber-attacks-involving-personal-data/",
+        },
+        {
+          label: "BleepingComputer: Booking.com warns of third-party breach exposing ID verification passports/selfies (17-18 Dec 2026)",
+          url: "https://www.bleepingcomputer.com/news/security/bookingcom-warns-of-third-party-breach-exposing-id-verification-data/",
+        },
+        {
+          label: "Malwarebytes: Hardcoded key ('GoveeHome') exposed 37M Govee smart devices (18 Dec 2026)",
+          url: "https://www.malwarebytes.com/blog/bugs/2026/12/a-not-so-secret-key-exposed-every-govee-smart-device-on-the-planet",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-18-node-26-rce-starlette-php-15-cves-kev-1861-litellm",
+    date: "2026-12-18",
+    lastChanged: "2026-12-18",
+    verifiedAt: "2026-12-18",
+    title: "Builders: Node.js 26 JSON.parse RCE (22/24 safe); Starlette & ws High DoS; PHP 15 CVEs (5 Critical); CISA KEV +13 (1,861); LiteLLM 9.9, ServiceNow 9.3 & first LLM-vibecoded spyware",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-18" }],
+    audience: "builders",
+    familyActionRequired: false,
+    cves: [
+      "CVE-2026-143945",
+      "CVE-2026-155725",
+      "CVE-2026-151070",
+      "CVE-2026-151113",
+      "CVE-2026-150630",
+      "CVE-2026-128988",
+      "CVE-2026-150691",
+      "CVE-2026-152654",
+      "CVE-2026-138442",
+      "CVE-2026-133146",
+      "CVE-2026-146888",
+      "CVE-2026-152692",
+    ],
+    affects: [
+      "nodejs-26",
+      "starlette",
+      "fastapi",
+      "ws",
+      "php",
+      "mitel-micollab",
+      "acronis-backup",
+      "pingam",
+      "sonicwall-sma",
+      "servicenow",
+      "litellm",
+      "jetbrains-mcp",
+    ],
+    ste100: {
+      whatToDo:
+        "If you do not run servers or write code, nothing for you to do here. Builders: upgrade any Node.js 26 server or workstation from 26.0.0-26.15.0 to 26.15.1 immediately (Node 22 and 24 are NOT affected); bump Python Starlette to >= 1.11.0 (1.11.1) and python-multipart to >= 0.0.37 on FastAPI backends; bump Node ws to 7.5.16 / 8.23.4; patch PHP 8.2-8.6 immediately; check CISA KEV's 13 new additions (Mitel MiCollab, Acronis Backup, PingAM, Barracuda, Drupal) plus SonicWall SMA 1000, ServiceNow AI Platform, LiteLLM Proxy, and JetBrains IDEs.",
+      whatHappened:
+        "Across 17-18 Dec, major runtime, framework, and AI-platform advisories landed rapidly. Node.js disclosed a Critical CVSS 9.8 use-after-free RCE in V8's JSON.parse() affecting Node 26.0.0 through 26.15.0 (fixed in 26.15.1; Node 22 and 24 are unaffected). PHP shipped its scheduled 15-CVE security release including 5 Critical flaws across 8.2-8.6. On 18 Dec, FastAPI/Starlette disclosed a High CVSS 7.5 multipart DoS (charset=punycode event-loop freeze, fixed in Starlette 1.11.0/1.11.1) alongside two High DoS flaws in Node's ws package (7.5.16 / 8.23.4). CISA added 13 more vulnerabilities to KEV (total 1,861: Barracuda ESG, Drupal, PingAM, 8 Mitel MiCollab flaws, and 2 Acronis Backup flaws), while SonicWall SMA 1000 (9.8) and ServiceNow AI Platform (9.3, active exploitation) dropped critical advisories, Exchange OWA zero-day CVE-2026-145693 remained unpatched, US State Dept took systems offline amid NemesIIS, LiteLLM Proxy patched 5 flaws up to CVSS 9.9, and Citizen Lab documented the first LLM-'vibecoded' mercenary spyware exploit console (Candiru WeChat zero-click).",
+      whoIsAffected:
+        "Teams running Node.js 26.x (< 26.15.1, including developer laptops running Homebrew Node 26.15.0), FastAPI/Starlette (< 1.11.0), Node ws (< 7.5.16 / < 8.23.4), PHP 8.2-8.6, Mitel MiCollab, Acronis Backup cPanel/WHM, PingAM, SonicWall SMA 1000, ServiceNow AI Platform, LiteLLM Proxy, or JetBrains IDEs with MCP/Claude Code plugins.",
+    },
+    technical: {
+      mechanism:
+        "Five high-signal builder waves hit across 17-18 Dec 2026. (1) Node.js 26 Critical JSON.parse() RCE (CVE-2026-143945 / GHSA-x786-6gw9-p85p, CVSS 9.8, 17 Dec): V8 14.6 iterative JsonParser fails to unwind continuations on deeply nested malformed JSON, closing HandleScopes out of order (try/catch does not stop memory corruption). Affects Node 26.0.0-26.15.0 and 27 alphas (fixed in 26.15.1 / 27.0.0-alpha.0.4.0); Node 22.x and 24.x are confirmed NOT affected. Watch developer workstations running local Homebrew Node 26.15.0. (2) Web frameworks & runtimes: Starlette CVE-2026-155725 / GHSA-g2cf-gvmv-xqv6 (CVSS 7.5 High, 18 Dec 15:14 UTC) passes attacker-controlled multipart Content-Type charset (e.g. punycode, O(n^2)) directly into Python's codecs registry, freezing ASGI workers on default FastAPI Form/UploadFile endpoints; fixed in Starlette 1.11.0 (and 1.11.1 added trailing-%0A route-pattern anchor and fd-based FileResponse fstat hardening), while python-multipart reached 0.0.37 with RFC header hardening. Node ws disclosed two High CVSS 7.5 DoS flaws on 18 Dec 17:11 UTC (GHSA-8862-65x6-997w unaborted permessage-deflate inflation; GHSA-25qv-j4h4-x525 O(n^2) shift() event-loop stall over 1-byte TLS frames; fixed 5.2.10 / 6.2.9 / 7.5.16 / 8.23.4). PHP shipped 15 CVEs across 8.6.1 / 8.5.14 / 8.4.29 / 8.3.38 / 8.2.37 (Debian DSA-6720-1; PHP 8.2 EOL 31 Dec), led by 5 Critical CVSS 9.2-9.3 flaws (apache2handler mod_php UAF RCE CVE-2026-151113 & CVE-2026-150630, mysqlnd gb18030 SQLi CVE-2026-151070, multibyte shell-escape bypass CVE-2026-128988, OPcache JIT CVE-2026-150691; 0 ITW yet). DOMPurify <= 3.5.1 logged niche SAFE_FOR_TEMPLATES XSS CVE-2026-155438 (fix merged in #1784, awaiting npm release). (3) CISA KEV +13 more (catalog 2026.12.18, count 1,861): 17 Dec added Barracuda ESG CVE-2026-151754, Drupal Core JSON:API CVE-2026-154269, and PingAM CVE-2026-133146 (CVSS 9.5, all due 20 Dec); 18 Dec added 8 Mitel MiCollab/MiVoice flaws (MISA-2026-0015, CVSS up to 9.9, due 21 Dec) and 2 Acronis Backup cPanel/WHM LPEs (CVE-2026-152070/152079, due 1 Jan 2027), while removing 2 PingIDM entries. Outside KEV: SonicWall SMA 1000 REST auth bypass CVE-2026-152654 (CVSS 9.8, 17 Dec, fixed 12.4.3-04052); Perfex CRM pre-auth PHP unserialize RCE CVE-2026-132058 (CVSS 10.0, 18 Dec); US State Dept took systems offline amid NemesIIS; and Exchange OWA zero-day CVE-2026-145693 STILL has no permanent patch. (4) AI infrastructure, MCP & spyware: ServiceNow AI Platform unauth sandbox-escape RCE CVE-2026-138442 (CVSS 9.3, 18 Dec, limited active exploitation); LiteLLM Proxy disclosed 5 flaws on 18 Dec up to CVSS 9.9 (GHSA-6g5v-v6mm-qqfv API-key/cloud-cred exfil, GHSA-pr9m-xfj5-j534 unauth proxy_admin takeover, GHSA-p8hg-wgxh-3m7x MCP discovery SSRF; fixed 1.108.33 / 1.112.9 / 1.113.7 / 1.114.1); JetBrains patched untrusted-project RCE/cred-exfil via MCP debugger tools and Claude Code hook migration (CVE-2026-152692, CVE-2026-154229, CVE-2026-152690); Bloom Security demonstrated 'Skill Rotsquatting' (AI agents auto-fetching abandoned skill dependencies at Fortune 500 firms); and Citizen Lab published 'BADFRIEND', the first documented LLM-'vibecoded' mercenary spyware exploit console (Candiru Android WeChat zero-click RCE). (5) Prior CI incident closures (positive counter-signals): Redis completed its audit on 17-18 Dec confirming zero tampering of official packages, Docker Hub images, or client libraries (only packages.redis.io APT/RPM users need new KMS keys), and HashiCorp closed HCSEC-2026-64 on 17 Dec confirming zero HCP Terraform customer data or cryptographic compromise.",
+      blastRadius:
+        "All Node.js 26.0.0-26.15.0 servers and developer machines; FastAPI/Starlette multipart endpoints (< 1.11.0); internet-facing Node ws servers (< 7.5.16 / < 8.23.4); unpatched PHP 8.2-8.6, Mitel MiCollab, Acronis Backup cPanel, PingAM, SonicWall SMA 1000, ServiceNow AI Platform, LiteLLM Proxy, and JetBrains IDEs.",
+      whatChanged:
+        "Added 18 Dec 2026 (Rev 23): captures Node.js 26.15.1 Critical JSON.parse RCE (confirming 22/24 safe), Starlette 1.11.0/1.11.1 & ws 8.23.4 High DoS, PHP's 15-CVE / 5-Critical drop, CISA KEV +13 (1,861), ServiceNow 9.3, LiteLLM 9.9, JetBrains MCP/Claude-Code CVEs, Citizen Lab BADFRIEND, plus Redis & HashiCorp incident closures.",
+      verificationSteps: [
+        "Run node --version on every server, container, and developer laptop: if on 26.0.0-26.15.0, upgrade to 26.15.1 (or switch to Node 22.24.0 LTS / 24.24.0 LTS).",
+        "Check Python lockfiles on FastAPI/Starlette backends for starlette < 1.11.0 (target >= 1.11.1) and python-multipart < 0.0.37.",
+        "Check JS lockfiles for ws < 7.5.16 / < 8.23.4 (especially any server accepting external WebSocket connections).",
+        "If running PHP 8.2-8.6, Mitel MiCollab, Acronis Backup cPanel, PingAM, SonicWall SMA 1000, ServiceNow AI Platform, LiteLLM Proxy, or JetBrains IDEs, verify patches immediately.",
+        "Watch for PyPI .pth persistence malware (14 crypto-wallet packages flagged 18 Dec) and npm typosquats (create-shopnex-app@3.56.5, tailwind-animated-css-plugin).",
+      ],
+      recommendedActions: [
+        "Upgrade Node 26 deployments and local Homebrew installs to >= 26.15.1 (Node 22/24 are unaffected).",
+        "Bump Starlette to >= 1.11.1, python-multipart to >= 0.0.37, and ws to 7.5.16 / 8.23.4 across active repos.",
+        "Patch PHP 8.2-8.6 (plan migration off PHP 8.2 before 31 Dec EOL), LiteLLM Proxy, ServiceNow AI Platform, SonicWall SMA 1000, and CISA KEV appliances immediately.",
+        "Audit custom AI coding agent skills and MCP configs for stale/abandoned third-party package references ('Skill Rotsquatting') and update JetBrains IDEs to >= 2026.3.2.",
+      ],
+      sources: [
+        {
+          label: "Node.js Security Advisory: Critical JSON.parse() UAF RCE CVE-2026-143945 (Node 26.15.1; 22/24 unaffected, 17 Dec 2026)",
+          url: "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability",
+        },
+        {
+          label: "Starlette Advisory GHSA-g2cf-gvmv-xqv6: High multipart charset DoS CVE-2026-155725 (fixed 1.11.0 / 1.11.1, 18 Dec 2026)",
+          url: "https://github.com/Kludex/starlette/security/advisories/GHSA-g2cf-gvmv-xqv6",
+        },
+        {
+          label: "ws Security Advisories GHSA-8862-65x6-997w & GHSA-25qv-j4h4-x525 (fixed 7.5.16 / 8.23.4, 18 Dec 2026)",
+          url: "https://github.com/websockets/ws/releases/tag/8.23.4",
+        },
+        {
+          label: "PHP 8 ChangeLog & Debian DSA-6720-1: 15 CVEs including 5 Critical (17 Dec 2026)",
+          url: "https://www.php.net/ChangeLog-8.php",
+        },
+        {
+          label: "CISA Alert: Barracuda ESG, Drupal Core & PingAM added to KEV (17 Dec 2026) + KEV Catalog 2026.12.18 (1,861 entries)",
+          url: "https://www.cisa.gov/news-events/alerts/2026/12/17/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+        },
+        {
+          label: "SonicWall PSIRT SNWLID-2026-0024: SMA 1000 CVSS 9.8 auth bypass CVE-2026-152654 (17 Dec 2026)",
+          url: "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024",
+        },
+        {
+          label: "The Hacker News: Critical ServiceNow AI Platform CVE-2026-138442 under active exploitation (18 Dec 2026)",
+          url: "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html",
+        },
+        {
+          label: "LiteLLM Security Advisories (5 flaws up to CVSS 9.9 incl. MCP SSRF, 18 Dec 2026)",
+          url: "https://github.com/BerriAI/litellm/security/advisories",
+        },
+        {
+          label: "Citizen Lab Report 197: Candiru zero-click Android WeChat exploit & LLM-'vibecoded' console (17 Dec 2026)",
+          url: "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/",
+        },
+        {
+          label: "HashiCorp HCSEC-2026-64 Final Update: No HCP Terraform customer data or crypto compromise (17 Dec 2026)",
+          url: "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-17-2026/78844",
+        },
+      ],
+    },
+  },
   {
     id: "2026-12-17-arc-shutdown-browser-parity-bsi-keenadu-resy",
     date: "2026-12-17",
@@ -334,13 +532,13 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-16-chrome-159-236-fixes-firefox-162-0-1-redsys-cards",
     date: "2026-12-16",
-    lastChanged: "2026-12-17",
-    verifiedAt: "2026-12-17",
+    lastChanged: "2026-12-18",
+    verifiedAt: "2026-12-18",
     title: "Chrome 159.0.8154.107/.108 patches 236 flaws (22 Critical; 738 Chrome fixes in 14 days), Firefox 162.0.1 ships, and Redsys exposes 500k payment cards",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-16" }],
     audience: "everyone",
-    familyActionRequired: true,
+    familyActionRequired: false,
     cves: ["CVE-2026-151049"],
     affects: ["chrome", "chromium", "firefox", "edge", "browser", "payment-cards"],
     ste100: {
@@ -1067,9 +1265,9 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-03-emergency-pqc-acceleration",
     date: "2026-12-03",
-    lastChanged: "2026-12-17",
-    verifiedAt: "2026-12-17",
-    title: "All 4 root programs lock 15 Mar 2027 P-256 CA cutoff; Let's Encrypt ML-DSA MTCs hit staging; 324 cryptographers protest lab bans",
+    lastChanged: "2026-12-18",
+    verifiedAt: "2026-12-18",
+    title: "All 4 root programs lock 15 Mar 2027 P-256 CA cutoff; Microsoft pulls PQC to 2027; Let's Encrypt MTCs enter Chrome testing store; AI ECDLP preprints audited (no live break)",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-03" }],
     audience: "everyone",
@@ -1090,7 +1288,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "All classical asymmetric public-key cryptography (especially 256-bit ECC / P-256 first, plus RSA and Ed25519/X25519) over the coming months and years, with Harvest Now, Decrypt Later (HNDL) confidentiality risk active today on non-PQC transport. Symmetric encryption (AES-256), hashes (SHA-256/384), and HMAC-SHA256 (including HS256 JWTs) are unaffected. Among consumer messengers: Signal (PQXDH/SPQR) and Apple iMessage (PQ3) are already PQ-protected; WhatsApp is not yet PQ.",
       whatChanged:
-        "Updated 15 Dec 2026 (Rev 20): Let's Encrypt enabled post-quantum ML-DSA-44 ACME account keys in production (14 Dec 18:55 UTC) and enabled hybrid PQ TLS (mlkem768x25519) on its staging API (prod early Jan 2027); Tailscale shipped v1.106.6 (non-security IPv4 bugfix). Updated 17 Dec 2026 (Rev 22): Let's Encrypt launched post-quantum ML-DSA-44 Merkle Tree Certificates (MTCs) in staging via ACME profile mtcshortlived (16 Dec 18:14 UTC); UK NCSC published its 16 Dec PQC roadmap reaffirming the 1 Jan 2031 target for high-priority systems with Feb 2027 IPsec/PKI/TLS technical updates; Tailscale shipped v1.106.7 (Android startup bugfix); and cryptography-letter.ai climbed to 324 signatories (still no public response from Anthropic or OpenAI, and no CIRG Statement #2).",
+        "Updated 15 Dec 2026 (Rev 20): Let's Encrypt enabled post-quantum ML-DSA-44 ACME account keys in production (14 Dec 18:55 UTC) and enabled hybrid PQ TLS (mlkem768x25519) on its staging API (prod early Jan 2027); Tailscale shipped v1.106.6 (non-security IPv4 bugfix). Updated 17 Dec 2026 (Rev 22): Let's Encrypt launched post-quantum ML-DSA-44 Merkle Tree Certificates (MTCs) in staging via ACME profile mtcshortlived (16 Dec 18:14 UTC); UK NCSC published its 16 Dec PQC roadmap reaffirming the 1 Jan 2031 target for high-priority systems with Feb 2027 IPsec/PKI/TLS technical updates; Tailscale shipped v1.106.7 (Android startup bugfix). Updated 18 Dec 2026 (Rev 23): (1) Independent Lean 4 audit (hexagon:2612.03686) of viral AI-generated L[1/2] ECDLP preprints (hexagon:2612.02490 / 2612.03048, produced via GPT-6.3 Astra) confirmed neither claimed constant is certified and a 256-bit cost model yields 2^6997 (zero operational break today); Germany BSI's 18 Dec TR-02102 update echoed no acute practical threat today while recommending moving 256-bit curves to >= 384-bit as an interim precaution without delaying PQC. (2) Microsoft pulled its hybrid PQC target for critical products forward 2 years from 2029 to end of 2027 and joined the Linux Foundation PQCA (18 Dec). (3) Let's Encrypt's staging ML-DSA-44 MTC issuers entered Google Chrome's Quantum-Resistant Root Program testing store (18 Dec 18:23 UTC). (4) Blockchain milestones: Bitcoin Waystone proposal (17 Dec), Ethereum ACDE #251 targeting Hegota PQ Devnet-1 for 21 Dec, and Solana SIMD-0759 typed PQ signers merged (17 Dec). (5) cryptography-letter.ai reached 325 signatories (still no public response from Anthropic or OpenAI, and no CIRG Statement #2).",
       verificationSteps: [
         "Verify your public HTTPS endpoints negotiate TLS 1.3 with hybrid X25519MLKEM768 (default on Cloudflare, Google Cloud Load Balancers, and modern Chrome/Safari/Firefox; check no SSL policy defers PQC).",
         "Inspect your TLS certificate chains for ECDSA P-256 CA keys ahead of Apple's 15 Jan subscriber cutoff, Windows' 23 Feb root removal, and the unanimous 15 March 2027 Chrome/Edge/Firefox/Apple/Android block (managed RSA chains from GTS / Cloudflare / Let's Encrypt are unaffected; custom or pinned ECDSA P-256 chains must migrate).",
@@ -1111,7 +1309,19 @@ export const LOG_ENTRIES: LogEntry[] = [
           url: "https://blog.cloudflare.com/pq-your-domain/",
         },
         {
-          label: "Let's Encrypt API Announcements: Merkle Tree Certificates (MTCs, ML-DSA-44) live in staging (16 Dec 2026)",
+          label: "Microsoft Security Blog (Mark Russinovich): Pulling hybrid PQC deadline forward from 2029 to end of 2027 & joining PQCA (18 Dec 2026)",
+          url: "https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/",
+        },
+        {
+          label: "Hexagon 2612.03686: Independent Lean audit & cost estimate of AI-generated L[1/2] ECDLP preprints (no live break, 18 Dec 2026)",
+          url: "https://hexagonmath.org/2612.03686",
+        },
+        {
+          label: "Germany BSI: Updated AI/Cryptography Bulletin & TR-02102 ECC guidance (18 Dec 2026)",
+          url: "https://www.bsi.bund.de/DE/Service-Navi/Presse/Alle-Meldungen-News/Meldungen/2026/KI-Modelle_Kryptografie_261215.html",
+        },
+        {
+          label: "Let's Encrypt API Announcements: Staging ML-DSA-44 MTCs now live in Chrome CQRP testing root store (18 Dec 2026)",
           url: "https://community.letsencrypt.org/t/merkle-tree-certificates-in-staging/254759",
         },
         {
@@ -1119,7 +1329,7 @@ export const LOG_ENTRIES: LogEntry[] = [
           url: "https://www.ncsc.gov.uk/blogs/supporting-the-uk-through-the-migration-to-post-quantum-cryptography",
         },
         {
-          label: "Cryptographers' Open Letter on AI Cryptanalysis Safeguards (324 signatories, 11-17 Dec 2026)",
+          label: "Cryptographers' Open Letter on AI Cryptanalysis Safeguards (325 signatories, 11-18 Dec 2026)",
           url: "https://cryptography-letter.ai/",
         },
         {
@@ -1856,7 +2066,7 @@ export interface CryptoStandardRow {
 }
 
 export const CRYPTO_STANDARDS_META = {
-  verifiedDate: "2026-12-17",
+  verifiedDate: "2026-12-18",
   footnote:
     "Not shown: symmetric encryption and hashes (AES-256, ChaCha20, SHA-256) remain quantum-safe with 256-bit keys and digests. NIST is also finalizing two backup standards not yet published as of December 2026: FN-DSA (FIPS 206, based on Falcon, compact lattice signatures) and HQC (code-based backup KEM selected March 2025, expected around 2027).",
 };
@@ -1889,7 +2099,7 @@ export const CRYPTO_STANDARDS_ROWS: CryptoStandardRow[] = [
     ec: { status: "used", note: "ECDSA P-256 (all 4 root programs block Mar 2027) / P-384" },
     ed25519: { status: "none" },
     mlKem: { status: "none" },
-    mlDsa: { status: "early", note: "RFC 9881; Let's Encrypt MTCs in staging (Dec 2026)" },
+    mlDsa: { status: "early", note: "RFC 9881; Let's Encrypt MTCs in Chrome testing store (Dec 2026)" },
     slhDsa: { status: "early", note: "RFC 9909; too large for WebPKI" },
   },
   {
