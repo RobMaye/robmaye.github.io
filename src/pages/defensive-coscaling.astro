@@ -17,6 +17,7 @@ import {
   getCounts,
   getFamilyStatus,
   getLogCommitHash,
+  partitionFamilyUpdates,
   renderMarkdownLog,
   type CryptoStandardCell,
   type EntryAudience,
@@ -28,8 +29,8 @@ const rawMarkdown = renderMarkdownLog(commitHash);
 const counts = getCounts();
 const family = getFamilyStatus();
 const FAMILY_VISIBLE_COUNT = 3;
-const recentFamilyUpdates = family.updates.slice(0, FAMILY_VISIBLE_COUNT);
-const earlierFamilyUpdates = family.updates.slice(FAMILY_VISIBLE_COUNT);
+const { visible: visibleFamilyUpdates, collapsed: olderFamilyUpdates } =
+  partitionFamilyUpdates(family.updates, FAMILY_VISIBLE_COUNT);
 
 function safeJson(value: unknown): string {
   return JSON.stringify(value)
@@ -123,7 +124,7 @@ const builderCount = LOG_ENTRIES.filter(
         the responsibility falls on you to look after your loved ones.
       </p>
 
-      <!-- 3. Auto-Derived Traversable Family Status Log (latest 3 shown, older expandable) -->
+      <!-- 3. Auto-Derived Traversable Family Status Log (all active actions + recent updates shown, older resolved expandable) -->
       <section
         aria-labelledby="family-status-heading"
         class:list={[
@@ -146,7 +147,7 @@ const builderCount = LOG_ENTRIES.filter(
             {family.label}
           </h2>
           <span class="text-xs font-mono text-stone-500 dark:text-stone-400 tabular-nums">
-            Showing latest {recentFamilyUpdates.length} of {family.updates.length}
+            Showing {visibleFamilyUpdates.length} of {family.updates.length}
           </span>
         </div>
 
@@ -160,7 +161,7 @@ const builderCount = LOG_ENTRIES.filter(
 
         <ul class="divide-y divide-(--dc-rule)">
           {
-            recentFamilyUpdates.map((item) => (
+            visibleFamilyUpdates.map((item) => (
               <li class="py-2.5 first:pt-1 last:pb-0.5">
                 <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono mb-1">
                   <span class="text-stone-700 dark:text-stone-300 font-medium tabular-nums">
@@ -197,23 +198,23 @@ const builderCount = LOG_ENTRIES.filter(
         </ul>
 
         {
-          earlierFamilyUpdates.length > 0 && (
+          olderFamilyUpdates.length > 0 && (
             <details class="mt-2.5 pt-2.5 border-t border-(--dc-rule) group">
               <summary class="cursor-pointer list-none flex items-center justify-between gap-2 text-xs font-mono text-stone-600 dark:text-stone-400 hover:text-amber-600 dark:hover:text-amber-400 select-none">
                 <span>
                   <span class="inline-block mr-1.5 transition-transform group-open:rotate-90">
                     &#9656;
                   </span>
-                  Earlier family status updates ({earlierFamilyUpdates.length})
+                  Earlier family status updates ({olderFamilyUpdates.length})
                 </span>
                 <span class="text-stone-400 dark:text-stone-500 tabular-nums">
-                  <FormattedDate date={new Date(earlierFamilyUpdates[earlierFamilyUpdates.length - 1].date)} />
+                  <FormattedDate date={new Date(olderFamilyUpdates[olderFamilyUpdates.length - 1].date)} />
                   {" - "}
-                  <FormattedDate date={new Date(earlierFamilyUpdates[0].date)} />
+                  <FormattedDate date={new Date(olderFamilyUpdates[0].date)} />
                 </span>
               </summary>
               <ul class="mt-2 divide-y divide-(--dc-rule)">
-                {earlierFamilyUpdates.map((item) => (
+                {olderFamilyUpdates.map((item) => (
                   <li class="py-2.5 last:pb-0.5">
                     <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono mb-1">
                       <span class="text-stone-600 dark:text-stone-400 font-medium tabular-nums">

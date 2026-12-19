@@ -555,7 +555,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "Every un-relaunched Chrome / Chromium desktop and mobile session prior to 159.0.8154.107, Firefox prior to 162.0.1, headless Chromium/Playwright containers and Electron apps awaiting Chromium 159.0.8154.107, plus cardholders who manually typed card numbers into Redsys-backed Spanish merchants in late November.",
       whatChanged:
-        "Added 16 Dec 2026 (Rev 21): Chrome 159.0.8154.107/.108 shipped late 15 Dec with 236 fixes (22 Critical / 196 High; 738 fixes in 14 days) alongside Firefox 162.0.1 and the Redsys 500k payment-card breach, setting familyActionRequired: true alongside Apple 27.3. Updated 17 Dec 2026 (Rev 22): Brave v1.101.66 shipped Chromium .107 parity, Chrome 160 Early Stable (160.0.8195.44/.45) began rolling out, while Edge Desktop (159.0.4402.55) and Opera (.59) remain unpatched and Arc shuts down 22 Dec (see 17 Dec entry above).",
+        "Added 16 Dec 2026 (Rev 21): Chrome 159.0.8154.107/.108 shipped late 15 Dec with 236 fixes (22 Critical / 196 High; 738 fixes in 14 days) alongside Firefox 162.0.1 and the Redsys 500k payment-card breach (initially flagged as an active family action alongside Apple 27.3). Updated 17 Dec 2026 (Rev 22): Brave v1.101.66 shipped Chromium .107 parity, Chrome 160 Early Stable (160.0.8195.44/.45) began rolling out, while Edge Desktop (159.0.4402.55) and Opera (.59) lagged and Arc's 22 Dec shutdown approached (see 17 Dec entry above). Updated 18 Dec 2026 (Rev 23): flipped familyActionRequired to false and kept this entry in the Family Status history log for reference, as the active browser family action is now superseded by Chrome 159.0.8154.112/.113, Edge 159.0.4402.72, and Brave v1.101.67 in the 18 Dec entry above.",
       verificationSteps: [
         "Open chrome://settings/help on every Mac, Windows, or Linux machine and verify version >= 159.0.8154.107 (or 159.0.8154.108 on macOS/Windows) after relaunching.",
         "Check Android (Play Store) for Chrome 159.0.8154.107 and iOS (App Store) for Chrome 160.0.8195.43.",
@@ -715,27 +715,27 @@ export const LOG_ENTRIES: LogEntry[] = [
     ],
     ste100: {
       whatToDo:
-        "Update every iPhone, iPad, Mac, and Apple Watch today (Settings -> General -> Software Update -> 27.3). Older Macs staying on Tahoe or Sequoia should install 26.7.4 / 15.8.4 plus Safari 27.3. If you flew Ryanair, Jet2, or Virgin Atlantic recently, ignore unsolicited refund or rebooking calls and emails even if they quote your real booking reference; if you have a Wizz Air account, change that password (and anywhere you reused it).",
+        "Update every iPhone, iPad, Mac, and Apple Watch today (Settings -> General -> Software Update -> 27.3). Older Macs staying on Tahoe or Sequoia should install 26.7.4 / 15.8.4 plus Safari 27.3, and legacy iPads ineligible for 27.3 should install iPadOS 26.7.4. If you flew Ryanair, Jet2, or Virgin Atlantic recently, ignore unsolicited refund or rebooking calls and emails even if they quote your real booking reference; if you have a Wizz Air account, change that password (and anywhere you reused it).",
       whatHappened:
-        "On Monday night 14 Dec, Apple released 10 coordinated security updates fixing 347 unique vulnerabilities across iOS 27.3 (137 flaws), macOS Golden Gate 27.3 (268 flaws), iPadOS, Safari, watchOS, tvOS, visionOS, and Xcode 27.3. While Apple did not flag any new Apple-only zero-days, 27.3 patches a previously exploited libxslt bug from CISA's Known Exploited list plus a keystroke-logging flaw in secure input mode, neither of which is patched in the older iOS 26.7.4 branch. Separately, five European airlines disclosed customer data breaches across 12-14 Dec: a breach at payment vendor APEXX Global exposed booking details for ~500,000 Ryanair, ~75,000 Jet2 (including 23 payment cards), and ~100 Virgin Atlantic customers, while Wizz Air disclosed a separate breach exposing email addresses and password hashes (and Barnes & Noble disclosed a customer breach via reviews vendor Yotpo).",
+        "On Monday night 14 Dec, Apple released 10 coordinated security updates fixing 347 unique vulnerabilities across iOS 27.3 (137 flaws), macOS Golden Gate 27.3 (268 flaws), iPadOS, Safari, watchOS, tvOS, visionOS, and Xcode 27.3. While Apple did not flag any new Apple-only zero-days, 27.3 patches a previously exploited libxslt bug from CISA's Known Exploited list plus a keystroke-logging flaw in secure input mode, neither of which is patched in iPadOS 26.7.4 (Apple shipped 26.7.4 for legacy iPads ineligible for 27.3, not iPhones). Separately, five European airlines disclosed customer data breaches across 12-14 Dec: a breach at payment vendor APEXX Global exposed booking details for ~500,000 Ryanair, ~75,000 Jet2 (including 23 payment cards), and ~100 Virgin Atlantic customers, while Wizz Air disclosed a separate breach exposing email addresses and password hashes (and Barnes & Noble disclosed a customer breach via reviews vendor Yotpo).",
       whoIsAffected:
-        "Everyone on an iPhone, iPad, Mac, Apple Watch, or Vision Pro (update to 27.3 today; iOS 26 holdouts on supported phones should move to 27.3 rather than 26.7.4). Developers using Xcode on macOS must update to Xcode 27.3. UK and European travellers who booked with Ryanair, Jet2, Virgin Atlantic, Wizz Air, or LOT Polish Airlines face heightened phishing risk.",
+        "Everyone on an iPhone, iPad, Mac, Apple Watch, or Vision Pro (update to 27.3 today; Apple shipped iPadOS 26.7.4 only for legacy iPads ineligible for 27.3, with no iOS 26.7.4 release, so supported iPhones and iPads must move directly to 27.3). Developers using Xcode on macOS must update to Xcode 27.3. UK and European travellers who booked with Ryanair, Jet2, Virgin Atlantic, Wizz Air, or LOT Polish Airlines face heightened phishing risk.",
     },
     technical: {
       mechanism:
-        "Apple shipped 10 coordinated releases on Mon 14 Dec (~21:00 UTC) addressing 347 unique CVEs: iOS/iPadOS 27.3 (137 CVEs, HT150141), iOS/iPadOS 26.7.4 (97 CVEs, HT150142), macOS Golden Gate 27.3 (268 CVEs, HT150143), macOS Tahoe 26.7.4 (205 CVEs, HT150144), macOS Sequoia 15.8.4 (211 CVEs, HT150145), tvOS 27.3 (74), watchOS 27.3 (61), visionOS 27.3 (117), Safari 27.3 for Tahoe/Sequoia (31, HT150149), and Xcode 27.3 (3, HT150150). Highlights: (1) Zero Apple-flagged ITW zero-days, but 27.3 patches CISA KEV CVE-2026-125350 (libxslt double-free/UAF previously exploited ITW in Chrome) in iOS 27.3, macOS 27.3, visionOS 27.3, and Safari 27.3, notably absent from iOS 26.7.4. (2) High-impact workstation & mobile fixes: BackBoardServices CVE-2026-145401 (unprivileged app can log keystrokes across apps including secure input mode; iOS/macOS 27.3 only, not 26.7.4); macOS Golden Gate 27.3 OpenSSH path-handling RCE (CVE-2026-132473); CUPS malicious local-network printer RCE (CVE-2026-112579, all 3 macOS branches); Xcode 27.3 quarantine-bypass RCE on cloning a malicious Git repo (CVE-2026-132383) plus Xcode Cloud cross-origin credential leak (CVE-2026-132384); 24-25 WebKit CVEs, 9-16 Kernel CVEs, 3 Secure Exclaves flaws (CVE-2026-145421/145402/145396), 9 macOS Gatekeeper bypasses (incl. SMB CVE-2026-132288 co-reported by OpenAI), 20 root LPEs, LibreSSL MITM TLS interception (CVE-2026-132480), and CFNetwork system trust-store modification (CVE-2026-113930). Clarification: Google Project Zero's apple-zlib CVE-2026-28920 was already patched in May 2026 (26.5); its metadata refreshed on 11 Dec when the writeup published. (3) Consumer phishing wave: APEXX Global breach hit >575,000 Ryanair/Jet2/Virgin Atlantic passengers (real names, contacts, booking references); Wizz Air disclosed a separate 10 Dec intrusion exposing customer emails and password hashes; LOT Polish Airlines disclosed an external claims-provider breach; and Barnes & Noble disclosed a Yotpo vendor breach.",
+        "Apple shipped 10 coordinated releases on Mon 14 Dec (~21:00 UTC) addressing 347 unique CVEs: iOS/iPadOS 27.3 (137 CVEs, HT150141), iPadOS 26.7.4 only for legacy iPads ineligible for 27.3 (97 CVEs, HT150142; no iOS 26.7.4 shipped), macOS Golden Gate 27.3 (268 CVEs, HT150143), macOS Tahoe 26.7.4 (205 CVEs, HT150144), macOS Sequoia 15.8.4 (211 CVEs, HT150145), tvOS 27.3 (74), watchOS 27.3 (61), visionOS 27.3 (117), Safari 27.3 for Tahoe/Sequoia (31, HT150149), and Xcode 27.3 (3, HT150150). Highlights: (1) Zero Apple-flagged ITW zero-days, but 27.3 patches CISA KEV CVE-2026-125350 (libxslt double-free/UAF previously exploited ITW in Chrome) in iOS 27.3, macOS 27.3, visionOS 27.3, and Safari 27.3, notably absent from iPadOS 26.7.4. (2) High-impact workstation & mobile fixes: BackBoardServices CVE-2026-145401 (unprivileged app can log keystrokes across apps including secure input mode; iOS/iPadOS/macOS 27.3 only, not iPadOS/macOS 26.7.4); macOS Golden Gate 27.3 OpenSSH path-handling RCE (CVE-2026-132473); CUPS malicious local-network printer RCE (CVE-2026-112579, all 3 macOS branches); Xcode 27.3 quarantine-bypass RCE on cloning a malicious Git repo (CVE-2026-132383) plus Xcode Cloud cross-origin credential leak (CVE-2026-132384); 24-25 WebKit CVEs, 9-16 Kernel CVEs, 3 Secure Exclaves flaws (CVE-2026-145421/145402/145396), 9 macOS Gatekeeper bypasses (incl. SMB CVE-2026-132288 co-reported by OpenAI), 20 root LPEs, LibreSSL MITM TLS interception (CVE-2026-132480), and CFNetwork system trust-store modification (CVE-2026-113930). Clarification: Google Project Zero's apple-zlib CVE-2026-28920 was already patched in May 2026 (26.5); its metadata refreshed on 11 Dec when the writeup published. (3) Consumer phishing wave: APEXX Global breach hit >575,000 Ryanair/Jet2/Virgin Atlantic passengers (real names, contacts, booking references); Wizz Air disclosed a separate 10 Dec intrusion exposing customer emails and password hashes; LOT Polish Airlines disclosed an external claims-provider breach; and Barnes & Noble disclosed a Yotpo vendor breach.",
       blastRadius:
-        "All unpatched iOS/iPadOS (< 27.3), macOS (< 27.3 / < 26.7.4 / < 15.8.4), Safari (< 27.3), watchOS/tvOS/visionOS (< 27.3), and Xcode (< 27.3) installations; UK/European airline customers exposed to high-trust booking-reference phishing and credential stuffing.",
+        "All unpatched iOS (< 27.3), iPadOS (< 27.3, or < 26.7.4 on legacy iPads ineligible for 27.3), macOS (< 27.3 / < 26.7.4 / < 15.8.4), Safari (< 27.3), watchOS/tvOS/visionOS (< 27.3), and Xcode (< 27.3) installations; UK/European airline customers exposed to high-trust booking-reference phishing and credential stuffing.",
       whatChanged:
         "Added 15 Dec 2026 (Rev 20): Apple 27.3 GA landed Mon 14 Dec with 347 unique CVEs across 10 advisories, flipping familyActionRequired: true; added UK/European airline breach phishing warning (APEXX Global / Ryanair / Jet2 / Virgin Atlantic / Wizz Air) and Barnes & Noble/Yotpo note. Updated 16 Dec 2026 (Rev 21): researchers noted iOS 27.3 reintroduced a privacy regression (CVE-2026-65352) where WebTransport can leak a device's real IP address even with iCloud Private Relay turned on (Lockdown Mode mitigates; still upgrade immediately for the 347 security fixes).",
       verificationSteps: [
-        "On iPhone and iPad: open Settings -> General -> Software Update and verify iOS / iPadOS 27.3 (build 24C69 / 24C6069) is installed.",
+        "On iPhone and iPad: open Settings -> General -> Software Update and verify iOS / iPadOS 27.3 (build 24C69 / 24C6069) is installed (legacy iPads ineligible for 27.3 should be on iPadOS 26.7.4).",
         "On Mac: open System Settings -> General -> Software Update and verify macOS Golden Gate 27.3 (26C62), or Tahoe 26.7.4 / Sequoia 15.8.4 plus Safari 27.3.",
         "On developer Macs: run xcodebuild -version and confirm Xcode 27.3 (fixes CVE-2026-132383 malicious git-clone RCE) and update Command Line Tools.",
         "If you hold a Wizz Air account, verify you are using a unique password and reset it; treat any unsolicited Ryanair/Jet2/Virgin refund contact as phishing unless initiated from the official app.",
       ],
       recommendedActions: [
-        "Install Apple 27.3 across all family phones, tablets, Macs, and Watches today (do not linger on iOS 26.7.4 on hardware eligible for 27.3, since KEV CVE-2026-125350 and BackBoardServices keylogger CVE-2026-145401 are fixed in 27.3 only).",
+        "Install Apple 27.3 across all family phones, tablets, Macs, and Watches today (Apple shipped iPadOS 26.7.4 only for legacy iPads ineligible for 27.3, with no iOS 26.7.4 release; supported iPhones, iPads, and Macs must move directly to 27.3, since KEV CVE-2026-125350 and BackBoardServices keylogger CVE-2026-145401 are fixed in 27.3 only).",
         "Update Xcode to 27.3 before cloning untrusted repositories.",
         "Reset Wizz Air passwords (and any reused logins) and warn family members about fake airline refund texts/calls quoting real booking numbers.",
       ],
@@ -1585,7 +1585,7 @@ export const LOG_ENTRIES: LogEntry[] = [
     affects: ["lattice", "ml-kem", "ml-dsa", "post-quantum", "crypto-agility"],
     ste100: {
       whatToDo:
-        "Do nothing for this paper alone. Your phone, bank, and messages are safe. For the newer 3 December government encryption push, see entry 11 above.",
+        "Do nothing for this paper alone. Your phone, bank, and messages are safe. For the newer 3 December government encryption push, see No. 12 above.",
       whatHappened:
         "An AI model at Anthropic found a new way to attack the maths behind new types of encryption. Independent experts checked the result. The attack is far too slow to use, even with a quantum computer. The experts say the new encryption is still safe. They also expect the attack to get better.",
       whoIsAffected:
@@ -1701,11 +1701,11 @@ export const LOG_ENTRIES: LogEntry[] = [
     affects: ["rsa", "ssh", "dkim", "tls", "jwt"],
     ste100: {
       whatToDo:
-        "Ignore posts that say everyday encryption broke overnight. For the real 3 December government push to upgrade encryption early, see entry 11 above.",
+        "Ignore posts that say everyday encryption broke overnight. For the real 3 December government push to upgrade encryption early, see No. 12 above.",
       whatHappened:
-        "On 29 November, social media posts claimed Anthropic had broken RSA-2048 encryption. That specific claim was false: Anthropic's 30 November papers were about post-quantum lattices. However, on 2 December US agencies and eight tech companies urged faster upgrades away from older RSA and elliptic-curve encryption. See entry 11 above.",
+        "On 29 November, social media posts claimed Anthropic had broken RSA-2048 encryption. That specific claim was false: Anthropic's 30 November papers were about post-quantum lattices. However, on 2 December US agencies and eight tech companies urged faster upgrades away from older RSA and elliptic-curve encryption. See No. 12 above.",
       whoIsAffected:
-        "Banking, Signal, WhatsApp, and encrypted drives are not broken today. Engineers should follow the 3 December post-quantum migration checklist in entry 11.",
+        "Banking, Signal, WhatsApp, and encrypted drives are not broken today. Engineers should follow the 3 December post-quantum migration checklist in No. 12.",
     },
     technical: {
       mechanism:
@@ -2190,6 +2190,29 @@ export function getFamilyUpdates(): FamilyUpdate[] {
     title: e.title,
     whatToDo: e.ste100.whatToDo,
   }));
+}
+
+export function partitionFamilyUpdates(
+  updates: FamilyUpdate[],
+  minVisible = 3
+): { visible: FamilyUpdate[]; collapsed: FamilyUpdate[] } {
+  const activeCount = updates.filter((u) => u.actionRequired).length;
+  let remainingResolvedSlots = Math.max(0, minVisible - activeCount);
+  const visible: FamilyUpdate[] = [];
+  const collapsed: FamilyUpdate[] = [];
+
+  for (const item of updates) {
+    if (item.actionRequired) {
+      visible.push(item);
+    } else if (remainingResolvedSlots > 0) {
+      visible.push(item);
+      remainingResolvedSlots -= 1;
+    } else {
+      collapsed.push(item);
+    }
+  }
+
+  return { visible, collapsed };
 }
 
 export function getFamilyStatus(): {
