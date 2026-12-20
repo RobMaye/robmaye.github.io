@@ -1,3 +1,5 @@
+# Version-update PRs disabled (open-pull-requests-limit: 0) to avoid PR noise;
+# Dependabot Security Alerts remain enabled on the repository Security tab.
 version: 2
 updates:
   - package-ecosystem: "npm"
@@ -7,7 +9,7 @@ updates:
       day: "monday"
       time: "09:00"
       timezone: "Europe/London"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       npm-dependencies:
         patterns:
@@ -22,7 +24,7 @@ updates:
       day: "monday"
       time: "09:00"
       timezone: "Europe/London"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     groups:
       github-actions:
         patterns:
