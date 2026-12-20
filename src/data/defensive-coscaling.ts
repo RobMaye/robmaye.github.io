@@ -936,7 +936,7 @@ export const LOG_ENTRIES: LogEntry[] = [
     ],
     ste100: {
       whatToDo:
-        "If you do not write code, run AI coding agents, or use Mailbird on Windows, nothing for you to do here. Builders: check you never installed zotero-mcp-server 0.18.1 or claude-code-privacy-guard, never expose Vite dev servers with --host on untrusted networks (confirm Vite is patched), bump Python urllib3 to 2.8.1 today, and upgrade Next.js to 16.5.2 (see 16 Dec entry above). Windows Mailbird Next 4.38.2 users must upgrade to 4.39.1 and rotate passwords.",
+        "If you do not write code, run AI coding agents, or use Mailbird on Windows, nothing for you to do here. Builders: check you never installed zotero-mcp-server 0.18.1 (PyPI) or 0.18.2 (GitHub/GHCR) or claude-code-privacy-guard, never expose Vite dev servers with --host on untrusted networks (confirm Vite is patched), bump Python urllib3 to 2.8.1 today, and upgrade Next.js to 16.5.2 (see 16 Dec entry above). Windows Mailbird Next 4.38.2 users must upgrade to 4.39.1 and rotate passwords.",
       whatHappened:
         "Across 14-15 Dec, attackers directly targeted AI developer workstations and core developer dependencies. Compromised maintainer credentials were used to push a trojanized release of the unofficial community PyPI package zotero-mcp-server (0.18.1, 10k+ weekly PyPI downloads; not affiliated with Zotero) that drops macOS and Windows malware automatically when Claude Desktop or Cursor starts the MCP server. Meanwhile, Lupovis documented active Vite CVE-2026-140097 exploitation installing an in-memory /_sw_rpc backdoor built specifically to harvest Claude Code (including macOS Keychain), OpenAI Codex, Google Antigravity, Gemini CLI, .env, AWS, Docker, and Kubernetes credentials. On the dependency side, urllib3 2.8.1 shipped today fixing 3 High + 1 Medium CVEs (including two streaming memory-exhaustion flaws bypassing byte caps), node-forge 1.4.5 patched 16 advisories, Mailbird Next 4.38.2 Windows installers were trojanized, the 600k-install WordPress Popup Maker plugin notification feed was poisoned, and Python fastcore CVE-2026-65320 remained unpatched 5 months after disclosure.",
       whoIsAffected:
@@ -946,11 +946,11 @@ export const LOG_ENTRIES: LogEntry[] = [
       mechanism:
         "Six concrete supply-chain and dependency alerts landed across 14-15 Dec 2026. (1) Community MCP server PyPI compromise: stolen maintainer credentials pushed zotero-mcp-server 0.18.1 (an unofficial community MCP server on PyPI, not affiliated with Zotero) via legitimate release automation (10 Dec, disclosed 14 Dec; 10k+ weekly downloads, 6.4k+ stars). Running zotero-mcp serve/version via Claude Desktop, Cursor, or another MCP client executes a native macOS/Windows malware downloader while gating execution on ~/.config/zotero-mcp/config.json to evade sandboxes (0.18.1 quarantined; 0.18.0 clean). Separately, npm flagged AI-dev lure claude-code-privacy-guard@1.0.4 (GHSA-6wpm-6984-5wqg). (2) Vite CVE-2026-140097 AI-credential harvester (KEV due date passed Mon 14 Dec): Lupovis documented active attacks against --host exposed Vite dev servers patching Node's http/https.Server.prototype.emit to expose an inline /_sw_rpc backdoor (no external C2) targeting Claude Code (~/.claude/.credentials.json and macOS Keychain 'Claude Code-credentials'), Codex (~/.codex/auth.json), Antigravity (acp_token.json, state.vscdb), Gemini CLI (oauth_creds.json), .env*, AWS/K8s/Docker configs, plus docker.sock/sudo root escalation (exploitation observed as early as 15 Nov, prior to CVE publication). (3) Core dependency drops: urllib3 2.8.1 (15 Dec 07:00 UTC) fixed 3 High + 1 Medium CVEs, notably CVE-2026-141414 (negative chunk size '-1' in chunked streaming buffers to OOM, bypassing iter_content byte caps) and CVE-2026-141413 (multi-member gzip streaming OOM DoS), plus proxy_headers redirect leak CVE-2026-141412 and brotlicffi loop CVE-2026-141415. On 14 Dec, digitalbazaar/forge released node-forge 1.4.5 fixing 16 advisories (8 High X.509/ASN.1/RSA DoS/bypass), ws fixed High DoS GHSA-w7p6-25gg-jppr in 7.5.15 / 8.23.2, and PyYAML 6.0.5 fixed base-60 DoS CVE-2026-142207. Next.js's scheduled 15 Dec 8-High 16.5.x release remains pending as of 12:41 UTC (expected US hours). (4) Workstation & CMS compromises: official Windows x64 Mailbird Next v4.38.2 installer/updater was trojanized with remote-access malware (upgrade to v4.39.1 and rotate creds); WordPress Popup Maker (600k installs, 1.17.1-1.24.0) had its vendor notification feed poisoned to inject rogue backdoor plugins from wpopupmakerr[.]com (update to 1.25.0 outside WP admin); 19 malicious Firefox AMO extensions targeted corporate banking; and Python fastcore TAR path traversal CVE-2026-65320 remained unpatched 5 months post-disclosure.",
       blastRadius:
-        "Developer Macs and Windows machines running unpinned MCP servers (specifically zotero-mcp-server 0.18.1), network-exposed unpatched Vite dev servers, or Mailbird Next 4.38.2; Python services streaming untrusted HTTP responses with urllib3 < 2.8.1 or extracting TARs with fastcore; WordPress sites on Popup Maker <= 1.24.0.",
+        "Developer Macs and Windows machines running unpinned MCP servers (specifically zotero-mcp-server 0.18.1 on PyPI or 0.18.2 on GitHub/GHCR), network-exposed unpatched Vite dev servers, or Mailbird Next 4.38.2; Python services streaming untrusted HTTP responses with urllib3 < 2.8.1 or extracting TARs with fastcore; WordPress sites on Popup Maker <= 1.24.0.",
       whatChanged:
         "Added 15 Dec 2026 (Rev 20): captures the zotero-mcp-server 0.18.1 (unofficial community MCP server) PyPI/GitHub hijack, Lupovis's Vite /_sw_rpc AI-agent credential stealer, urllib3 2.8.1 (4 CVEs / 3 High), node-forge 1.4.5 (16 advisories), Mailbird Next 4.38.2 trojanized installer, Popup Maker WP feed poison, and unpatched fastcore CVE-2026-65320. Updated 16 Dec 2026 (Rev 21): Next.js 16.5.2 / 15.5.31 has now shipped (see 16 Dec Builders entry above).",
       verificationSteps: [
-        "Audit installed MCP servers and Python/npm global installs: verify zotero-mcp-server 0.18.1 and claude-code-privacy-guard are absent, and pin MCP server versions instead of using unpinned npx/uvx latest.",
+        "Audit installed MCP servers and Python/npm global installs: verify zotero-mcp-server 0.18.1 (PyPI) and 0.18.2 (GitHub/GHCR) and claude-code-privacy-guard are absent, and pin MCP server versions instead of using unpinned npx/uvx latest.",
         "Confirm all Vite lockfiles are >= 6.4.6 / >= 7.3.8 / >= 8.3.7 and verify dev servers bind strictly to 127.0.0.1 (never --host / 0.0.0.0 on shared networks); if an exposed Vite server ran unpatched since Nov 15, rotate Claude/Codex/Gemini/AWS/SSH credentials.",
         "Check Python lockfiles for urllib3 < 2.8.1 (especially any service using requests/urllib3 streaming on external URLs) and check for fastcore.",
         "Check JS lockfiles for node-forge < 1.4.5 and ws < 7.5.15 / < 8.23.2, and keep Next.js apps staged on 16.5.1 for today's 8-High patch drop.",
@@ -963,11 +963,11 @@ export const LOG_ENTRIES: LogEntry[] = [
       ],
       sources: [
         {
-          label: "StepSecurity: zotero-mcp-server Compromised (Malicious 0.18.1 and 0.18.2 PyPI releases target macOS & Windows MCP users, 14 Dec 2026)",
+          label: "StepSecurity: zotero-mcp-server Compromised (Malicious 0.18.1 PyPI and 0.18.2 GitHub/GHCR releases target macOS & Windows MCP users, 10 Dec 2026)",
           url: "https://www.stepsecurity.io/blog/zotero-mcp-server-pypi-compromised",
         },
         {
-          label: "Zotero Forums PSA: zotero-mcp-server 0.18.1 (unofficial community MCP server) is compromised (14 Dec 2026)",
+          label: "Zotero Forums PSA: zotero-mcp-server 0.18.1 (unofficial community MCP server) is compromised (12 Dec 2026)",
           url: "https://forums.zotero.org/discussion/135167/psa-zotero-mcp-server-0-18-1-is-compromised",
         },
         {
@@ -1088,8 +1088,8 @@ export const LOG_ENTRIES: LogEntry[] = [
           url: "https://support.ledger.com/article/Ledger-security-update-Bitcoin-Taproot",
         },
         {
-          label: "ESET Research: NemesIIS exploitation in Microsoft .NET Framework (Autohunt self-spreading worm, Dec 2026)",
-          url: "https://www.eset.com/blog/en/business-topics/threat-landscape/nemesiis-vulnerability-microsoft-net-framework/",
+          label: "ESET Research: NemesIIS by the numbers / IIS servers under siege (Autohunt self-spreading worm, 16 Dec 2026)",
+          url: "https://www.eset.com/blog/en/research/iis-servers-siege-week-nemesiis-exploitation/",
         },
         {
           label: "The Hacker News: Etherscan confirms attackers exploited NemesIIS & IIS2Bleed flaws (14 Dec 2026)",
