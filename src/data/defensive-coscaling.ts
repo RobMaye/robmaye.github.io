@@ -73,13 +73,13 @@ export const DATA_FILE_PATH = "src/data/defensive-coscaling.ts";
 
 export const LOG_META = {
   schema: "defensive-coscaling.v1",
-  revision: 23,
+  revision: 24,
   title: "Defensive Coscaling in the Age of the Singularity",
   shortTitle: "Defensive Coscaling",
   description:
     "My live log of what is actually worth worrying about. Plain English for my family, raw markdown for your AI.",
-  lastUpdated: "2026-12-18T21:45:00Z",
-  lastUpdatedDisplay: "2026-12-18",
+  lastUpdated: "2026-12-22T09:15:00Z",
+  lastUpdatedDisplay: "2026-12-22",
 };
 
 export const EVERGREEN_FAMILY_BASELINE: string[] = [
@@ -211,6 +211,191 @@ export const REPUTABLE_TRACKERS: TrackerLink[] = [
 ];
 
 export const LOG_ENTRIES: LogEntry[] = [
+  {
+    id: "2026-12-22-apple-27-3-1-zero-day-ai-credits-arc-shutdown-christmas-breaches",
+    date: "2026-12-22",
+    lastChanged: "2026-12-22",
+    verifiedAt: "2026-12-22",
+    title: "Apple ships emergency 27.3.1 updates for actively exploited iOS zero-day and cross-platform BoringSSL MitM (crediting OpenAI, Anthropic & Citizen Lab); Arc shuts down today; AU10TIX, Yazio & Eurostar breaches",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-22" }],
+    audience: "everyone",
+    familyActionRequired: true,
+    cves: [
+      "CVE-2026-145459",
+      "CVE-2026-114015",
+      "CVE-2026-145443",
+      "CVE-2026-113929",
+    ],
+    affects: [
+      "ios",
+      "ipados",
+      "macos",
+      "safari",
+      "arc",
+      "uk-consumers",
+      "coinbase",
+      "yazio",
+      "eurostar",
+    ],
+    ste100: {
+      whatToDo:
+        "Update every iPhone, iPad, and Mac today (Settings -> General -> Software Update -> 27.3.1; older Macs should install 26.7.5 / 15.8.5 / 14.8.10 plus Safari 27.3.1, and older iPhones/iPads should install 18.7.13 / 26.7.5 / 17.7.12). If anyone still has Arc Browser installed, stop using it and remove it today (it shuts down permanently on 22 Dec). Treat any unsolicited Eurostar, airline, delivery, or retailer refund email, text, or call over Christmas as phishing, even if it quotes your real order or booking reference.",
+      whatHappened:
+        "Late Monday 21 Dec, just seven days after the 27.3 release, Apple shipped 15 emergency security updates across iPhone, iPad, Mac, Safari, Watch, TV, and Vision Pro. iOS/iPadOS 27.3.1 patches an actively exploited zero-day in MobileBackup (CVE-2026-145459, credited to OpenAI with GPT-6.2 Cyber and The Citizen Lab). All Apple platforms including macOS 27.3.1 also fix a High BoringSSL certificate-validation flaw (CVE-2026-114015) that could let a network attacker intercept encrypted traffic, credited in Apple's advisory to Substrate, OpenAI Codex Security, and Anthropic Research, plus the WebKit iCloud Private Relay IP leak (CVE-2026-145443). Separately, Arc Browser permanently shuts down today (22 Dec), citing the cost of keeping up with browser security updates, while new consumer breach disclosures landed across Coinbase/AU10TIX (government IDs and selfies), Yazio (26.5M users), Nestle (1.05M accounts in Have I Been Pwned), Konami Style (2.24M accounts), and UK Christmas travel and retail suppliers including Eurostar, Yotpo, Sainsbury's Christmas Food to Order, and The Range/Wilko/Homebase.",
+      whoIsAffected:
+        "Everyone on an iPhone, iPad, or Mac (especially iPhones/iPads below 27.3.1 and Macs still below 27.3.1); anyone still running Arc Browser; UK holiday travellers and shoppers (Eurostar, Ryanair, Jet2, Virgin Atlantic, major UK retailers); and customers of Coinbase (KYC), Yazio, Nestle, or Konami Style.",
+    },
+    technical: {
+      mechanism:
+        "Three major consumer developments landed between 19 and 22 Dec 2026. (1) Apple emergency out-of-band 27.3.1 wave (Mon 21 Dec, 15 coordinated releases across iOS/iPadOS 27.3.1 build 24C6101/24C101, macOS Golden Gate 27.3.1 build 26C91, macOS 26.7.5 / 15.8.5 / 14.8.10, Safari 27.3.1, iOS 18.7.13, iPadOS 26.7.5 / 17.7.12, tvOS/watchOS/visionOS/HomePod 27.3.1): fixes CVE-2026-145459 (CISA-ADP CVSS 7.0 High, iOS/iPadOS MobileBackup SQLite arbitrary code execution confirmed exploited in targeted attacks prior to iOS 27.3; credited to Maddie Stone / OpenAI with GPT-6.2 Cyber and Bill Marczak / The Citizen Lab), CVE-2026-114015 (CISA-ADP CVSS 8.1 High, BoringSSL CWE-295 certificate-validation bypass allowing privileged-network MitM across all Apple OSes and Safari; credited to Substrate, OpenAI Codex Security, and Anthropic Research), and CVE-2026-145443 (CVSS 6.5 Medium, WebKit Bugzilla 336615 state-management regression leaking real IP addresses despite iCloud Private Relay). Note also that a public PoC surfaced on 21 Dec for macOS syslogd root privilege escalation CVE-2026-113929 (patched in 27.3 and included in 27.3.1), raising urgency for Macs still on 27.2.1. (2) Browser lifecycle: Arc Browser permanently shuts down desktop accounts today (22 Dec 2026) due to browser security maintenance economics; Chrome Stable remains 159.0.8154.113, Edge 159.0.4402.72, Brave v1.101.67, Vivaldi 8.3.4191.64, and Firefox shipped non-security stability update 162.0.2 (0 CVEs). (3) Consumer breach wave: Coinbase disclosed a 25 Nov vendor compromise at identity-verification provider AU10TIX exposing names, DOBs, government ID numbers, and links to ID images/selfies (confirmed via Texas AG 17,382 residents and California AG filings; Coinbase systems/funds unaffected); nutrition app Yazio confirmed a 26.5M-user breach via Texas/California AG filings (analytics credentials; no passwords/cards); Have I Been Pwned added Nestle (1,048,287 accounts, 20 Dec); Konami Style disclosed 2.24M accounts and 6M shipping records spanning 23 years; and on 21 Dec Eurostar disclosed a third-party supplier breach exposing December travel dates, routes, and booking references (no cards, passports, or passwords; vendor and press confirmed, awaiting regulator/HIBP registry entry), compounding the UK Christmas retail/travel phishing wave.",
+      blastRadius:
+        "All unpatched Apple devices below 27.3.1 (or legacy 26.7.5 / 15.8.5 / 14.8.10 / 18.7.13 / Safari 27.3.1), with highest urgency on iOS/iPadOS for CVE-2026-145459 and on any Mac still below 27.3; Arc Browser users losing security updates today; consumers exposed to high-trust Christmas travel/delivery phishing and non-rotatable KYC ID/selfie leaks.",
+      whatChanged:
+        "Added 22 Dec 2026 (Rev 24): supersedes the 15 Dec Apple 27.3 family action with Apple's 21 Dec emergency 27.3.1 release (actively exploited iOS zero-day CVE-2026-145459, cross-platform BoringSSL MitM CVE-2026-114015, WebKit Private Relay fix CVE-2026-145443, and direct AI defensive credits), logs today's Arc Browser shutdown, and adds Coinbase/AU10TIX, Yazio, Nestle, Konami Style, and Eurostar breach warnings.",
+      verificationSteps: [
+        "On iPhone and iPad: open Settings -> General -> Software Update and confirm iOS / iPadOS 27.3.1 (or 18.7.13 / 26.7.5 / 17.7.12 on older hardware) is installed.",
+        "On Mac: open System Settings -> General -> Software Update and confirm macOS Golden Gate 27.3.1 (build 26C91), or Tahoe 26.7.5 / Sequoia 15.8.5 / Sonoma 14.8.10 plus Safari 27.3.1.",
+        "Uninstall Arc Browser if still present on any family Mac or Windows PC.",
+        "Check Have I Been Pwned for family email addresses and brief family members on fake Eurostar, airline, delivery, and retailer refund texts/calls over Christmas.",
+      ],
+      recommendedActions: [
+        "Install Apple 27.3.1 (and companion legacy patches) on every iPhone, iPad, and Mac today.",
+        "Remove Arc Browser and use Chrome (>= 159.0.8154.113), Safari (27.3.1), Firefox (162.0.2), Edge (159.0.4402.72), or Brave (v1.101.67).",
+        "If affected by AU10TIX/Coinbase or Booking.com KYC leaks, monitor credit files and treat any identity-verification follow-up email as suspicious since ID photos cannot be rotated.",
+      ],
+      sources: [
+        {
+          label: "Apple Support 150281: Security content of iOS 27.3.1 and iPadOS 27.3.1 (CVE-2026-145459 active 0-day, CVE-2026-114015, CVE-2026-145443, 21 Dec 2026)",
+          url: "https://support.apple.com/en-us/150281",
+        },
+        {
+          label: "Apple Support 150285: Security content of macOS Golden Gate 27.3.1 (CVE-2026-114015 BoringSSL MitM & CVE-2026-145443, 21 Dec 2026)",
+          url: "https://support.apple.com/en-us/150285",
+        },
+        {
+          label: "Apple Support 150293: Security content of Safari 27.3.1 (21 Dec 2026)",
+          url: "https://support.apple.com/en-us/150293",
+        },
+        {
+          label: "CVE.org / CISA-ADP Record: CVE-2026-145459 (Apple MobileBackup SQLite RCE, 21 Dec 2026)",
+          url: "https://www.cve.org/CVERecord?id=CVE-2026-145459",
+        },
+        {
+          label: "CVE.org / CISA-ADP Record: CVE-2026-114015 (Apple BoringSSL certificate validation CVSS 8.1, 21 Dec 2026)",
+          url: "https://www.cve.org/CVERecord?id=CVE-2026-114015",
+        },
+        {
+          label: "CVE.org / CISA-ADP Record: CVE-2026-145443 (WebKit Private Relay IP disclosure, 21 Dec 2026)",
+          url: "https://www.cve.org/CVERecord?id=CVE-2026-145443",
+        },
+        {
+          label: "MacAdmins SOFA v2 macOS Feed (independent build & CVE verification for 27.3.1 / 26C91)",
+          url: "https://sofafeed.macadmins.io/v2/macos_data_feed.json",
+        },
+        {
+          label: "Texas Attorney General Data Breach Portal (Coinbase/AU10TIX & Yazio filings, Dec 2026)",
+          url: "https://www.texasattorneygeneral.gov/consumer-protection/data-breach-reporting",
+        },
+        {
+          label: "California Attorney General Data Breach Search (Coinbase/AU10TIX & Yazio 26.5M filings, Dec 2026)",
+          url: "https://oag.ca.gov/privacy/databreach/list",
+        },
+      ],
+    },
+  },
+  {
+    id: "2026-12-22-fastmcp-supabase-auth-ide-hover-rce-p256-ca-deadlines",
+    date: "2026-12-22",
+    lastChanged: "2026-12-22",
+    verifiedAt: "2026-12-22",
+    title: "Builders: FastMCP 5-advisory drop (CVSS 8.8 client RCE); Cursor/VS Code Git-hover RCE; Supabase Auth self-hosted fixes; NGINX HTTP/2 EPSS surge; massimotest2028 fork-PR wave & P-256 CA distrust dates",
+    state: "CONFIRMED",
+    stateHistory: [{ state: "CONFIRMED", at: "2026-12-22" }],
+    audience: "builders",
+    familyActionRequired: false,
+    cves: [
+      "CVE-2026-156671",
+      "CVE-2026-156195",
+      "CVE-2026-152758",
+      "CVE-2026-155940",
+      "CVE-2026-123007",
+      "CVE-2026-143945",
+      "CVE-2026-137940",
+      "CVE-2026-92543",
+    ],
+    affects: [
+      "fastmcp",
+      "cursor-ide",
+      "supabase-auth-self-hosted",
+      "starlette",
+      "nginx",
+      "github-actions",
+      "webpki-p256-cas",
+    ],
+    ste100: {
+      whatToDo:
+        "If you do not write code or run servers, nothing for you to do here. Builders: upgrade FastMCP to >= 4.2.11 / 3.4.17 (@prefecthq/fastmcp-ts >= 1.20.1); verify Cursor (> 3.35.11) / VS Code (>= 1.106) and Docker Engine against new local RCE/DNS flaws; verify self-hosted Supabase Auth >= v2.200.0 (hosted Supabase Cloud is already patched) and disable public signups if accounts are server-provisioned; confirm Starlette == 1.11.2 and NGINX >= 1.30.7 (EPSS surged to 0.907); and track the Jan-Mar 2027 ECDSA P-256 CA distrust deadlines.",
+      whatHappened:
+        "Between 19 and 22 Dec, developer-tooling, MCP, and PKI advisories clustered tightly. FastMCP shipped 5 security advisories early on 22 Dec led by a CVSS 8.8 client RCE via crafted server JSON schemas (GHSA-c2xp-w798-5c6j). AISLE published CVE-2026-156671 (CVSS 8.8) for 1-click Git commit-hover command execution in Cursor <= 3.35.11 and older VS Code forks. Supabase Auth disclosed two High advisories (hosted Supabase Cloud already patched; self-hosted needs >= v2.200.0). Starlette completed its 1.11.2 security cluster, NGINX HTTP/2 flaw CVE-2026-123007 jumped from 0.488 to 0.907 in FIRST EPSS v5, GCP-2026-101 flagged Node 26 < 26.15.1 on Cloud Run/buildpacks (Node 22/24 unaffected), an attacker ('massimotest2028') opened poisoned fork PRs across 11+ OSS repos, and an automated Bitdefender false positive yanked @dprint/darwin-x64@0.67.1 from npm before two-root verification cleared it. Separately, all four major root programs locked in hard ECDSA P-256 CA key distrust dates running from 15 Jan to 15 Mar 2027.",
+      whoIsAffected:
+        "Developers and teams running FastMCP clients/servers, Cursor <= 3.35.11 or unpatched VS Code forks, self-hosted Supabase Auth (< v2.200.0), Starlette (< 1.11.2), NGINX (< 1.30.7), Cloud Run / GCP buildpacks on Node 26 (< 26.15.1), public repos with pull_request_target / workflow_run triggers, or services pinning ECDSA P-256 intermediate CAs (such as GTS WE1-WE5).",
+    },
+    technical: {
+      mechanism:
+        "Six verified builder clusters landed across 19-22 Dec 2026. (1) MCP & AI dev tools: FastMCP published 5 advisories on 22 Dec (05:09-06:47 UTC) with releases v4.2.11 / v3.4.17 / @prefecthq/fastmcp-ts@1.20.1, led by GHSA-c2xp-w798-5c6j (CVSS 8.8 High, malicious MCP server schema '$ref': '#' + title collision causing client-side RCE on >= 4.1.8), GHSA-6hqr-xhrp-282v (High, Mcp-Session-Id cross-user access on stateless HTTP/SSE), and GHSA-rr78-9cpj-xghq (High, background task AuthMiddleware bypass). AISLE published CVE-2026-156671 (CVSS 8.8 High, 21 Dec) for Cursor <= 3.35.11 / VS Code < 1.106 rendering unsanitized Git commit metadata in trusted Markdown hovers (command:workbench.action.terminal.sendSequence). (2) Auth & web runtimes: Supabase Auth published GHSA-3vm6-7667-4q5h (CVSS 7.5, OAuth 2.1 token misuse) and GHSA-r7g6-jjgr-mh3q (CVSS 7.4, POST /signup takeover on partially-confirmed accounts) on 21 Dec; hosted Supabase Cloud is already patched on all projects while self-hosted instances require gotrue >= v2.200.0. Starlette 1.11.2 completed its 18-20 Dec patch cluster (CVE-2026-156195 compound-route ReDoS, CVE-2026-152758 Windows ADS, CVE-2026-155940 trailing-%0A). NGINX HTTP/2 CVE-2026-123007 (fixed in 1.30.7 / 1.31.9) spiked from 0.4884 to 0.9065 (+0.4181, 99.81st percentile) in FIRST EPSS v5 on 21 Dec following public PoCs and scanning. GCP-2026-101 (21 Dec) formally flagged Node 26 < 26.15.1 (CVE-2026-143945) on Cloud Run and buildpacks (Node 22/24 unaffected). Pillow <= 13.0.0 logged CVE-2026-137940 (ImageMath INT32_MIN / -1 SIGFPE; fix merged in PR #10641, awaiting PyPI release; unreachable unless ImageMath is called), and Moby/Docker <= 28.5.2 logged CVE-2026-92543 (DNS-driven insecure registry fallback). (3) CI/CD & two-root supply-chain lesson: StepSecurity and OX Security documented the 'massimotest2028' wave (18-20 Dec) targeting 11+ OSS repos via fork PRs poisoning npm/pyproject scripts to steal runner tokens via workflow_run/preview builds. Conversely, on 21 Dec an automated Bitdefender OEM false positive triggered MAL-2026-22173 and removed @dprint/darwin-x64@0.67.1 from npm before maintainer Sigstore verification and Bitdefender Labs cleared it, reinforcing why automated MAL-* feeds require two-root corroboration. (4) WebPKI ECDSA P-256 CA key distrust calendar: Apple bars new P-256-signed leaf certs on 15 Jan 2027, Microsoft removes P-256 roots on 23 Feb 2027, and Chrome 164+, Edge, Firefox, and Apple hard-block P-256 CA chains (with GTS revoking WE1-WE5 after rolling out P-384 WE6-WE10) on 15 Mar 2027.",
+      blastRadius:
+        "FastMCP clients connecting to untrusted MCP servers (< 4.2.11 / 3.4.17); unpatched Cursor (<= 3.35.11) or older VS Code forks inspecting untrusted Git repos; self-hosted Supabase Auth (< v2.200.0); unpatched Starlette (< 1.11.2), NGINX (< 1.30.7), or Cloud Run buildpacks on Node 26 (< 26.15.1); public repos running untrusted PR code with secrets; and clients pinning P-256 intermediate CAs.",
+      whatChanged:
+        "Added 22 Dec 2026 (Rev 24): adds FastMCP's 5-advisory drop, Cursor/VS Code Git-hover RCE CVE-2026-156671, Supabase Auth self-hosted advisories, Starlette 1.11.2, NGINX CVE-2026-123007 EPSS surge to 0.907, GCP-2026-101, massimotest2028 fork-PR wave, @dprint/darwin-x64 false-positive case study, and the Jan-Mar 2027 P-256 CA distrust schedule.",
+      verificationSteps: [
+        "Check Python/TS repos for fastmcp < 4.2.11 / < 3.4.17 or @prefecthq/fastmcp-ts < 1.20.1, and verify local Cursor (> 3.35.11) / VS Code (>= 1.106) and Docker Engine versions.",
+        "If self-hosting Supabase Auth, verify gotrue >= v2.200.0; on both hosted and self-hosted projects where users are server-provisioned, confirm public signups (DISABLE_SIGNUP) are off.",
+        "Audit all lockfiles and standalone microservice requirements.txt files for starlette < 1.11.2 and container images for nginx < 1.30.7 or unpinned Node 26 buildpacks.",
+        "Audit GitHub Actions workflows for pull_request_target / workflow_run exposure on fork PRs, and confirm zero hardcoded pinning to ECDSA P-256 intermediate CAs (such as GTS WE1-WE5) ahead of 15 Jan / 15 Mar 2027.",
+      ],
+      recommendedActions: [
+        "Upgrade FastMCP (>= 4.2.11 / 3.4.17 / fastmcp-ts 1.20.1), Cursor (> 3.35.11), Starlette (1.11.2), NGINX (>= 1.30.7, current 1.30.9), and self-hosted Supabase Auth (>= v2.200.0).",
+        "Keep public signups disabled in Supabase Auth if your backend creates accounts via service_role.",
+        "Treat automated MAL-* alerts as untrusted single-root signals until corroborated against upstream Sigstore/commit provenance and registry status (as shown by @dprint/darwin-x64).",
+        "Monitor upstream API TLS certificates across Jan-Feb 2027 to ensure clean rotation off ECDSA P-256 intermediates before 15 Mar 2027.",
+      ],
+      sources: [
+        {
+          label: "FastMCP Security Advisory GHSA-c2xp-w798-5c6j: Client RCE via crafted MCP schema (CVSS 8.8, 22 Dec 2026)",
+          url: "https://github.com/PrefectHQ/fastmcp/security/advisories/GHSA-c2xp-w798-5c6j",
+        },
+        {
+          label: "FastMCP Release v4.2.11 (5-advisory security release, 22 Dec 2026)",
+          url: "https://github.com/PrefectHQ/fastmcp/releases/tag/v4.2.11",
+        },
+        {
+          label: "CVE.org / AISLE CNA Record: CVE-2026-156671 (Cursor <= 3.35.11 / VS Code Git-hover RCE CVSS 8.8, 21 Dec 2026)",
+          url: "https://www.cve.org/CVERecord?id=CVE-2026-156671",
+        },
+        {
+          label: "Supabase Auth Advisory GHSA-3vm6-7667-4q5h (OAuth 2.1 token validation, hosted patched, 21 Dec 2026)",
+          url: "https://github.com/supabase/auth/security/advisories/GHSA-3vm6-7667-4q5h",
+        },
+        {
+          label: "Supabase Auth Advisory GHSA-r7g6-jjgr-mh3q (POST /signup partially-confirmed account takeover, 21 Dec 2026)",
+          url: "https://github.com/supabase/auth/security/advisories/GHSA-r7g6-jjgr-mh3q",
+        },
+        {
+          label: "Starlette Advisory GHSA-c375-xmjr-3hg8: CVE-2026-156195 compound-route DoS (fixed 1.11.2, 19 Dec 2026)",
+          url: "https://github.com/Kludex/starlette/security/advisories/GHSA-c375-xmjr-3hg8",
+        },
+        {
+          label: "Google Cloud Security Bulletins: GCP-2026-101 (Node.js 26 < 26.15.1 CVE-2026-143945, 21 Dec 2026)",
+          url: "https://docs.cloud.google.com/support/bulletins",
+        },
+        {
+          label: "dprint/dprint#1632: Upstream verification & Bitdefender Labs clearance of @dprint/darwin-x64@0.67.1 false positive (21 Dec 2026)",
+          url: "https://github.com/dprint/dprint/issues/1632",
+        },
+      ],
+    },
+  },
   {
     id: "2026-12-18-chrome-113-edge-72-1password-uk-hmrc-booking-breaches",
     date: "2026-12-18",
@@ -800,13 +985,13 @@ export const LOG_ENTRIES: LogEntry[] = [
   {
     id: "2026-12-15-apple-27-3-ga-347-cves-and-european-airline-phishing",
     date: "2026-12-15",
-    lastChanged: "2026-12-16",
-    verifiedAt: "2026-12-17",
+    lastChanged: "2026-12-22",
+    verifiedAt: "2026-12-22",
     title: "Apple ships 27.3 updates fixing 347 flaws across iPhone, iPad, Mac, and Xcode; European airline breaches spark phishing risk",
     state: "CONFIRMED",
     stateHistory: [{ state: "CONFIRMED", at: "2026-12-15" }],
     audience: "everyone",
-    familyActionRequired: true,
+    familyActionRequired: false,
     cves: [
       "CVE-2026-125350",
       "CVE-2026-145401",
@@ -848,7 +1033,7 @@ export const LOG_ENTRIES: LogEntry[] = [
       blastRadius:
         "All unpatched iOS (< 27.3), iPadOS (< 27.3, or < 26.7.4 on legacy iPads ineligible for 27.3), macOS (< 27.3 / < 26.7.4 / < 15.8.4), Safari (< 27.3), watchOS/tvOS/visionOS (< 27.3), and Xcode (< 27.3) installations; UK/European airline customers exposed to high-trust booking-reference phishing and credential stuffing.",
       whatChanged:
-        "Added 15 Dec 2026 (Rev 20): Apple 27.3 GA landed Mon 14 Dec with 347 unique CVEs across 10 advisories, flipping familyActionRequired: true; added UK/European airline breach phishing warning (APEXX Global / Ryanair / Jet2 / Virgin Atlantic / Wizz Air) and Barnes & Noble/Yotpo note. Updated 16 Dec 2026 (Rev 21): researchers noted iOS 27.3 reintroduced a privacy regression (CVE-2026-65352) where WebTransport can leak a device's real IP address even with iCloud Private Relay turned on (Lockdown Mode mitigates; still upgrade immediately for the 347 security fixes).",
+        "Added 15 Dec 2026 (Rev 20): Apple 27.3 GA landed Mon 14 Dec with 347 unique CVEs across 10 advisories, flipping familyActionRequired: true; added UK/European airline breach phishing warning (APEXX Global / Ryanair / Jet2 / Virgin Atlantic / Wizz Air) and Barnes & Noble/Yotpo note. Updated 16 Dec 2026 (Rev 21): researchers noted iOS 27.3 reintroduced a privacy regression (CVE-2026-65352) where WebTransport can leak a device's real IP address even with iCloud Private Relay turned on (Lockdown Mode mitigates; still upgrade immediately for the 347 security fixes). Superseded 22 Dec 2026 (Rev 24): replaced as the active Apple family action by Apple's 21 Dec emergency 27.3.1 release (which includes all 27.3 fixes plus actively exploited iOS MobileBackup zero-day CVE-2026-145459, BoringSSL MitM CVE-2026-114015, and WebKit Private Relay fix CVE-2026-145443).",
       verificationSteps: [
         "On iPhone and iPad: open Settings -> General -> Software Update and verify iOS / iPadOS 27.3 (build 24C69 / 24C6069) is installed (legacy iPads ineligible for 27.3 should be on iPadOS 26.7.4).",
         "On Mac: open System Settings -> General -> Software Update and verify macOS Golden Gate 27.3 (26C62), or Tahoe 26.7.4 / Sequoia 15.8.4 plus Safari 27.3.",
